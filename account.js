@@ -1,5 +1,5 @@
 // Paste your Discord application's Client ID here. It is public. NEVER put the Client Secret in this file.
-const CLIENT_ID = 'YOUR_CLIENT_ID';
+const CLIENT_ID = '1585845166189576244';
 const REDIRECT = location.origin + '/account.html';
 
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
