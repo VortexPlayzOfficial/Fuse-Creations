@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fuse User Settings</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="main.css">
+</head>
+<body>
+
+<nav>
+  <details class="menu">
+    <summary>☰</summary>
+    <div>
+      <a href="home.html">Home</a>
+      <a href="links.html">Links</a>
+      <a href="docs.html">Documentation</a>
+      <a href="settings.html">Settings</a>
+    </div>
+  </details>
+
+  <b>FUSE<em> CREATIONS</em></b>
+
+  <input placeholder="Search...">
+  <a class="btn" href="login.html">Log in</a>
+</nav>
+
+<main class="hero">
+  <div class="slide i0"></div>
+  <div class="slide i1"></div>
+  <div class="slide i2"></div>
+
+  <div class="mark">FUSE</div>
+  <div class="wire"></div>
+
+  <h1>Your settings.<br><span>Your experience.</span></h1>
+
+  <p>
+    Themes, preferences, moderation settings and more.
+    Personalise your Fuse Creations experience.
+  </p>
+
+  <div class="row">
+    <a class="btn blue" href="customise.html">Customise settings →</a>
+    <a class="btn" href="#settings-info">Learn more</a>
+  </div>
+</main>
+
+<section id="settings-info">
+  <h2>Settings & preferences</h2>
+
+  <div class="what">
+    <div>
+      <h3>Appearance</h3>
+      <p>Personalise your experience and available display options.</p>
+    </div>
+
+    <div>
+      <h3>Moderation</h3>
+      <p>Find information about moderation preferences and controls.</p>
+    </div>
+
+    <div>
+      <h3>Account</h3>
+      <p>Access account-related settings and information.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="in">
+    <b>FUSE<em> CREATIONS</em></b>
+
+    <div class="cols">
+      <div>
+        <h3>Fuse</h3>
+        <a href="home.html">Home</a>
+        <a href="settings.html">Settings</a>
+      </div>
+
+      <div>
+        <h3>Tools & resources</h3>
+        <a href="links.html">Resources</a>
+        <a href="docs.html">Documentation</a>
+      </div>
+
+      <div>
+        <h3>Help</h3>
+        <a href="help.html">Help centre</a>
+      </div>
+
+      <div>
+        <h3>Policies</h3>
+        <a href="terms.html">Terms of Service</a>
+      </div>
+    </div>
+
+    <hr>
+    <small>© 2026 Fuse Creations. All rights reserved.</small>
+  </div>
+</footer>
+
+<script>
+  const slides = document.querySelectorAll(".slide");
+
+  function show() {
+    slides.forEach(slide => slide.classList.remove("on"));
+    const index = Math.floor(Date.now() / 600000) % slides.length;
+    slides[index].classList.add("on");
+  }
+
+  show();
+  setInterval(show, 60000);
+
+  document.querySelectorAll(".menu a").forEach(link => {
+    link.addEventListener("click", () => {
+      document.querySelector(".menu").removeAttribute("open");
+    });
+  });
+</script>
+
+</body>
+</html>
