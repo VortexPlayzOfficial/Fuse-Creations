@@ -1,1 +1,570 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0c0d10">
+  <meta name="description" content="Manage your Fuse Creations account and preferences.">
+  <title>Settings | Fuse Creations</title>
+  <link rel="stylesheet" href="main.css">
+
+  <style>
+    .settings-page {
+      max-width: 1100px;
+      margin: auto;
+      padding: 0 24px 75px;
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 20px 0;
+      color: var(--muted);
+    }
+
+    .breadcrumb strong {
+      color: var(--text);
+    }
+
+    .breadcrumb .brand {
+      font-size: 23px;
+      font-weight: 900;
+      letter-spacing: -1px;
+    }
+
+    .settings-heading {
+      margin: 55px 0 35px;
+    }
+
+    .settings-heading h1 {
+      font-size: clamp(42px, 8vw, 68px);
+      margin-bottom: 15px;
+    }
+
+    .settings-heading p {
+      font-size: 18px;
+      max-width: 650px;
+    }
+
+    .settings-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 7px;
+      margin-bottom: 45px;
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      background: var(--bg);
+      scrollbar-width: none;
+    }
+
+    .settings-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .settings-tabs button {
+      flex: 0 0 auto;
+      white-space: nowrap;
+      padding: 13px 19px;
+      background: transparent;
+      border-color: transparent;
+    }
+
+    .settings-tabs button.active {
+      background: var(--surface-3);
+      border-color: var(--border-hover);
+    }
+
+    .settings-panel {
+      display: none;
+    }
+
+    .settings-panel.active {
+      display: block;
+    }
+
+    .settings-section {
+      margin-bottom: 30px;
+    }
+
+    .settings-section h2::before {
+      display: none;
+    }
+
+    .settings-description {
+      font-size: 16px;
+      margin-top: 8px;
+    }
+
+    .account-card {
+      background: #101114;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px;
+    }
+
+    .profile-header {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding-bottom: 25px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .profile-avatar {
+      width: 82px;
+      height: 82px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--surface-3);
+      border: 1px solid var(--border-hover);
+      font-size: 27px;
+      font-weight: 800;
+    }
+
+    .profile-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .profile-info h3 {
+      font-size: 24px;
+      margin-bottom: 4px;
+    }
+
+    .profile-info p {
+      overflow-wrap: anywhere;
+      font-size: 15px;
+    }
+
+    .profile-badge {
+      display: inline-block;
+      color: var(--accent);
+      font-size: 17px;
+      margin-left: 5px;
+    }
+
+    .refresh-btn {
+      width: 65px;
+      height: 65px;
+      flex-shrink: 0;
+      font-size: 25px;
+      border-radius: 17px;
+      background: transparent;
+      border-color: var(--border-hover);
+    }
+
+    .account-details {
+      display: grid;
+      gap: 15px;
+      margin-top: 27px;
+    }
+
+    .detail-box {
+      padding: 19px 21px;
+      background: #191a1e;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+    }
+
+    .detail-label {
+      display: block;
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 8px;
+    }
+
+    .detail-value {
+      font-size: 21px;
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+
+    .detail-description {
+      margin-top: 7px;
+      font-size: 14px;
+    }
+
+    .membership-value {
+      color: var(--accent-bright);
+    }
+
+    .status-active {
+      color: var(--success);
+    }
+
+    .settings-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 19px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-top: 13px;
+    }
+
+    .settings-option p {
+      font-size: 13px;
+      margin-top: 4px;
+    }
+
+    .settings-option input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: #9296a1;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 45px 20px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: var(--surface);
+    }
+
+    .empty-state h3 {
+      margin-bottom: 8px;
+    }
+
+    @media(max-width: 600px) {
+      .settings-page {
+        padding: 0 18px 55px;
+      }
+
+      .settings-heading {
+        margin-top: 40px;
+      }
+
+      .settings-heading p {
+        font-size: 16px;
+      }
+
+      .account-card {
+        padding: 19px;
+        border-radius: 20px;
+      }
+
+      .profile-header {
+        gap: 12px;
+      }
+
+      .profile-avatar {
+        width: 62px;
+        height: 62px;
+        font-size: 21px;
+      }
+
+      .profile-info h3 {
+        font-size: 19px;
+      }
+
+      .profile-info p {
+        font-size: 12px;
+      }
+
+      .refresh-btn {
+        width: 48px;
+        height: 48px;
+        font-size: 21px;
+      }
+
+      .detail-box {
+        padding: 16px;
+      }
+
+      .detail-value {
+        font-size: 19px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <details class="menu">
+      <summary aria-label="Open navigation">☰</summary>
+      <div>
+        <a href="index.html">Home</a>
+        <a href="tools.html">Creations</a>
+        <a href="settings.html">Settings</a>
+      </div>
+    </details>
+
+    <a href="index.html" class="logo">
+      Fuse<em> Creations</em>
+    </a>
+
+    <input type="search" placeholder="⌕  Search Fuse...">
+
+    <button class="bell" aria-label="Notifications">♧</button>
+
+    <a href="settings.html" class="me">
+      <div class="profile-avatar" style="width:42px;height:42px;font-size:15px">
+        U
+      </div>
+    </a>
+  </nav>
+
+  <main class="settings-page">
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+      <a href="index.html" class="brand">Fuse</a>
+      <span>›</span>
+      <a href="settings.html">Account</a>
+      <span>›</span>
+      <strong>Settings</strong>
+    </div>
+
+    <!-- Heading -->
+    <header class="settings-heading">
+      <h1>Settings</h1>
+      <p>
+        Manage your Fuse Creations account, preferences and personal information.
+      </p>
+    </header>
+
+    <!-- Tabs -->
+    <div class="settings-tabs" role="tablist">
+      <button class="active" data-tab="account" role="tab" aria-selected="true">Account</button>
+      <button data-tab="creations" role="tab" aria-selected="false">Creations</button>
+      <button data-tab="activity" role="tab" aria-selected="false">Activity</button>
+      <button data-tab="billing" role="tab" aria-selected="false">Billing & Payments</button>
+      <button data-tab="privacy" role="tab" aria-selected="false">Privacy</button>
+      <button data-tab="preferences" role="tab" aria-selected="false">Preferences</button>
+    </div>
+
+    <!-- Account -->
+    <section class="settings-panel active" id="account" role="tabpanel">
+
+      <div class="settings-section">
+        <h2>Account details</h2>
+        <p class="settings-description">
+          Review your profile and the information connected to Fuse Creations.
+        </p>
+      </div>
+
+      <div class="account-card">
+
+        <div class="profile-header">
+
+          <div class="profile-avatar" id="profileAvatar">U</div>
+
+          <div class="profile-info">
+            <h3 id="profileName">
+              Your username
+              <span class="profile-badge">◆</span>
+            </h3>
+            <p id="profileHandle">@yourusername</p>
+            <p id="profileId">Account ID: Not connected</p>
+          </div>
+
+          <button class="refresh-btn" id="refreshAccount" aria-label="Refresh account">
+            ⟳
+          </button>
+
+        </div>
+
+        <div class="account-details">
+
+          <div class="detail-box">
+            <span class="detail-label">Membership tier</span>
+            <div class="detail-value membership-value" id="membershipTier">
+              ◇ Fuse Member
+            </div>
+            <p class="detail-description">
+              Your current Fuse Creations membership.
+            </p>
+          </div>
+
+          <div class="detail-box">
+            <span class="detail-label">Account rank</span>
+            <div class="detail-value" id="accountRank">Member</div>
+          </div>
+
+          <div class="detail-box">
+            <span class="detail-label">Membership status</span>
+            <div class="detail-value status-active" id="membershipStatus">
+              Active
+            </div>
+          </div>
+
+          <div class="detail-box">
+            <span class="detail-label">Joined</span>
+            <div class="detail-value" id="joinedDate">Not available</div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Creations -->
+    <section class="settings-panel" id="creations" role="tabpanel">
+      <div class="settings-section">
+        <h2>Your creations</h2>
+        <p class="settings-description">
+          Access and manage your Fuse Creations projects.
+        </p>
+      </div>
+
+      <div class="empty-state">
+        <h3>No creations yet</h3>
+        <p>Your projects will appear here.</p>
+      </div>
+    </section>
+
+    <!-- Activity -->
+    <section class="settings-panel" id="activity" role="tabpanel">
+      <div class="settings-section">
+        <h2>Account activity</h2>
+        <p class="settings-description">
+          Keep track of activity associated with your account.
+        </p>
+      </div>
+
+      <div class="empty-state">
+        <h3>No recent activity</h3>
+        <p>Your recent activity will appear here.</p>
+      </div>
+    </section>
+
+    <!-- Billing -->
+    <section class="settings-panel" id="billing" role="tabpanel">
+      <div class="settings-section">
+        <h2>Billing & Payments</h2>
+        <p class="settings-description">
+          Manage your subscriptions and payment information.
+        </p>
+      </div>
+
+      <div class="empty-state">
+        <h3>No billing information</h3>
+        <p>Your billing details will appear here when available.</p>
+      </div>
+    </section>
+
+    <!-- Privacy -->
+    <section class="settings-panel" id="privacy" role="tabpanel">
+      <div class="settings-section">
+        <h2>Privacy</h2>
+        <p class="settings-description">
+          Control your account privacy and personal information.
+        </p>
+      </div>
+
+      <div class="account-card">
+        <div class="settings-option">
+          <div>
+            <strong>Profile visibility</strong>
+            <p>Manage who can view your profile.</p>
+          </div>
+          <button type="button">Manage</button>
+        </div>
+
+        <div class="settings-option">
+          <div>
+            <strong>Data preferences</strong>
+            <p>Manage how your information is used.</p>
+          </div>
+          <button type="button">Manage</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Preferences -->
+    <section class="settings-panel" id="preferences" role="tabpanel">
+      <div class="settings-section">
+        <h2>Preferences</h2>
+        <p class="settings-description">
+          Customise your Fuse Creations experience.
+        </p>
+      </div>
+
+      <div class="account-card">
+
+        <div class="settings-option">
+          <div>
+            <strong>Dark appearance</strong>
+            <p>Use the Fuse charcoal theme.</p>
+          </div>
+          <input type="checkbox" checked disabled>
+        </div>
+
+        <div class="settings-option">
+          <div>
+            <strong>Notifications</strong>
+            <p>Manage your notification preferences.</p>
+          </div>
+          <button type="button">Manage</button>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="in">
+      <b>Fuse<em> Creations</em></b>
+
+      <div class="cols">
+        <div>
+          <h3>Explore</h3>
+          <a href="index.html">Home</a>
+          <a href="tools.html">Creations</a>
+        </div>
+
+        <div>
+          <h3>Account</h3>
+          <a href="settings.html">Settings</a>
+          <a href="settings.html#privacy">Privacy</a>
+        </div>
+      </div>
+
+      <hr>
+      <small>© <span id="year"></span> Fuse Creations. All rights reserved.</small>
+    </div>
+  </footer>
+
+  <script>
+    const tabs = document.querySelectorAll("[data-tab]");
+    const panels = document.querySelectorAll(".settings-panel");
+
+    tabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        const target = tab.dataset.tab;
+
+        tabs.forEach(item => {
+          item.classList.remove("active");
+          item.setAttribute("aria-selected", "false");
+        });
+
+        panels.forEach(panel => panel.classList.remove("active"));
+
+        tab.classList.add("active");
+        tab.setAttribute("aria-selected", "true");
+
+        document.getElementById(target)?.classList.add("active");
+      });
+    });
+
+    document.getElementById("refreshAccount").addEventListener("click", () => {
+      location.reload();
+    });
+
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
+
+</body>
+</html>
+
