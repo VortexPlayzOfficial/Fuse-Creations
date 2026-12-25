@@ -1,21 +1,111 @@
-<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Fuse Creations</title>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="main.css">
-<nav id="top"><details class="menu"><summary aria-label="Menu">☰</summary><div><a href="#top">Home</a><a href="#foot">Links</a><a href="#">Docs</a></div></details>
-<b>FUSE<em>.</em></b><input id="top-q" type="search" placeholder="Search Fuse..." aria-label="Search Fuse"><a class="btn" href="#">Log in</a></nav>
-<header class="hero"><div class="slide i0"></div><div class="slide i1"></div><div class="slide i2"></div>
-<div class="mark">FUSE</div><div class="wire"></div>
-<h1>Where ER:LC ideas catch light.</h1>
-<p>Resources, tools and documentation for ER:LC and Oxford Response.</p>
-<div class="row"><a class="btn blue" href="#">Get started</a><a class="btn" href="#">Explore docs</a></div>
-</header>
-<footer id="foot"><div class="in"><b>FUSE<em>.</em></b><p>Resources, tools and experiences for ER:LC creators.</p>
-<div class="cols"><div><h3>Fuse</h3><a href="#">Home</a><a href="#">Community server</a><a href="#">About us</a><a href="#">Updates</a></div><div><h3>Tools &amp; resources</h3><a href="#">Documentation</a><a href="#">Resources</a><a href="#">Guides</a><a href="#">Liveries</a></div><div><h3>Help</h3><a href="#">Contact support</a><a href="#">Takedown request</a><a href="#">FAQ</a></div><div><h3>Policies</h3><a href="#">Terms of service</a><a href="#">Privacy policy</a><a href="#">Site guidelines</a><a href="#">Asset usage</a></div></div><hr><p>© 2026 Fuse Creations. All Rights Reserved.</p>
-<small>Fuse Creations is not affiliated with or endorsed by Roblox, Police Roleplay Community or any real or depicted agency.</small></div></footer>
-<script>
-const s=document.querySelectorAll('.slide');
-function show(){const n=Math.floor(Date.now()/600000)%s.length;s.forEach((e,i)=>e.classList.toggle('on',i===n))}
-show();setInterval(show,1000);
-document.querySelectorAll('.menu a').forEach(a=>a.onclick=()=>document.querySelector('.menu').open=false);
-</script>
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fuse Creations</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="main.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav id="top">
+    <details class="menu">
+      <summary aria-label="Menu">☰</summary>
+      <div>
+        <a href="home.html">Home</a>
+        <a href="#foot">Links</a>
+        <a href="#">Docs</a>
+        <a href="settings.html">Settings</a>
+      </div>
+    </details>
+
+    <b>FUSE<em>.</em></b>
+    <input id="top-q" type="search" placeholder="Search Fuse..." aria-label="Search Fuse">
+    <a class="btn" href="#">Log in</a>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="slide i0"></div>
+    <div class="slide i1"></div>
+    <div class="slide i2"></div>
+
+    <div class="mark">FUSE</div>
+    <div class="wire"></div>
+    <h1>Where ER:LC ideas catch light.</h1>
+    <p>Resources, tools and documentation for ER:LC and Oxford Response.</p>
+
+    <div class="row">
+      <a class="btn blue" href="#">Get started</a>
+      <a class="btn" href="#">Explore docs</a>
+    </div>
+  </header>
+
+  <!-- Footer -->
+  <footer id="foot">
+    <div class="in">
+      <b>FUSE<em>.</em></b>
+      <p>Resources, tools and experiences for ER:LC creators.</p>
+
+      <div class="cols">
+        <div>
+          <h3>Fuse</h3>
+          <a href="#">Home</a>
+          <a href="#">Community server</a>
+          <a href="#">About us</a>
+          <a href="#">Updates</a>
+        </div>
+
+        <div>
+          <h3>Tools &amp; resources</h3>
+          <a href="#">Documentation</a>
+          <a href="#">Resources</a>
+          <a href="#">Guides</a>
+          <a href="#">Liveries</a>
+        </div>
+
+        <div>
+          <h3>Help</h3>
+          <a href="#">Contact support</a>
+          <a href="#">Takedown request</a>
+          <a href="#">FAQ</a>
+        </div>
+
+        <div>
+          <h3>Policies</h3>
+          <a href="#">Terms of service</a>
+          <a href="#">Privacy policy</a>
+          <a href="#">Site guidelines</a>
+          <a href="#">Asset usage</a>
+        </div>
+      </div>
+
+      <hr>
+      <p>© 2026 Fuse Creations. All Rights Reserved.</p>
+      <small>Fuse Creations is not affiliated with or endorsed by Roblox, Police Roleplay Community or any real or depicted agency.</small>
+    </div>
+  </footer>
+
+  <script>
+    // Change the background every 10 minutes
+    const slides = document.querySelectorAll('.slide');
+
+    function show() {
+      const n = Math.floor(Date.now() / 600000) % slides.length;
+      slides.forEach((slide, i) => slide.classList.toggle('on', i === n));
+    }
+
+    show();
+    setInterval(show, 1000);
+
+    // Close the menu after tapping a link
+    const menu = document.querySelector('.menu');
+    document.querySelectorAll('.menu a').forEach(link => {
+      link.onclick = () => menu.open = false;
+    });
+  </script>
+
+</body>
+</html>
