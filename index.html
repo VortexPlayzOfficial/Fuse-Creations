@@ -4,446 +4,107 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080d1b">
-  <meta name="description" content="Fuse Creations — ER:LC resources, tools and community creations.">
-
   <title>Fuse Creations</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="main.css">
 </head>
-
 <body>
 
-  <!-- NAVIGATION -->
-
-  <nav class="nav" id="top">
-
-    <a class="brand" href="#top">
-      <span class="brand-mark">F</span>
-      <span>FUSE<span class="brand-dot">.</span></span>
-    </a>
-
-    <div class="nav-links">
-      <a href="#discover">Discover</a>
-      <a href="#archive">Resources</a>
-      <a href="#about">About</a>
-    </div>
-
-    <a class="nav-cta" href="#discover">
-      Explore Fuse <span>↗</span>
-    </a>
-
-    <details class="mobile-menu">
-      <summary aria-label="Open navigation">☰</summary>
-
-      <div class="mobile-panel">
-        <a href="#discover">Discover</a>
-        <a href="#archive">Resources</a>
-        <a href="#about">About</a>
+  <!-- Navigation -->
+  <nav id="top">
+    <details class="menu">
+      <summary aria-label="Menu">☰</summary>
+      <div>
+        <a href="home.html">Home</a>
+        <a href="links.html">Links</a>
+        <a href="docs.html">Docs</a>
       </div>
     </details>
 
+    <b>FUSE<em>.</em></b>
+    <input id="top-q" type="search" placeholder="Search Fuse..." aria-label="Search Fuse">
+    <a class="btn" href="#">Log in</a>
   </nav>
 
-
-  <!-- HERO -->
-
+  <!-- Hero -->
   <header class="hero">
+    <div class="slide i0"></div>
+    <div class="slide i1"></div>
+    <div class="slide i2"></div>
 
-    <div class="hero-image hero-image-one"></div>
-    <div class="hero-image hero-image-two"></div>
+    <div class="mark">FUSE</div>
+    <div class="wire"></div>
+    <h1>Where ER:LC ideas catch light.</h1>
+    <p>Resources, tools and documentation for ER:LC and Oxford Response.</p>
 
-    <div class="hero-shade"></div>
-
-    <div class="hero-content">
-
-      <div class="eyebrow">
-        <span class="pulse"></span>
-        THE ER:LC CREATOR PLATFORM
-      </div>
-
-      <div class="hero-logo">
-        <div class="shield-logo">
-          <span>F</span>
-        </div>
-        <span class="hero-brand">FUSE<span>.</span></span>
-      </div>
-
-      <h1>
-        Create something<br>
-        <span>extraordinary.</span>
-      </h1>
-
-      <p class="hero-copy">
-        Your destination for ER:LC resources, tools,
-        documentation and community creations.
-      </p>
-
-      <div class="hero-actions">
-
-        <a class="button button-primary" href="#discover">
-          Get started <span>↗</span>
-        </a>
-
-        <a class="button button-glass" href="#archive">
-          Explore resources
-        </a>
-
-      </div>
-
-      <div class="hero-note">
-        <span class="note-line"></span>
-        BUILT FOR THE ER:LC COMMUNITY
-      </div>
-
+    <div class="row">
+      <a class="btn blue" href="#">Get started</a>
+      <a class="btn" href="#">Explore docs</a>
     </div>
-
-    <div class="hero-index">
-      <span>01</span> / FUSE CREATIONS
-    </div>
-
-    <div class="slide-indicator">
-      <span class="indicator active"></span>
-      <span class="indicator"></span>
-    </div>
-
   </header>
 
+  <!-- Footer -->
+  <footer id="foot">
+    <div class="in">
+      <b>FUSE<em>.</em></b>
+      <p>Resources, tools and experiences for ER:LC creators.</p>
 
-  <!-- DISCOVER -->
-
-  <section class="section" id="discover">
-
-    <div class="section-kicker">
-      01 / DISCOVER FUSE
-    </div>
-
-    <div class="intro-grid">
-
-      <div>
-        <h2>
-          Everything ER:LC.<br>
-          <span>All in one place.</span>
-        </h2>
-      </div>
-
-      <div class="intro-copy">
-        <p>
-          Discover useful tools, community resources and
-          documentation designed to help ER:LC creators
-          develop their projects and bring their ideas to life.
-        </p>
-
-        <a class="text-link" href="#archive">
-          Discover what's available <span>→</span>
-        </a>
-      </div>
-
-    </div>
-
-
-    <div class="feature-grid">
-
-      <a class="feature-card" href="#archive">
-
-        <div class="feature-top">
-          <span>01 / TOOLS</span>
-          <span class="feature-arrow">↗</span>
+      <div class="cols">
+        <div>
+          <h3>Fuse</h3>
+          <a href="#">Home</a>
+          <a href="#">Community server</a>
+          <a href="#">About us</a>
+          <a href="#">Updates</a>
         </div>
 
         <div>
-          <div class="feature-icon">✳</div>
-          <h3>Creator tools</h3>
-
-          <p>
-            Tools and utilities to make your ER:LC
-            development experience easier.
-          </p>
-
-          <span class="card-link">
-            Explore tools →
-          </span>
-        </div>
-
-      </a>
-
-
-      <a class="feature-card" href="#archive">
-
-        <div class="feature-top">
-          <span>02 / ASSETS</span>
-          <span class="feature-arrow">↗</span>
+          <h3>Tools &amp; resources</h3>
+          <a href="#">Documentation</a>
+          <a href="#">Resources</a>
+          <a href="#">Guides</a>
+          <a href="#">Liveries</a>
         </div>
 
         <div>
-          <div class="feature-icon">▧</div>
-          <h3>Community assets</h3>
-
-          <p>
-            Explore liveries, resources and creations
-            from the ER:LC community.
-          </p>
-
-          <span class="card-link">
-            Browse assets →
-          </span>
-        </div>
-
-      </a>
-
-
-      <a class="feature-card" href="#about">
-
-        <div class="feature-top">
-          <span>03 / DOCUMENTATION</span>
-          <span class="feature-arrow">↗</span>
+          <h3>Help</h3>
+          <a href="#">Contact support</a>
+          <a href="#">Takedown request</a>
+          <a href="#">FAQ</a>
         </div>
 
         <div>
-          <div class="feature-icon">⌘</div>
-          <h3>Guides & docs</h3>
-
-          <p>
-            Find helpful documentation and guides
-            for your next project.
-          </p>
-
-          <span class="card-link">
-            Read documentation →
-          </span>
+          <h3>Policies</h3>
+          <a href="#">Terms of service</a>
+          <a href="#">Privacy policy</a>
+          <a href="#">Site guidelines</a>
+          <a href="#">Asset usage</a>
         </div>
-
-      </a>
-
-    </div>
-
-  </section>
-
-
-  <!-- RESOURCES -->
-
-  <section class="section archive" id="archive">
-
-    <div class="section-kicker">
-      02 / THE COMMUNITY
-    </div>
-
-    <div class="archive-heading">
-
-      <h2>
-        Explore the<br>
-        <span>creative scene.</span>
-      </h2>
-
-      <a href="#footer" class="button button-outline">
-        View resources ↗
-      </a>
-
-    </div>
-
-    <p class="archive-lead">
-      Discover resources, assets and tools made for
-      ER:LC creators.
-    </p>
-
-
-    <div class="asset-grid">
-
-      <a class="asset-card" href="#footer">
-
-        <div class="asset-art art-one">
-          <span>FUSE / 001</span>
-        </div>
-
-        <div class="asset-meta">
-          <div>
-            <h3>Police liveries</h3>
-            <p>Resources · Liveries</p>
-          </div>
-
-          <span class="asset-open">↗</span>
-        </div>
-
-      </a>
-
-
-      <a class="asset-card" href="#footer">
-
-        <div class="asset-art art-two">
-          <span>FUSE / 002</span>
-        </div>
-
-        <div class="asset-meta">
-          <div>
-            <h3>Emergency services</h3>
-            <p>Resources · Community</p>
-          </div>
-
-          <span class="asset-open">↗</span>
-        </div>
-
-      </a>
-
-
-      <a class="asset-card" href="#footer">
-
-        <div class="asset-art art-three">
-          <span>FUSE / 003</span>
-        </div>
-
-        <div class="asset-meta">
-          <div>
-            <h3>Creator essentials</h3>
-            <p>Tools · Documentation</p>
-          </div>
-
-          <span class="asset-open">↗</span>
-        </div>
-
-      </a>
-
-    </div>
-
-  </section>
-
-
-  <!-- ABOUT -->
-
-  <section class="statement" id="about">
-
-    <div class="statement-glow"></div>
-
-    <div class="section-kicker">
-      03 / ABOUT FUSE
-    </div>
-
-    <h2>
-      Made for creators.<br>
-      Built around <span>ER:LC.</span>
-    </h2>
-
-    <p>
-      Fuse Creations brings together resources,
-      tools and experiences for the ER:LC community.
-    </p>
-
-    <a href="#footer" class="button button-primary">
-      Discover Fuse ↗
-    </a>
-
-  </section>
-
-
-  <!-- FOOTER -->
-
-  <footer id="footer">
-
-    <div class="footer-main">
-
-      <div class="footer-brand">
-
-        <a class="brand" href="#top">
-          <span class="brand-mark">F</span>
-          <span>FUSE<span class="brand-dot">.</span></span>
-        </a>
-
-        <p>
-          Resources, tools and experiences<br>
-          for ER:LC creators.
-        </p>
-
       </div>
 
-
-      <div class="footer-column">
-        <h3>Explore</h3>
-        <a href="#top">Home</a>
-        <a href="#discover">Discover</a>
-        <a href="#archive">Resources</a>
-        <a href="#about">About us</a>
-      </div>
-
-
-      <div class="footer-column">
-        <h3>Resources</h3>
-        <a href="#archive">Documentation</a>
-        <a href="#archive">Guides</a>
-        <a href="#archive">Liveries</a>
-        <a href="#archive">Community assets</a>
-      </div>
-
-
-      <div class="footer-column">
-        <h3>Support</h3>
-        <a href="mailto:hello@example.com">Contact</a>
-        <a href="#footer">FAQ</a>
-        <a href="#footer">Policies</a>
-        <a href="#footer">Asset requests</a>
-      </div>
-
+      <hr>
+      <p>© 2026 Fuse Creations. All Rights Reserved.</p>
+      <small>Fuse Creations is not affiliated with or endorsed by Roblox, Police Roleplay Community or any real or depicted agency.</small>
     </div>
-
-
-    <div class="footer-bottom">
-
-      <span>© 2026 Fuse Creations. All rights reserved.</span>
-
-      <span>
-        Not affiliated with or endorsed by Roblox or PRC.
-      </span>
-
-      <a href="#top">Back to top ↑</a>
-
-    </div>
-
   </footer>
 
-
-  <!-- JAVASCRIPT -->
-
   <script>
+    // Change the background every 10 minutes
+    const slides = document.querySelectorAll('.slide');
 
-    // HERO BACKGROUND ROTATION
-
-    const slides = document.querySelectorAll('.hero-image');
-    const indicators = document.querySelectorAll('.indicator');
-
-    function showSlide() {
-
-      const current =
-        Math.floor(Date.now() / 600000) % slides.length;
-
-      slides.forEach((slide, index) => {
-        slide.classList.toggle('is-active', index === current);
-      });
-
-      indicators.forEach((indicator, index) => {
-        indicator.classList.toggle('active', index === current);
-      });
-
+    function show() {
+      const n = Math.floor(Date.now() / 600000) % slides.length;
+      slides.forEach((slide, i) => slide.classList.toggle('on', i === n));
     }
 
-    showSlide();
-    setInterval(showSlide, 1000);
+    show();
+    setInterval(show, 1000);
 
-
-    // MOBILE MENU
-
-    const menu = document.querySelector('.mobile-menu');
-
-    document.querySelectorAll('.mobile-panel a').forEach(link => {
-
-      link.addEventListener('click', () => {
-        menu.open = false;
-      });
-
+    // Close the menu after tapping a link
+    const menu = document.querySelector('.menu');
+    document.querySelectorAll('.menu a').forEach(link => {
+      link.onclick = () => menu.open = false;
     });
-
   </script>
 
 </body>
