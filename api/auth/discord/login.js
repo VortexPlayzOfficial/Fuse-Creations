@@ -12,10 +12,11 @@ module.exports = (req, res) => {
         redirect_uri: process.env.DISCORD_REDIRECT_URI,
         response_type: "code",
         scope: "identify",
-        state: state
+        state
     });
 
-    res.redirect(
+    return res.redirect(
+        302,
         `https://discord.com/oauth2/authorize?${params.toString()}`
     );
 };
