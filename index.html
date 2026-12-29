@@ -1,17 +1,119 @@
+
 <!doctype html>
 <html lang="en-GB">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
   <title>Fuse Creations</title>
-  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
+  <meta name="description" content="Resources, tools and documentation for ER:LC and Oxford designers.">
+
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="main.css">
+
+  <style>
+    .account-area { position:relative; }
+    .account-button {
+      display:none;
+      align-items:center;
+      gap:10px;
+      padding:5px 12px 5px 5px;
+      border-radius:30px;
+      background:#111c30;
+      border:1px solid #29436b;
+      color:white;
+    }
+    .account-button img {
+      width:36px;
+      height:36px;
+      border-radius:50%;
+      object-fit:cover;
+    }
+    .account-button span {
+      font-size:13px;
+      font-weight:600;
+    }
+    .account-menu {
+      display:none;
+      position:absolute;
+      top:55px;
+      right:0;
+      width:230px;
+      padding:16px;
+      background:#111c30;
+      border:1px solid #29436b;
+      border-radius:12px;
+      z-index:200;
+      box-shadow:0 12px 35px #0009;
+    }
+    .account-menu.open { display:block; }
+    .account-menu img {
+      width:55px;
+      height:55px;
+      border-radius:50%;
+      display:block;
+      margin-bottom:10px;
+    }
+    .account-menu p {
+      color:#a9b6d0;
+      font-size:12px;
+      overflow-wrap:anywhere;
+      margin:5px 0;
+    }
+    .account-menu button {
+      width:100%;
+      margin-top:14px;
+    }
+    .welcome {
+      display:none;
+      width:min(900px,92%);
+      margin:25px auto 0;
+      padding:18px;
+      background:#111c30;
+      border:1px solid #29436b;
+      border-radius:12px;
+      text-align:left;
+    }
+    .welcome strong { color:#65a5ff; }
+    .welcome p { color:#b9c9e2; }
+    .hero .mark { color:white; }
+    .hero .hero-subtitle { color:white; }
+    .features {
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:16px;
+      margin-top:25px;
+    }
+    .feature-card {
+      padding:22px;
+      background:linear-gradient(145deg,#111c30,#0b1220);
+      border:1px solid #263b5d;
+      border-radius:12px;
+    }
+    .feature-card h3 { color:#65a5ff; margin-bottom:8px; }
+    .feature-card p { color:#a9b6d0; font-size:14px; }
+    .feature-card a {
+      display:inline-block;
+      margin-top:15px;
+      color:#65a5ff;
+      font-weight:600;
+      font-size:13px;
+    }
+    .hero .row { flex-direction:row; justify-content:center; }
+    @media(max-width:700px) {
+      .hero .row { flex-direction:column; }
+      .account-button span { display:none; }
+    }
+  </style>
 </head>
+
 <body>
 
   <!-- Navigation -->
   <nav class="pt-nav" aria-label="Main navigation">
-    <b>FUSE<em>.</em></b>
+
+    <a href="index.html"><b>FUSE<em>.</em></b></a>
+
     <div>
       <a href="home.html" class="nav-link">Tools</a>
       <a href="design.html" class="nav-link">Designs</a>
@@ -19,40 +121,113 @@
       <a href="docs.html" class="nav-link">Docs</a>
       <a href="support.html" class="nav-link">Support</a>
     </div>
-    <a href="login.html" class="login-toggle">Login</a>
+
+    <div class="account-area">
+
+      <a href="/api/auth/discord/login" class="login-toggle" id="loginLink">
+        Login with Discord
+      </a>
+
+      <button type="button" class="account-button" id="accountButton">
+        <img id="navAvatar" src="" alt="Discord avatar">
+        <span id="navUsername">Account</span>
+      </button>
+
+      <div class="account-menu" id="accountMenu">
+        <img id="menuAvatar" src="" alt="Discord profile picture">
+        <strong id="menuUsername">Discord user</strong>
+        <p id="menuDisplayName"></p>
+        <p id="menuId"></p>
+        <button type="button" id="logoutButton">Log out</button>
+      </div>
+
+    </div>
   </nav>
 
   <!-- Hero -->
   <header class="hero">
+
     <div class="slide i0 on"></div>
     <div class="slide i1"></div>
     <div class="slide i2"></div>
 
     <div class="mark">FUSE</div>
     <div class="wire"></div>
-    <h1>Built for ER:LC and Oxford Designers.</h1>
-    <p>Resources, tools and documentation for ER:LC and Oxford Response.</p>
+
+    <h1 id="heroTitle">Built for ER:LC and Oxford Designers.</h1>
+
+    <p class="hero-subtitle" id="heroDescription">
+      Resources, tools and documentation for ER:LC and Oxford Response.
+    </p>
 
     <div class="row">
       <a class="btn blue" href="tools.html">Get started</a>
       <a class="btn" href="docs.html">Explore docs</a>
     </div>
+
   </header>
+
+  <!-- Personal welcome -->
+  <div class="welcome" id="welcome">
+    <h2>Welcome back, <strong id="welcomeName"></strong>!</h2>
+    <p>Your Discord account is connected to Fuse Creations.</p>
+  </div>
+
+  <!-- Main content -->
+  <section>
+    <h2>Explore Fuse Creations</h2>
+
+    <p style="color:#a9b6d0">
+      Everything you need to create, explore and develop your ER:LC and Oxford experiences.
+    </p>
+
+    <div class="features">
+
+      <div class="feature-card">
+        <h3>Tools</h3>
+        <p>Explore useful tools and resources for your creations.</p>
+        <a href="tools.html">Explore tools →</a>
+      </div>
+
+      <div class="feature-card">
+        <h3>Designs</h3>
+        <p>Discover liveries, designs and creative resources.</p>
+        <a href="design.html">View designs →</a>
+      </div>
+
+      <div class="feature-card">
+        <h3>Documentation</h3>
+        <p>Learn how to use Fuse Creations and its resources.</p>
+        <a href="docs.html">Read documentation →</a>
+      </div>
+
+      <div class="feature-card">
+        <h3>Support</h3>
+        <p>Find help with your account, tools and resources.</p>
+        <a href="support.html">Get support →</a>
+      </div>
+
+    </div>
+  </section>
 
   <!-- Footer -->
   <footer id="foot">
     <div class="in">
+
       <b>FUSE<em>.</em></b>
+
       <p>Resources, tools and experiences for ER:LC creators.</p>
 
       <div class="cols">
+
         <div>
           <h3>Fuse</h3>
-          <a href="home.html">Home</a>
+          <a href="index.html">Home</a>
           <a href="#">Community server</a>
           <a href="#">About us</a>
           <a href="#">Updates</a>
         </div>
+
         <div>
           <h3>Tools &amp; resources</h3>
           <a href="docs.html">Documentation</a>
@@ -60,12 +235,14 @@
           <a href="#">Guides</a>
           <a href="design.html">Liveries</a>
         </div>
+
         <div>
           <h3>Help</h3>
           <a href="support.html">Contact support</a>
           <a href="#">Takedown request</a>
           <a href="#">FAQ</a>
         </div>
+
         <div>
           <h3>Policies</h3>
           <a href="#">Terms of service</a>
@@ -73,25 +250,132 @@
           <a href="#">Site guidelines</a>
           <a href="#">Asset usage</a>
         </div>
+
       </div>
 
       <hr>
+
       <p>© 2026 Fuse Creations. All Rights Reserved.</p>
-      <small>Fuse Creations is not affiliated with or endorsed by Roblox, Police Roleplay Community or any real or depicted agency.</small>
+
+      <small>
+        Fuse Creations is not affiliated with or endorsed by Roblox,
+        Police Roleplay Community or any real or depicted agency.
+      </small>
+
     </div>
   </footer>
 
   <script>
-    // Change the background every 10 minutes
-    const slides = document.querySelectorAll('.slide');
+    // Background slideshow
+    const slides = document.querySelectorAll(".slide");
 
-    function show() {
-      const n = Math.floor(Date.now() / 600000) % slides.length;
-      slides.forEach((slide, i) => slide.classList.toggle('on', i === n));
+    function showSlide() {
+      const index = Math.floor(Date.now() / 600000) % slides.length;
+
+      slides.forEach((slide, i) => {
+        slide.classList.toggle("on", i === index);
+      });
     }
 
-    show();
-    setInterval(show, 1000);
+    showSlide();
+    setInterval(showSlide, 1000);
+
+    // Discord account
+    const loginLink = document.getElementById("loginLink");
+    const accountButton = document.getElementById("accountButton");
+    const accountMenu = document.getElementById("accountMenu");
+
+    function getDiscordAvatar(user) {
+      if (user.avatar) {
+        const extension = user.avatar.startsWith("a_") ? "gif" : "png";
+
+        return `https://cdn.discordapp.com/avatars/${encodeURIComponent(user.id)}/${encodeURIComponent(user.avatar)}.${extension}?size=128`;
+      }
+
+      const defaultAvatar = Number(
+        (BigInt(user.id) >> 22n) % 6n
+      );
+
+      return `https://cdn.discordapp.com/embed/avatars/${defaultAvatar}.png`;
+    }
+
+    async function loadAccount() {
+      try {
+        const response = await fetch("/api/auth/me", {
+          credentials: "same-origin"
+        });
+
+        if (response.status === 401) return;
+
+        if (!response.ok) {
+          throw new Error("Account request failed");
+        }
+
+        const data = await response.json();
+
+        if (!data.loggedIn || !data.user) return;
+
+        const user = data.user;
+        const avatar = getDiscordAvatar(user);
+
+        loginLink.style.display = "none";
+        accountButton.style.display = "flex";
+
+        document.getElementById("navAvatar").src = avatar;
+        document.getElementById("menuAvatar").src = avatar;
+
+        document.getElementById("navUsername").textContent =
+          user.globalName || user.username;
+
+        document.getElementById("menuUsername").textContent =
+          user.username;
+
+        document.getElementById("menuDisplayName").textContent =
+          user.globalName || user.username;
+
+        document.getElementById("menuId").textContent =
+          "Discord ID: " + user.id;
+
+        document.getElementById("welcomeName").textContent =
+          user.globalName || user.username;
+
+        document.getElementById("welcome").style.display = "block";
+
+      } catch (error) {
+        console.error("Discord account loading failed:", error);
+      }
+    }
+
+    accountButton.addEventListener("click", () => {
+      const open = accountMenu.classList.toggle("open");
+      accountButton.setAttribute("aria-expanded", String(open));
+    });
+
+    document.addEventListener("click", event => {
+      if (!event.target.closest(".account-area")) {
+        accountMenu.classList.remove("open");
+        accountButton.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    document.getElementById("logoutButton").addEventListener("click", async () => {
+      try {
+        const response = await fetch("/api/auth/logout", {
+          method: "POST",
+          credentials: "same-origin"
+        });
+
+        if (response.ok) {
+          window.location.reload();
+        } else {
+          alert("Unable to log out. Please try again.");
+        }
+      } catch (error) {
+        alert("Could not connect to Fuse Creations.");
+      }
+    });
+
+    loadAccount();
   </script>
 
 </body>
