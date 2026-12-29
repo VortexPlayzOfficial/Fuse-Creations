@@ -583,6 +583,153 @@
 
     // DISCORD ACCOUNT
 
+const staffSearchInput = document.getElementById("staffSearchInput");
+const staffSearchButton = document.getElementById("staffSearchButton");
+const staffResults = document.getElementById("staffResults");
+const staffMessage = document.getElementById("staffMessage");
+
+const manageableRoles = [
+  "Staff Manager",
+  "Administrator",
+  "Senior Mod",
+  "Moderator",
+  "Junior Mod",
+  "Tester"
+];
+
+async function searchStaffMembers() {
+  const query = staffSearchInput.value.trim();
+
+  staffResults.replaceChildren();
+
+  if (query.length < 2) {
+    staffMessage.textContent = "Enter at least 2 characters.";
+    return;
+  }
+
+  staffSearchButton.disabled = true;
+  staffMessage.textContent = "Searching Discord...";
+
+  try {
+    const response = await fetch(
+      `/api/staff/search?q=${encodeURIComponent(query)}`,
+      { cache: "no-store" }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Search failed.");
+    }
+
+    if (!data.results.length) {
+      staffMessage.textContent = "No members found.";
+      return;
+    }
+
+    staffMessage.textContent =
+      `Found ${data.results.length} member(s).`;
+
+    data.results.forEach(member => {
+      const card = document.createElement("div");
+      card.className = "staff-result";
+
+      const name = document.createElement("h3");
+      name.textContent = member.username;
+
+      const id = document.createElement("p");
+      id.textContent = `Discord ID: ${member.id}`;
+
+      const currentRoles = document.createElement("p");
+      currentRoles.textContent =
+        `Current roles: ${member.roles.join(", ") || "Member"}`;
+
+      const select = document.createElement("select");
+
+      manageableRoles.forEach(role => {
+        const option = document.createElement("option");
+        option.value = role;
+        option.textContent = role;
+        select.appendChild(option);
+      });
+
+      const actions = document.createElement("div");
+      actions.className = "staff-result-actions";
+
+      const assignButton = document.createElement("button");
+      assignButton.className = "settings-button";
+      assignButton.textContent = "Assign role";
+
+      const removeButton = document.createElement("button");
+      removeButton.className = "settings-button";
+      removeButton.textContent = "Remove role";
+
+      assignButton.addEventListener("click", () => {
+        updateStaffRole(member.id, select.value, "assign");
+      });
+
+      removeButton.addEventListener("click", () => {
+        updateStaffRole(member.id, select.value, "remove");
+      });
+
+      actions.append(assignButton, removeButton);
+      card.append(name, id, currentRoles, select, actions);
+      staffResults.appendChild(card);
+    });
+
+  } catch (error) {
+    staffMessage.textContent = error.message;
+  } finally {
+    staffSearchButton.disabled = false;
+  }
+}
+
+async function updateStaffRole(userId, role, action) {
+  const confirmed = confirm(
+    `${action === "assign" ? "Assign" : "Remove"} ${role} for this member?`
+  );
+
+  if (!confirmed) return;
+
+  staffMessage.textContent = "Updating Discord role...";
+
+  try {
+    const response = await fetch("/api/staff/roles", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        userId,
+        role,
+        action
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Role update failed.");
+    }
+
+    staffMessage.textContent = data.message;
+
+    // Refresh the results so the displayed roles are up to date.
+    await searchStaffMembers();
+
+  } catch (error) {
+    staffMessage.textContent = error.message;
+  }
+}
+
+staffSearchButton.addEventListener("click", searchStaffMembers);
+
+staffSearchInput.addEventListener("keydown", event => {
+  if (event.key === "Enter") {
+    searchStaffMembers();
+  }
+});
+
     async function loadAccount() {
       const status = document.getElementById("accountStatus");
 
