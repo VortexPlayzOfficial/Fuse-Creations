@@ -1,15 +1,247 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0c0d10">
   <meta name="description" content="Manage your Fuse Creations account and preferences.">
   <title>Settings | Fuse Creations</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="main.css">
 
   <style>
+    /* NAVIGATION */
+    .pt-nav {
+      position: sticky;
+      top: 0;
+      z-index: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .nav-brand {
+      color: white;
+      text-decoration: none;
+      font-size: 23px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .nav-brand em {
+      color: #65a5ff;
+      font-style: normal;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-dropdown-wrap,
+    .search-wrap,
+    .account-area {
+      position: relative;
+    }
+
+    .nav-toggle,
+    .search-button {
+      background: #111c30;
+      color: white;
+      border: 1px solid #29436b;
+      border-radius: 9px;
+      padding: 11px 15px;
+      cursor: pointer;
+      font: inherit;
+      font-size: 13px;
+    }
+
+    .nav-dropdown,
+    .search-panel {
+      display: none;
+      position: absolute;
+      top: calc(100% + 12px);
+      background: #111c30;
+      border: 1px solid #29436b;
+      border-radius: 12px;
+      box-shadow: 0 12px 35px #0009;
+      z-index: 600;
+    }
+
+    .nav-dropdown.open,
+    .search-panel.open {
+      display: block;
+    }
+
+    .nav-dropdown {
+      left: 0;
+      width: 235px;
+      padding: 9px;
+    }
+
+    .nav-dropdown a,
+    .search-results a {
+      display: block;
+      color: #dce8fa;
+      text-decoration: none;
+      padding: 12px;
+      border-radius: 7px;
+      font-size: 13px;
+    }
+
+    .nav-dropdown a:hover,
+    .search-results a:hover {
+      background: #203756;
+      color: #65a5ff;
+    }
+
+    .dropdown-heading {
+      color: #7f9abe;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 10px 12px 5px;
+    }
+
+    .search-panel {
+      right: 0;
+      width: min(340px, 85vw);
+      padding: 14px;
+    }
+
+    .search-panel input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 12px;
+      color: white;
+      background: #070d19;
+      border: 1px solid #29436b;
+      border-radius: 8px;
+      outline: none;
+      font: inherit;
+      font-size: 13px;
+    }
+
+    .search-results {
+      margin-top: 10px;
+      max-height: 260px;
+      overflow-y: auto;
+    }
+
+    .search-results p {
+      color: #a9b6d0;
+      font-size: 12px;
+      padding: 5px;
+    }
+
+    .mobile-menu-button {
+      display: none;
+      background: #111c30;
+      border: 1px solid #29436b;
+      color: white;
+      padding: 10px 13px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-size: 18px;
+    }
+
+    .mobile-nav-panel {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      padding: 15px;
+      background: #0b1220;
+      border: 1px solid #29436b;
+      border-radius: 0 0 12px 12px;
+    }
+
+    .mobile-nav-panel.open {
+      display: block;
+    }
+
+    .mobile-nav-panel a {
+      display: block;
+      color: white;
+      text-decoration: none;
+      padding: 13px;
+      border-radius: 7px;
+      font-size: 14px;
+    }
+
+    .mobile-nav-panel a:hover {
+      background: #203756;
+    }
+
+    /* DISCORD ACCOUNT NAV */
+    .account-button {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      padding: 5px 12px 5px 5px;
+      border-radius: 30px;
+      background: #111c30;
+      border: 1px solid #29436b;
+      color: white;
+      cursor: pointer;
+    }
+
+    .account-button img {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .account-button span {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .account-menu {
+      display: none;
+      position: absolute;
+      top: 55px;
+      right: 0;
+      width: 230px;
+      padding: 16px;
+      background: #111c30;
+      border: 1px solid #29436b;
+      border-radius: 12px;
+      z-index: 700;
+      box-shadow: 0 12px 35px #0009;
+    }
+
+    .account-menu.open {
+      display: block;
+    }
+
+    .account-menu img {
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .account-menu p {
+      color: #a9b6d0;
+      font-size: 12px;
+      overflow-wrap: anywhere;
+      margin: 5px 0;
+    }
+
+    .account-menu button {
+      width: 100%;
+      margin-top: 14px;
+    }
+
+    /* SETTINGS PAGE */
     .settings-page {
       max-width: 1100px;
       margin: auto;
@@ -70,6 +302,7 @@
       padding: 13px 19px;
       background: transparent;
       border-color: transparent;
+      cursor: pointer;
     }
 
     .settings-tabs button.active {
@@ -124,6 +357,7 @@
       border: 1px solid var(--border-hover);
       font-size: 27px;
       font-weight: 800;
+      object-fit: cover;
     }
 
     .profile-info {
@@ -144,8 +378,34 @@
     .profile-badge {
       display: inline-block;
       color: var(--accent);
-      font-size: 17px;
+      font-size: 13px;
       margin-left: 5px;
+    }
+
+    .role-badge {
+      display: none;
+      width: fit-content;
+      margin-top: 8px;
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .5px;
+      text-transform: uppercase;
+    }
+
+    .role-badge.staff {
+      display: inline-block;
+      color: #8fc0ff;
+      background: #19365b;
+      border: 1px solid #315b8b;
+    }
+
+    .role-badge.tester {
+      display: inline-block;
+      color: #c7a2ff;
+      background: #30204b;
+      border: 1px solid #634391;
     }
 
     .refresh-btn {
@@ -156,6 +416,8 @@
       border-radius: 17px;
       background: transparent;
       border-color: var(--border-hover);
+      cursor: pointer;
+      color: white;
     }
 
     .account-details {
@@ -232,6 +494,30 @@
       margin-bottom: 8px;
     }
 
+    .account-message {
+      margin-top: 15px;
+      color: #a9b6d0;
+      font-size: 13px;
+    }
+
+    @media(max-width: 700px) {
+      .desktop-navigation {
+        display: none !important;
+      }
+
+      .mobile-menu-button {
+        display: block;
+      }
+
+      .nav-actions {
+        gap: 7px;
+      }
+
+      .account-button span {
+        display: none;
+      }
+    }
+
     @media(max-width: 600px) {
       .settings-page {
         padding: 0 18px 55px;
@@ -287,23 +573,91 @@
 
 <body>
 
-  <!-- Navigation -->
-   <nav class="pt-nav" aria-label="Main navigation">
-    <b>FUSE<em>.</em></b>
-    <div>
-      <a href="index.html" class="nav-link active" aria-current="page">Home</a>
-      <a href="home.html" class="nav-link">Tools</a>
-      <a href="design.html" class="nav-link">Designs</a>
-      <a href="settings.html" class="nav-link">Settings</a>
-      <a href="docs.html" class="nav-link">Docs</a>
-      <a href="support.html" class="nav-link">Support</a>
+  <!-- NAVIGATION -->
+  <nav class="pt-nav" aria-label="Main navigation">
+
+    <a href="index.html" class="nav-brand">FUSE<em>.</em></a>
+
+    <div class="nav-actions">
+
+      <div class="nav-dropdown-wrap desktop-navigation">
+        <button class="nav-toggle" id="pagesButton" type="button"
+          aria-expanded="false" aria-controls="pagesDropdown">
+          Explore ▾
+        </button>
+
+        <div class="nav-dropdown" id="pagesDropdown">
+          <div class="dropdown-heading">Navigate website</div>
+          <a href="index.html">Home</a>
+          <a href="tools.html">Tools</a>
+          <a href="design.html">Designs</a>
+          <a href="settings.html">Settings</a>
+          <a href="docs.html">Documentation</a>
+          <a href="support.html">Support</a>
+          <a href="links.html">Resources</a>
+        </div>
+      </div>
+
+      <div class="search-wrap">
+        <button class="search-button" id="searchButton" type="button"
+          aria-expanded="false" aria-controls="searchPanel">
+          Search
+        </button>
+
+        <div class="search-panel" id="searchPanel">
+          <input type="search" id="siteSearch"
+            placeholder="Search Fuse Creations..."
+            autocomplete="off" aria-label="Search website pages">
+          <div class="search-results" id="searchResults">
+            <p>Search for a page or resource.</p>
+          </div>
+        </div>
+      </div>
+
+      <button class="mobile-menu-button" id="mobileMenuButton"
+        type="button" aria-expanded="false" aria-controls="mobileNavPanel"
+        aria-label="Open navigation menu">
+        ☰
+      </button>
+
+      <div class="account-area">
+
+        <a href="/api/auth/discord/login" class="login-toggle" id="loginLink">
+          Login with Discord
+        </a>
+
+        <button type="button" class="account-button" id="accountButton"
+          aria-expanded="false" aria-controls="accountMenu">
+          <img id="navAvatar" src="" alt="Discord avatar">
+          <span id="navUsername">Account</span>
+        </button>
+
+        <div class="account-menu" id="accountMenu">
+          <img id="menuAvatar" src="" alt="Discord profile picture">
+          <strong id="menuUsername">Discord user</strong>
+          <p id="menuDisplayName"></p>
+          <p id="menuId"></p>
+          <p id="menuRole"></p>
+          <button type="button" id="logoutButton">Log out</button>
+        </div>
+
+      </div>
     </div>
-    <a href="login.html" class="login-toggle">Login</a>
+
+    <div class="mobile-nav-panel" id="mobileNavPanel">
+      <a href="index.html">Home</a>
+      <a href="tools.html">Tools</a>
+      <a href="design.html">Designs</a>
+      <a href="settings.html">Settings</a>
+      <a href="docs.html">Documentation</a>
+      <a href="support.html">Support</a>
+      <a href="links.html">Resources</a>
+    </div>
+
   </nav>
 
   <main class="settings-page">
 
-    <!-- Breadcrumb -->
     <div class="breadcrumb">
       <a href="index.html" class="brand">Fuse</a>
       <span>›</span>
@@ -312,7 +666,6 @@
       <strong>Settings</strong>
     </div>
 
-    <!-- Heading -->
     <header class="settings-heading">
       <h1>Settings</h1>
       <p>
@@ -320,23 +673,28 @@
       </p>
     </header>
 
-    <!-- Tabs -->
-    <div class="settings-tabs" role="tablist">
-      <button class="active" data-tab="account" role="tab" aria-selected="true">Account</button>
-      <button data-tab="creations" role="tab" aria-selected="false">Creations</button>
-      <button data-tab="activity" role="tab" aria-selected="false">Activity</button>
-      <button data-tab="billing" role="tab" aria-selected="false">Billing & Payments</button>
-      <button data-tab="privacy" role="tab" aria-selected="false">Privacy</button>
-      <button data-tab="preferences" role="tab" aria-selected="false">Preferences</button>
+    <div class="settings-tabs" role="tablist" aria-label="Settings sections">
+      <button class="active" data-tab="account" role="tab"
+        aria-selected="true" aria-controls="account">Account</button>
+      <button data-tab="creations" role="tab"
+        aria-selected="false" aria-controls="creations">Creations</button>
+      <button data-tab="activity" role="tab"
+        aria-selected="false" aria-controls="activity">Activity</button>
+      <button data-tab="billing" role="tab"
+        aria-selected="false" aria-controls="billing">Billing & Payments</button>
+      <button data-tab="privacy" role="tab"
+        aria-selected="false" aria-controls="privacy">Privacy</button>
+      <button data-tab="preferences" role="tab"
+        aria-selected="false" aria-controls="preferences">Preferences</button>
     </div>
 
-    <!-- Account -->
+    <!-- ACCOUNT -->
     <section class="settings-panel active" id="account" role="tabpanel">
 
       <div class="settings-section">
         <h2>Account details</h2>
         <p class="settings-description">
-          Review your profile and the information connected to Fuse Creations.
+          Review your Discord profile and the information connected to Fuse Creations.
         </p>
       </div>
 
@@ -344,29 +702,36 @@
 
         <div class="profile-header">
 
-          <div class="profile-avatar" id="profileAvatar">U</div>
+          <img class="profile-avatar" id="profileAvatar"
+            src="" alt="Your Discord avatar"
+            style="display:none">
+
+          <div class="profile-avatar" id="avatarFallback">?</div>
 
           <div class="profile-info">
-            <h3 id="profileName">
-              Your username
-              <span class="profile-badge">◆</span>
-            </h3>
-            <p id="profileHandle">@yourusername</p>
-            <p id="profileId">Account ID: Not connected</p>
+            <h3 id="profileName">Not connected</h3>
+            <p id="profileHandle">Log in with Discord to view your account.</p>
+            <p id="profileId">Discord ID: Not connected</p>
+            <span id="profileRole" class="role-badge"></span>
           </div>
 
-          <button class="refresh-btn" id="refreshAccount" aria-label="Refresh account">
+          <button class="refresh-btn" id="refreshAccount"
+            type="button" aria-label="Refresh account">
             ⟳
           </button>
 
         </div>
+
+        <p class="account-message" id="accountMessage" aria-live="polite">
+          Loading account information...
+        </p>
 
         <div class="account-details">
 
           <div class="detail-box">
             <span class="detail-label">Membership tier</span>
             <div class="detail-value membership-value" id="membershipTier">
-              ◇ Fuse Member
+              Fuse Member
             </div>
             <p class="detail-description">
               Your current Fuse Creations membership.
@@ -386,15 +751,18 @@
           </div>
 
           <div class="detail-box">
-            <span class="detail-label">Joined</span>
+            <span class="detail-label">Discord account created</span>
             <div class="detail-value" id="joinedDate">Not available</div>
+            <p class="detail-description">
+              Based on your Discord account creation date.
+            </p>
           </div>
 
         </div>
       </div>
     </section>
 
-    <!-- Creations -->
+    <!-- CREATIONS -->
     <section class="settings-panel" id="creations" role="tabpanel">
       <div class="settings-section">
         <h2>Your creations</h2>
@@ -402,14 +770,13 @@
           Access and manage your Fuse Creations projects.
         </p>
       </div>
-
       <div class="empty-state">
         <h3>No creations yet</h3>
         <p>Your projects will appear here.</p>
       </div>
     </section>
 
-    <!-- Activity -->
+    <!-- ACTIVITY -->
     <section class="settings-panel" id="activity" role="tabpanel">
       <div class="settings-section">
         <h2>Account activity</h2>
@@ -417,14 +784,13 @@
           Keep track of activity associated with your account.
         </p>
       </div>
-
       <div class="empty-state">
         <h3>No recent activity</h3>
         <p>Your recent activity will appear here.</p>
       </div>
     </section>
 
-    <!-- Billing -->
+    <!-- BILLING -->
     <section class="settings-panel" id="billing" role="tabpanel">
       <div class="settings-section">
         <h2>Billing & Payments</h2>
@@ -432,14 +798,13 @@
           Manage your subscriptions and payment information.
         </p>
       </div>
-
       <div class="empty-state">
         <h3>No billing information</h3>
         <p>Your billing details will appear here when available.</p>
       </div>
     </section>
 
-    <!-- Privacy -->
+    <!-- PRIVACY -->
     <section class="settings-panel" id="privacy" role="tabpanel">
       <div class="settings-section">
         <h2>Privacy</h2>
@@ -467,7 +832,7 @@
       </div>
     </section>
 
-    <!-- Preferences -->
+    <!-- PREFERENCES -->
     <section class="settings-panel" id="preferences" role="tabpanel">
       <div class="settings-section">
         <h2>Preferences</h2>
@@ -477,7 +842,6 @@
       </div>
 
       <div class="account-card">
-
         <div class="settings-option">
           <div>
             <strong>Dark appearance</strong>
@@ -493,13 +857,12 @@
           </div>
           <button type="button">Manage</button>
         </div>
-
       </div>
     </section>
 
   </main>
 
-  <!-- Footer -->
+  <!-- FOOTER -->
   <footer>
     <div class="in">
       <b>Fuse<em> Creations</em></b>
@@ -524,35 +887,345 @@
   </footer>
 
   <script>
+    // SETTINGS TABS
     const tabs = document.querySelectorAll("[data-tab]");
     const panels = document.querySelectorAll(".settings-panel");
 
+    function activateTab(target) {
+      const selectedTab = [...tabs].find(tab => tab.dataset.tab === target);
+      const selectedPanel = document.getElementById(target);
+
+      if (!selectedTab || !selectedPanel) return;
+
+      tabs.forEach(tab => {
+        const active = tab === selectedTab;
+        tab.classList.toggle("active", active);
+        tab.setAttribute("aria-selected", String(active));
+        tab.setAttribute("tabindex", active ? "0" : "-1");
+      });
+
+      panels.forEach(panel => {
+        panel.classList.toggle("active", panel === selectedPanel);
+      });
+    }
+
     tabs.forEach(tab => {
       tab.addEventListener("click", () => {
-        const target = tab.dataset.tab;
-
-        tabs.forEach(item => {
-          item.classList.remove("active");
-          item.setAttribute("aria-selected", "false");
-        });
-
-        panels.forEach(panel => panel.classList.remove("active"));
-
-        tab.classList.add("active");
-        tab.setAttribute("aria-selected", "true");
-
-        document.getElementById(target)?.classList.add("active");
+        activateTab(tab.dataset.tab);
       });
     });
 
-    document.getElementById("refreshAccount").addEventListener("click", () => {
-      location.reload();
+    // WEBSITE NAVIGATION
+    const pagesButton = document.getElementById("pagesButton");
+    const pagesDropdown = document.getElementById("pagesDropdown");
+
+    pagesButton.addEventListener("click", () => {
+      const open = pagesDropdown.classList.toggle("open");
+      pagesButton.setAttribute("aria-expanded", String(open));
     });
 
+    // MOBILE NAVIGATION
+    const mobileMenuButton = document.getElementById("mobileMenuButton");
+    const mobileNavPanel = document.getElementById("mobileNavPanel");
+
+    mobileMenuButton.addEventListener("click", () => {
+      const open = mobileNavPanel.classList.toggle("open");
+      mobileMenuButton.setAttribute("aria-expanded", String(open));
+      mobileMenuButton.textContent = open ? "✕" : "☰";
+    });
+
+    mobileNavPanel.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        mobileNavPanel.classList.remove("open");
+        mobileMenuButton.setAttribute("aria-expanded", "false");
+        mobileMenuButton.textContent = "☰";
+      });
+    });
+
+    // WEBSITE SEARCH
+    const searchButton = document.getElementById("searchButton");
+    const searchPanel = document.getElementById("searchPanel");
+    const siteSearch = document.getElementById("siteSearch");
+    const searchResults = document.getElementById("searchResults");
+
+    const sitePages = [
+      { name: "Home", url: "index.html", keywords: "main homepage fuse" },
+      { name: "Tools", url: "tools.html", keywords: "utilities tools" },
+      { name: "Designs", url: "design.html", keywords: "liveries designs graphics" },
+      { name: "Settings", url: "settings.html", keywords: "account preferences" },
+      { name: "Documentation", url: "docs.html", keywords: "docs tutorials guides" },
+      { name: "Support", url: "support.html", keywords: "help contact assistance" },
+      { name: "Resources", url: "links.html", keywords: "downloads links" },
+      { name: "Customise", url: "customise.html", keywords: "appearance customise" },
+      { name: "Login", url: "login.html", keywords: "discord sign in" }
+    ];
+
+    searchButton.addEventListener("click", () => {
+      const open = searchPanel.classList.toggle("open");
+      searchButton.setAttribute("aria-expanded", String(open));
+      if (open) siteSearch.focus();
+    });
+
+    function searchWebsite() {
+      const query = siteSearch.value.trim().toLowerCase();
+      searchResults.replaceChildren();
+
+      if (!query) {
+        const p = document.createElement("p");
+        p.textContent = "Search for a page or resource.";
+        searchResults.appendChild(p);
+        return;
+      }
+
+      const matches = sitePages.filter(page =>
+        page.name.toLowerCase().includes(query) ||
+        page.keywords.toLowerCase().includes(query)
+      );
+
+      if (!matches.length) {
+        const p = document.createElement("p");
+        p.textContent = "No matching pages found.";
+        searchResults.appendChild(p);
+        return;
+      }
+
+      matches.forEach(page => {
+        const link = document.createElement("a");
+        link.href = page.url;
+        link.textContent = page.name + " →";
+        searchResults.appendChild(link);
+      });
+    }
+
+    siteSearch.addEventListener("input", searchWebsite);
+
+    siteSearch.addEventListener("keydown", event => {
+      if (event.key === "Enter") {
+        const first = searchResults.querySelector("a");
+        if (first) window.location.href = first.href;
+      }
+    });
+
+    // CLOSE MENUS
+    document.addEventListener("click", event => {
+      if (!event.target.closest(".nav-dropdown-wrap")) {
+        pagesDropdown.classList.remove("open");
+        pagesButton.setAttribute("aria-expanded", "false");
+      }
+
+      if (!event.target.closest(".search-wrap")) {
+        searchPanel.classList.remove("open");
+        searchButton.setAttribute("aria-expanded", "false");
+      }
+
+      if (!event.target.closest(".account-area")) {
+        accountMenu.classList.remove("open");
+        accountButton.setAttribute("aria-expanded", "false");
+      }
+
+      if (!event.target.closest(".pt-nav")) {
+        mobileNavPanel.classList.remove("open");
+        mobileMenuButton.setAttribute("aria-expanded", "false");
+        mobileMenuButton.textContent = "☰";
+      }
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") {
+        pagesDropdown.classList.remove("open");
+        searchPanel.classList.remove("open");
+        accountMenu.classList.remove("open");
+        mobileNavPanel.classList.remove("open");
+
+        pagesButton.setAttribute("aria-expanded", "false");
+        searchButton.setAttribute("aria-expanded", "false");
+        accountButton.setAttribute("aria-expanded", "false");
+        mobileMenuButton.setAttribute("aria-expanded", "false");
+        mobileMenuButton.textContent = "☰";
+      }
+    });
+
+    // DISCORD ACCOUNT
+    const loginLink = document.getElementById("loginLink");
+    const accountButton = document.getElementById("accountButton");
+    const accountMenu = document.getElementById("accountMenu");
+
+    function getDiscordAvatar(user) {
+      if (user.avatar) {
+        const extension = user.avatar.startsWith("a_") ? "gif" : "png";
+
+        return `https://cdn.discordapp.com/avatars/${encodeURIComponent(user.id)}/${encodeURIComponent(user.avatar)}.${extension}?size=256`;
+      }
+
+      const defaultAvatar = Number((BigInt(user.id) >> 22n) % 6n);
+      return `https://cdn.discordapp.com/embed/avatars/${defaultAvatar}.png`;
+    }
+
+    function getDiscordCreationDate(id) {
+      try {
+        const discordEpoch = 1420070400000;
+        const timestamp = Number(BigInt(id) >> 22n) + discordEpoch;
+
+        return new Date(timestamp).toLocaleDateString("en-GB", {
+          day: "numeric",
+          month: "long",
+          year: "numeric"
+        });
+      } catch {
+        return "Not available";
+      }
+    }
+
+    function getUserRole(user) {
+      // These values must come from your trusted server-side account data.
+      const role = String(user.role || "").toLowerCase();
+      const roles = Array.isArray(user.roles)
+        ? user.roles.map(value => String(value).toLowerCase())
+        : [];
+
+      if (role === "staff" || roles.includes("staff")) return "Staff";
+      if (role === "tester" || roles.includes("tester")) return "Tester";
+
+      return "Member";
+    }
+
+    function applyUserRole(user) {
+      const role = getUserRole(user);
+      const badge = document.getElementById("profileRole");
+
+      badge.className = "role-badge";
+      badge.textContent = "";
+
+      document.getElementById("accountRank").textContent = role;
+
+      if (role === "Staff") {
+        badge.textContent = "✦ Fuse Staff";
+        badge.classList.add("staff");
+      } else if (role === "Tester") {
+        badge.textContent = "◆ Fuse Tester";
+        badge.classList.add("tester");
+      }
+    }
+
+    async function loadAccount() {
+      const message = document.getElementById("accountMessage");
+
+      message.textContent = "Loading account information...";
+
+      try {
+        const response = await fetch("/api/auth/me", {
+          credentials: "same-origin"
+        });
+
+        if (response.status === 401) {
+          loginLink.style.display = "inline-block";
+          accountButton.style.display = "none";
+
+          document.getElementById("profileName").textContent = "Not connected";
+          document.getElementById("profileHandle").textContent =
+            "Log in with Discord to view your account.";
+          document.getElementById("profileId").textContent =
+            "Discord ID: Not connected";
+
+          document.getElementById("profileAvatar").style.display = "none";
+          document.getElementById("avatarFallback").style.display = "grid";
+          document.getElementById("avatarFallback").textContent = "?";
+
+          document.getElementById("profileRole").className = "role-badge";
+          document.getElementById("profileRole").textContent = "";
+          document.getElementById("accountRank").textContent = "Member";
+          document.getElementById("joinedDate").textContent = "Not available";
+
+          message.textContent = "You are not logged in. Use Login with Discord to connect your account.";
+          return;
+        }
+
+        if (!response.ok) {
+          throw new Error("Account request failed");
+        }
+
+        const data = await response.json();
+
+        if (!data.loggedIn || !data.user) {
+          throw new Error("No account information returned");
+        }
+
+        const user = data.user;
+        const avatar = getDiscordAvatar(user);
+        const displayName = user.globalName || user.global_name || user.username;
+
+        loginLink.style.display = "none";
+        accountButton.style.display = "flex";
+
+        document.getElementById("navAvatar").src = avatar;
+        document.getElementById("menuAvatar").src = avatar;
+
+        document.getElementById("navUsername").textContent = displayName;
+        document.getElementById("menuUsername").textContent = user.username;
+        document.getElementById("menuDisplayName").textContent = displayName;
+        document.getElementById("menuId").textContent = "Discord ID: " + user.id;
+
+        const profileAvatar = document.getElementById("profileAvatar");
+        profileAvatar.src = avatar;
+        profileAvatar.style.display = "block";
+        document.getElementById("avatarFallback").style.display = "none";
+
+        document.getElementById("profileName").textContent = displayName;
+        document.getElementById("profileHandle").textContent =
+          "@" + user.username;
+        document.getElementById("profileId").textContent =
+          "Discord ID: " + user.id;
+
+        document.getElementById("joinedDate").textContent =
+          getDiscordCreationDate(user.id);
+
+        applyUserRole(user);
+
+        const role = getUserRole(user);
+        document.getElementById("menuRole").textContent =
+          role === "Member" ? "Fuse Member" : "Fuse " + role;
+
+        message.textContent = "Your Discord account is successfully connected to Fuse Creations.";
+
+      } catch (error) {
+        console.error("Discord account loading failed:", error);
+        message.textContent = "Unable to load your account information. Please try again.";
+      }
+    }
+
+    accountButton.addEventListener("click", () => {
+      const open = accountMenu.classList.toggle("open");
+      accountButton.setAttribute("aria-expanded", String(open));
+    });
+
+    document.getElementById("refreshAccount").addEventListener("click", () => {
+      loadAccount();
+    });
+
+    document.getElementById("logoutButton").addEventListener("click", async () => {
+      try {
+        const response = await fetch("/api/auth/logout", {
+          method: "POST",
+          credentials: "same-origin"
+        });
+
+        if (response.ok) {
+          window.location.reload();
+        } else {
+          alert("Unable to log out. Please try again.");
+        }
+      } catch (error) {
+        alert("Could not connect to Fuse Creations.");
+      }
+    });
+
+    // FOOTER YEAR
     document.getElementById("year").textContent =
       new Date().getFullYear();
+
+    // LOAD ACCOUNT
+    loadAccount();
   </script>
 
 </body>
 </html>
-
