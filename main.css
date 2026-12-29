@@ -60,9 +60,9 @@ button{cursor:pointer}
 .hero{position:relative;isolation:isolate;overflow:hidden;text-align:center;color:#fff;padding:60px 20px 70px;background:#0b1020}
 .slide{position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity 1.2s;background:center/cover}
 .slide.on{opacity:1}
-.i0{background-image:linear-gradient(#0b102099,#0b102066 45%,#070b14e6),url("hero.jpg")}
-.i1{background-image:linear-gradient(#0b102099,#0b102066 45%,#070b14e6),url("hero-2.jpg")}
-.i2{background-image:linear-gradient(#0b102099,#0b102066 45%,#070b14e6),url("hero-3.jpg")}
+.i0{background-image:linear-gradient(#0b102099,#0b102066 45%,#070b14e6),url("bg1.png"),url("bg1.jpg")}
+.i1{background-image:linear-gradient(#0b102099,#0b102066 45%,#070b14e6),url("bg2.png"),url("bg2.jpg")}
+.i2{background-image:linear-gradient(#0b102099,#0b102066 45%,#070b14e6),url("bg3.png"),url("bg3.jpg")}
 .hero .slide{animation:fade 18s infinite}
 .hero .i0{animation-delay:-1s}
 .hero .i1{animation-delay:5s}
