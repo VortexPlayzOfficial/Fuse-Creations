@@ -1,846 +1,109 @@
-<!doctype html>
-<html lang="en-GB">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a0a0a">
 
-  <title>Fuse Creations</title>
-  <meta name="description" content="Resources, tools and documentation for ER:LC and Oxford designers.">
-
-  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script>
-  try {
-    document.documentElement.dataset.theme =
-      localStorage.getItem("fuse-theme") || "navy";
-  } catch {
-    document.documentElement.dataset.theme = "navy";
-  }
-</script>
-  <link rel="stylesheet" href="main.css">
-
-  <style>
-    /* NAVIGATION */
-    .pt-nav {
-      position: sticky;
-      top: 0;
-      z-index: 500;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-    }
-
-    .nav-brand {
-      color: white;
-      text-decoration: none;
-      font-size: 23px;
-      font-weight: 800;
-      flex-shrink: 0;
-    }
-
-    .nav-brand em {
-      color: #65a5ff;
-      font-style: normal;
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .nav-dropdown-wrap,
-    .search-wrap,
-    .account-area {
-      position: relative;
-    }
-
-    .nav-toggle,
-    .search-button {
-      background: #111c30;
-      color: white;
-      border: 1px solid #29436b;
-      border-radius: 9px;
-      padding: 11px 15px;
-      cursor: pointer;
-      font: inherit;
-      font-size: 13px;
-    }
-
-    .nav-toggle:hover,
-    .search-button:hover {
-      background: #1a2d49;
-    }
-
-    .nav-dropdown {
-      display: none;
-      position: absolute;
-      top: calc(100% + 12px);
-      left: 0;
-      width: 235px;
-      padding: 9px;
-      background: #111c30;
-      border: 1px solid #29436b;
-      border-radius: 12px;
-      box-shadow: 0 12px 35px #0009;
-      z-index: 600;
-    }
-
-    .nav-dropdown.open {
-      display: block;
-    }
-
-    .nav-dropdown a {
-      display: block;
-      color: #dce8fa;
-      text-decoration: none;
-      padding: 12px;
-      border-radius: 7px;
-      font-size: 13px;
-    }
-
-    .nav-dropdown a:hover {
-      background: #203756;
-      color: #65a5ff;
-    }
-
-    .dropdown-heading {
-      color: #7f9abe;
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      padding: 10px 12px 5px;
-    }
-
-    /* SEARCH */
-    .search-panel {
-      display: none;
-      position: absolute;
-      top: calc(100% + 12px);
-      right: 0;
-      width: min(340px, 85vw);
-      padding: 14px;
-      background: #111c30;
-      border: 1px solid #29436b;
-      border-radius: 12px;
-      box-shadow: 0 12px 35px #0009;
-      z-index: 600;
-    }
-
-    .search-panel.open {
-      display: block;
-    }
-
-    .search-panel input {
-      width: 100%;
-      box-sizing: border-box;
-      padding: 12px;
-      color: white;
-      background: #070d19;
-      border: 1px solid #29436b;
-      border-radius: 8px;
-      outline: none;
-      font: inherit;
-      font-size: 13px;
-    }
-
-    .search-panel input:focus {
-      border-color: #65a5ff;
-    }
-
-    .search-results {
-      margin-top: 10px;
-      max-height: 280px;
-      overflow-y: auto;
-    }
-
-    .search-results a {
-      display: block;
-      padding: 11px;
-      color: #dce8fa;
-      text-decoration: none;
-      border-radius: 7px;
-      font-size: 13px;
-    }
-
-    .search-results a:hover {
-      background: #203756;
-      color: #65a5ff;
-    }
-
-    .search-results p {
-      color: #a9b6d0;
-      font-size: 12px;
-      padding: 5px;
-    }
-
-    /* MOBILE NAV */
-    .mobile-menu-button {
-      display: none;
-      background: #111c30;
-      border: 1px solid #29436b;
-      color: white;
-      padding: 10px 13px;
-      border-radius: 9px;
-      cursor: pointer;
-      font-size: 18px;
-    }
-
-    .mobile-nav-panel {
-      display: none;
-      position: absolute;
-      top: 100%;
-      left: 0;
-      right: 0;
-      padding: 15px;
-      background: #0b1220;
-      border: 1px solid #29436b;
-      border-radius: 0 0 12px 12px;
-      box-shadow: 0 12px 30px #0009;
-    }
-
-    .mobile-nav-panel.open {
-      display: block;
-    }
-
-    .mobile-nav-panel a {
-      display: block;
-      color: white;
-      text-decoration: none;
-      padding: 13px;
-      border-radius: 7px;
-      font-size: 14px;
-    }
-
-    .mobile-nav-panel a:hover {
-      background: #203756;
-      color: #65a5ff;
-    }
-
-    /* ACCOUNT */
-    .account-button {
-      display: none;
-      align-items: center;
-      gap: 10px;
-      padding: 5px 12px 5px 5px;
-      border-radius: 30px;
-      background: #111c30;
-      border: 1px solid #29436b;
-      color: white;
-      cursor: pointer;
-    }
-
-    .account-button img {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      object-fit: cover;
-    }
-
-    .account-button span {
-      font-size: 13px;
-      font-weight: 600;
-    }
-
-    .account-menu {
-      display: none;
-      position: absolute;
-      top: 55px;
-      right: 0;
-      width: 230px;
-      padding: 16px;
-      background: #111c30;
-      border: 1px solid #29436b;
-      border-radius: 12px;
-      z-index: 700;
-      box-shadow: 0 12px 35px #0009;
-    }
-
-    .account-menu.open {
-      display: block;
-    }
-
-    .account-menu img {
-      width: 55px;
-      height: 55px;
-      border-radius: 50%;
-      display: block;
-      margin-bottom: 10px;
-    }
-
-    .account-menu p {
-      color: #a9b6d0;
-      font-size: 12px;
-      overflow-wrap: anywhere;
-      margin: 5px 0;
-    }
-
-    .account-menu button {
-      width: 100%;
-      margin-top: 14px;
-    }
-
-    /* PAGE */
-    .welcome {
-      display: none;
-      width: min(900px, 92%);
-      margin: 25px auto 0;
-      padding: 18px;
-      background: #111c30;
-      border: 1px solid #29436b;
-      border-radius: 12px;
-      text-align: left;
-    }
-
-    .welcome strong,
-    .feature-card h3 {
-      color: #65a5ff;
-    }
-
-    .welcome p,
-    .feature-card p {
-      color: #a9b6d0;
-    }
-
-    .features {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-      margin-top: 25px;
-    }
-
-    .feature-card {
-      padding: 22px;
-      background: linear-gradient(145deg, #111c30, #0b1220);
-      border: 1px solid #263b5d;
-      border-radius: 12px;
-    }
-
-    .feature-card h3 {
-      margin-bottom: 8px;
-    }
-
-    .feature-card p {
-      font-size: 14px;
-    }
-
-    .feature-card a {
-      display: inline-block;
-      margin-top: 15px;
-      color: #65a5ff;
-      font-weight: 600;
-      font-size: 13px;
-    }
-
-    .hero .mark,
-    .hero .hero-subtitle {
-      color: white;
-    }
-
-    .hero .row {
-      flex-direction: row;
-      justify-content: center;
-    }
-
-    @media(max-width: 700px) {
-      .pt-nav {
-        flex-wrap: wrap;
-      }
-
-      .desktop-navigation {
-        display: none !important;
-      }
-
-      .mobile-menu-button {
-        display: block;
-      }
-
-      .nav-actions {
-        gap: 7px;
-      }
-
-      .account-button span {
-        display: none;
-      }
-
-      .hero .row {
-        flex-direction: column;
-      }
-    }
-  </style>
+    <title>Fuse Creations</title>
+    <meta name="description" content="Discover tools and designs for ER:LC and Oxford Response.">
+    <link rel="stylesheet" href="main.css">
 </head>
-
 <body>
 
-  <!-- NAVIGATION -->
-  <nav class="pt-nav" aria-label="Main navigation">
+    <header>
+        <nav>
+            <a href="/" class="logo">Fuse.</a>
 
-    <a href="index.html" class="nav-brand">
-      FUSE<em>.</em>
-    </a>
+            <div class="nav-links">
+                <a href="tools.html">Tools</a>
+                <a href="about.html">About Us</a>
+                <a href="creations.html">Creations</a>
+                <a href="docs.html">Documentions</a>
+            </div>
 
-    <div class="nav-actions">
+            <a href="#contact" class="nav-button">Get Started</a>
+        </nav>
+    </header>
 
-      <!-- Desktop dropdown -->
-      <div class="nav-dropdown-wrap desktop-navigation">
-        <button class="nav-toggle" id="pagesButton" type="button"
-          aria-expanded="false" aria-controls="pagesDropdown">
-          Explore ▾
-        </button>
+    <main>
+        <section id="home" class="hero">
 
-        <div class="nav-dropdown" id="pagesDropdown">
-          <div class="dropdown-heading">Navigate website</div>
-          <a href="index.html">Home</a>
-          <a href="home.html">Tools</a>
-          <a href="design.html">Designs</a>
-          <a href="settings.html">Settings</a>
-          <a href="docs.html">Documentation</a>
-          <a href="support.html">Support</a>
-          <a href="links.html">Resources</a>
+            <div class="hero-content">
+                <span class="hero-label">Welcome to Fuse</span>
+
+                <h1>
+                    Explore from the vast majority of<br>
+                    <span>tools and features for ER:LC and Oxford Response.</span>
+                </h1>
+
+                <p>
+                    Fuse Creations is a similar tool to ERLCX and Loom Creative but for Oxford Response and ER:LC.
+                    We provide high quality tools for your creations and help them get seen.
+                </p>
+                
+                
+                <footer class="site-footer">
+
+    <div class="footer-top">
+        <div class="footer-brand">
+            <h2>Fuse Creations</h2>
+            <p>
+                The leading platform for designers across ER:LC and Oxford Response.
+            </p>
         </div>
-      </div>
-
-      <!-- Search -->
-      <div class="search-wrap">
-        <button class="search-button" id="searchButton" type="button"
-          aria-expanded="false" aria-controls="searchPanel">
-          Search
-        </button>
-
-        <div class="search-panel" id="searchPanel">
-          <input
-            type="search"
-            id="siteSearch"
-            placeholder="Search Fuse Creations..."
-            autocomplete="off"
-            aria-label="Search website pages">
-
-          <div class="search-results" id="searchResults">
-            <p>Search for a page or resource.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Mobile menu -->
-      <button class="mobile-menu-button" id="mobileMenuButton"
-        type="button" aria-expanded="false" aria-controls="mobileNavPanel"
-        aria-label="Open navigation menu">
-        ☰
-      </button>
-
-      <!-- Discord account -->
-      <div class="account-area">
-
-        <a href="/api/auth/discord/login" class="login-toggle" id="loginLink">
-          Login with Discord
-        </a>
-
-        <button type="button" class="account-button" id="accountButton"
-          aria-expanded="false" aria-controls="accountMenu">
-          <img id="navAvatar" src="" alt="Discord avatar">
-          <span id="navUsername">Account</span>
-        </button>
-
-        <div class="account-menu" id="accountMenu">
-          <img id="menuAvatar" src="" alt="Discord profile picture">
-          <strong id="menuUsername">Discord user</strong>
-          <p id="menuDisplayName"></p>
-          <p id="menuId"></p>
-          <button type="button" id="logoutButton">Log out</button>
-        </div>
-
-      </div>
     </div>
 
-    <!-- Mobile dropdown links -->
-    <div class="mobile-nav-panel" id="mobileNavPanel">
-      <a href="index.html">Home</a>
-      <a href="tools.html">Tools</a>
-      <a href="design.html">Designs</a>
-      <a href="settings.html">Settings</a>
-      <a href="docs.html">Documentation</a>
-      <a href="support.html">Support</a>
-      <a href="links.html">Resources</a>
-    </div>
+    <div class="footer-grid">
 
-  </nav>
-
-  <!-- HERO -->
-  <header class="hero">
-
-    <div class="slide i0 on"></div>
-    <div class="slide i1"></div>
-    <div class="slide i2"></div>
-
-    <div class="mark">FUSE</div>
-    <div class="wire"></div>
-
-    <h1 id="heroTitle">Built for ER:LC and Oxford Designers.</h1>
-
-    <p class="hero-subtitle" id="heroDescription">
-      Resources, tools and documentation for ER:LC and Oxford Response.
-    </p>
-
-    <div class="row">
-      <a class="btn blue" href="tools.html">Get started</a>
-      <a class="btn" href="docs.html">Explore docs</a>
-    </div>
-
-  </header>
-
-  <!-- WELCOME -->
-  <div class="welcome" id="welcome">
-    <h2>Welcome back, <strong id="welcomeName"></strong>!</h2>
-    <p>Your Discord account is connected to Fuse Creations.</p>
-  </div>
-
-  <!-- MAIN CONTENT -->
-  <section>
-    <h2>Explore Fuse Creations</h2>
-
-    <p style="color:#a9b6d0">
-      Everything you need to create, explore and develop your ER:LC and Oxford experiences.
-    </p>
-
-    <div class="features">
-
-      <div class="feature-card">
-        <h3>Tools</h3>
-        <p>Explore useful tools and resources for your creations.</p>
-        <a href="tools.html">Explore tools →</a>
-      </div>
-
-      <div class="feature-card">
-        <h3>Designs</h3>
-        <p>Discover liveries, designs and creative resources.</p>
-        <a href="design.html">View designs →</a>
-      </div>
-
-      <div class="feature-card">
-        <h3>Documentation</h3>
-        <p>Learn how to use Fuse Creations and its resources.</p>
-        <a href="docs.html">Read documentation →</a>
-      </div>
-
-      <div class="feature-card">
-        <h3>Support</h3>
-        <p>Find help with your account, tools and resources.</p>
-        <a href="support.html">Get support →</a>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer id="foot">
-    <div class="in">
-
-      <b>FUSE<em>.</em></b>
-
-      <p>Resources, tools and experiences for ER:LC creators.</p>
-
-      <div class="cols">
-
-        <div>
-          <h3>Fuse</h3>
-          <a href="index.html">Home</a>
-          <a href="#">Community server</a>
-          <a href="#">About us</a>
-          <a href="#">Updates</a>
+        <div class="footer-column">
+            <h3>COMPANY</h3>
+            <a href="/">Home</a>
+            <a href="/about">About Us</a>
+            <a href="/pro">Premium</a>
+            <a href="/changelog">Changelogs</a>
+            <a href="/blog">Blogs</a>
         </div>
 
-        <div>
-          <h3>Tools &amp; resources</h3>
-          <a href="docs.html">Documentation</a>
-          <a href="links.html">Resources</a>
-          <a href="#">Guides</a>
-          <a href="design.html">Liveries</a>
+        <div class="footer-column">
+            <h3>TOOLS & RESOURCES</h3>
+            <a href="/tools">All Tools</a>
+            <a href="/knowledgebase">Knowledgebase</a>
+            <a href="/archive">Asset Archive</a>
+            <a href="/converter">Colour Converter</a>
+            <a href="/editor">Asset Editor</a>
+            <a href="/resources">Resources</a>
         </div>
 
-        <div>
-          <h3>Help</h3>
-          <a href="support.html">Contact support</a>
-          <a href="#">Takedown request</a>
-          <a href="#">FAQ</a>
+        <div class="footer-column">
+            <h3>SUPPORT</h3>
+            <a href="/support">Contact Support</a>
+            <a href="/discord">Support Server</a>
+            <a href="/faq">Frequently Asked Questions</a>
+            <a href="/report">Report an Issue</a>
         </div>
 
-        <div>
-          <h3>Policies</h3>
-          <a href="#">Terms of service</a>
-          <a href="#">Privacy policy</a>
-          <a href="#">Site guidelines</a>
-          <a href="#">Asset usage</a>
+        <div class="footer-column">
+            <h3>LEGAL</h3>
+            <a href="/policies">All Policies</a>
+            <a href="/guidelines">Site Guidelines</a>
+            <a href="/terms">Terms of Service</a>
+            <a href="/privacy">Privacy Policy</a>
+            <a href="/cookies">Cookie Policy</a>
         </div>
-
-      </div>
-
-      <hr>
-
-      <p>© 2026 Fuse Creations. All Rights Reserved.</p>
-
-      <small>
-        Fuse Creations is not affiliated with or endorsed by Roblox,
-        Police Roleplay Community or any real or depicted agency.
-      </small>
 
     </div>
-  </footer>
 
-  <script>
-    // BACKGROUND SLIDESHOW
-    const slides = document.querySelectorAll(".slide");
+    <div class="footer-bottom">
+        <p>© 2026 Fuse Creations. All Rights Reserved.</p>
 
-    function showSlide() {
-      const index = Math.floor(Date.now() / 600000) % slides.length;
+        <p class="footer-disclaimer">
+            Fuse Creations is an independent platform and is not
+            affiliated with or endorsed by Roblox Corporation, Police Roleplay Community or Oxford Response.
+        </p>
+    </div>
 
-      slides.forEach((slide, i) => {
-        slide.classList.toggle("on", i === index);
-      });
-    }
+</footer>
 
-    showSlide();
-    setInterval(showSlide, 60000);
-
-
-    // DROPDOWN NAVIGATION
-    const pagesButton = document.getElementById("pagesButton");
-    const pagesDropdown = document.getElementById("pagesDropdown");
-
-    pagesButton.addEventListener("click", () => {
-      const open = pagesDropdown.classList.toggle("open");
-      pagesButton.setAttribute("aria-expanded", String(open));
-    });
-
-
-    // MOBILE NAVIGATION
-    const mobileMenuButton = document.getElementById("mobileMenuButton");
-    const mobileNavPanel = document.getElementById("mobileNavPanel");
-
-    mobileMenuButton.addEventListener("click", () => {
-      const open = mobileNavPanel.classList.toggle("open");
-      mobileMenuButton.setAttribute("aria-expanded", String(open));
-      mobileMenuButton.setAttribute(
-        "aria-label",
-        open ? "Close navigation menu" : "Open navigation menu"
-      );
-      mobileMenuButton.textContent = open ? "✕" : "☰";
-    });
-
-    mobileNavPanel.querySelectorAll("a").forEach(link => {
-      link.addEventListener("click", () => {
-        mobileNavPanel.classList.remove("open");
-        mobileMenuButton.setAttribute("aria-expanded", "false");
-        mobileMenuButton.textContent = "☰";
-      });
-    });
-
-
-    // WEBSITE SEARCH
-    const searchButton = document.getElementById("searchButton");
-    const searchPanel = document.getElementById("searchPanel");
-    const siteSearch = document.getElementById("siteSearch");
-    const searchResults = document.getElementById("searchResults");
-
-    // Add more pages here whenever you create them.
-    const sitePages = [
-      { name: "Home", url: "index.html", keywords: "main homepage fuse" },
-      { name: "Tools", url: "tools.html", keywords: "utilities tools resources" },
-      { name: "Designs", url: "design.html", keywords: "liveries designs graphics" },
-      { name: "Settings", url: "settings.html", keywords: "account preferences customise" },
-      { name: "Documentation", url: "docs.html", keywords: "docs tutorials instructions guides" },
-      { name: "Support", url: "support.html", keywords: "help contact assistance" },
-      { name: "Resources", url: "links.html", keywords: "downloads links resources" },
-      { name: "Customise", url: "customise.html", keywords: "customise appearance preferences" },
-      { name: "Login", url: "login.html", keywords: "discord sign in account" }
-    ];
-
-    searchButton.addEventListener("click", () => {
-      const open = searchPanel.classList.toggle("open");
-      searchButton.setAttribute("aria-expanded", String(open));
-
-      if (open) {
-        siteSearch.focus();
-      }
-    });
-
-    function searchWebsite() {
-      const query = siteSearch.value.trim().toLowerCase();
-
-      searchResults.replaceChildren();
-
-      if (!query) {
-        const message = document.createElement("p");
-        message.textContent = "Search for a page or resource.";
-        searchResults.appendChild(message);
-        return;
-      }
-
-      const matches = sitePages.filter(page => {
-        return (
-          page.name.toLowerCase().includes(query) ||
-          page.keywords.toLowerCase().includes(query)
-        );
-      });
-
-      if (matches.length === 0) {
-        const message = document.createElement("p");
-        message.textContent = "No matching pages found.";
-        searchResults.appendChild(message);
-        return;
-      }
-
-      matches.forEach(page => {
-        const link = document.createElement("a");
-        link.href = page.url;
-        link.textContent = page.name + " →";
-        searchResults.appendChild(link);
-      });
-    }
-
-    siteSearch.addEventListener("input", searchWebsite);
-
-    siteSearch.addEventListener("keydown", event => {
-      if (event.key === "Enter") {
-        const firstResult = searchResults.querySelector("a");
-
-        if (firstResult) {
-          window.location.href = firstResult.href;
-        }
-      }
-    });
-
-
-    // CLOSE MENUS WHEN CLICKING OUTSIDE
-    document.addEventListener("click", event => {
-      if (!event.target.closest(".nav-dropdown-wrap")) {
-        pagesDropdown.classList.remove("open");
-        pagesButton.setAttribute("aria-expanded", "false");
-      }
-
-      if (!event.target.closest(".search-wrap")) {
-        searchPanel.classList.remove("open");
-        searchButton.setAttribute("aria-expanded", "false");
-      }
-
-      if (!event.target.closest(".account-area")) {
-        accountMenu.classList.remove("open");
-        accountButton.setAttribute("aria-expanded", "false");
-      }
-
-      if (!event.target.closest(".pt-nav")) {
-        mobileNavPanel.classList.remove("open");
-        mobileMenuButton.setAttribute("aria-expanded", "false");
-        mobileMenuButton.textContent = "☰";
-      }
-    });
-
-    // CLOSE MENUS WITH ESCAPE
-    document.addEventListener("keydown", event => {
-      if (event.key === "Escape") {
-        pagesDropdown.classList.remove("open");
-        searchPanel.classList.remove("open");
-        accountMenu.classList.remove("open");
-        mobileNavPanel.classList.remove("open");
-
-        pagesButton.setAttribute("aria-expanded", "false");
-        searchButton.setAttribute("aria-expanded", "false");
-        accountButton.setAttribute("aria-expanded", "false");
-        mobileMenuButton.setAttribute("aria-expanded", "false");
-        mobileMenuButton.textContent = "☰";
-      }
-    });
-
-
-    // DISCORD ACCOUNT
-    const loginLink = document.getElementById("loginLink");
-    const accountButton = document.getElementById("accountButton");
-    const accountMenu = document.getElementById("accountMenu");
-
-    function getDiscordAvatar(user) {
-      if (user.avatar) {
-        const extension = user.avatar.startsWith("a_") ? "gif" : "png";
-
-        return `https://cdn.discordapp.com/avatars/${encodeURIComponent(user.id)}/${encodeURIComponent(user.avatar)}.${extension}?size=128`;
-      }
-
-      const defaultAvatar = Number(
-        (BigInt(user.id) >> 22n) % 6n
-      );
-
-      return `https://cdn.discordapp.com/embed/avatars/${defaultAvatar}.png`;
-    }
-
-    async function loadAccount() {
-      try {
-        const response = await fetch("/api/auth/me", {
-          credentials: "same-origin"
-        });
-
-        if (response.status === 401) return;
-
-        if (!response.ok) {
-          throw new Error("Account request failed");
-        }
-
-        const data = await response.json();
-
-        if (!data.loggedIn || !data.user) return;
-
-        const user = data.user;
-        const avatar = getDiscordAvatar(user);
-
-        loginLink.style.display = "none";
-        accountButton.style.display = "flex";
-
-        document.getElementById("navAvatar").src = avatar;
-        document.getElementById("menuAvatar").src = avatar;
-
-        document.getElementById("navUsername").textContent =
-          user.globalName || user.username;
-
-        document.getElementById("menuUsername").textContent =
-          user.username;
-
-        document.getElementById("menuDisplayName").textContent =
-          user.globalName || user.username;
-
-        document.getElementById("menuId").textContent =
-          "Discord ID: " + user.id;
-
-        document.getElementById("welcomeName").textContent =
-          user.globalName || user.username;
-
-        document.getElementById("welcome").style.display = "block";
-
-      } catch (error) {
-        console.error("Discord account loading failed:", error);
-      }
-    }
-
-    accountButton.addEventListener("click", () => {
-      const open = accountMenu.classList.toggle("open");
-      accountButton.setAttribute("aria-expanded", String(open));
-    });
-
-    document.getElementById("logoutButton").addEventListener("click", async () => {
-      try {
-        const response = await fetch("/api/auth/logout", {
-          method: "POST",
-          credentials: "same-origin"
-        });
-
-        if (response.ok) {
-          window.location.reload();
-        } else {
-          alert("Unable to log out. Please try again.");
-        }
-      } catch (error) {
-        alert("Could not connect to Fuse Creations.");
-      }
-    });
-
-    loadAccount();
-  </script>
-
-</body>
-</html>
+            
+        
