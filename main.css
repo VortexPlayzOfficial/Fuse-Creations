@@ -5,59 +5,139 @@ a{color:inherit;text-decoration:none}
 
 /* NAVIGATION */
 
-nav{
-position:sticky;
-top:0;
-z-index:100;
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:12px;
-padding:13px 22px;
-background:rgba(7,10,18,.78);
-backdrop-filter:blur(20px) saturate(150%);
--webkit-backdrop-filter:blur(20px) saturate(150%);
-border-bottom:1px solid rgba(85,125,190,.22);
-box-shadow:0 8px 30px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.035)
+
+.pt-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    width: 100%;
+    padding: 14px 28px;
+    background: rgba(8, 9, 13, .94);
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    border-bottom: 1px solid rgba(255,255,255,.07);
+    box-shadow: 0 8px 30px rgba(0,0,0,.2);
+    box-sizing: border-box;
 }
-nav b{font-size:24px;font-weight:800;letter-spacing:-1px}
-nav b em{color:#5298ff;font-style:normal}
-nav div{display:flex;align-items:center;gap:5px;font-size:13px}
-nav div a{
-padding:10px 15px;
-border-radius:9px;
-color:#aab8cf;
-font-weight:600;
-transition:all .25s ease
+
+.pt-nav b {
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -1.2px;
+    color: #fff;
+    white-space: nowrap;
 }
-nav div a:hover{
-color:#fff;
-background:rgba(47,123,255,.12);
-box-shadow:inset 0 0 0 1px rgba(80,145,255,.14)
+
+.pt-nav b em {
+    color: #5298ff;
+    font-style: normal;
 }
-nav div a.active{
-color:#fff;
-background:rgba(47,123,255,.17);
-box-shadow:inset 0 0 0 1px rgba(80,145,255,.22)
+
+.pt-nav div {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 13px;
 }
-nav input{
-flex:1;
-min-width:0;
-max-width:380px;
-margin:0 0 0 auto;
-padding:10px 14px;
-background:rgba(17,27,46,.8);
-border:1px solid rgba(90,125,180,.25);
-border-radius:9px;
-color:#fff;
-transition:.25s
+
+.pt-nav div a {
+    position: relative;
+    padding: 10px 16px;
+    border-radius: 8px;
+    color: #92939e;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all .2s ease;
 }
-nav input:focus{
-outline:none;
-border-color:#438cff;
-box-shadow:0 0 0 3px rgba(47,123,255,.12)
+
+.pt-nav div a:hover {
+    color: #fff;
+    background: rgba(255,255,255,.055);
 }
-nav .btn{padding:10px 15px}
+
+.pt-nav div a.active {
+    color: #fff;
+    background: rgba(255,255,255,.09);
+}
+
+.pt-nav div a.active::after {
+    content: "";
+    position: absolute;
+    bottom: 3px;
+    left: 16px;
+    right: 16px;
+    height: 2px;
+    background: #5298ff;
+    border-radius: 10px;
+}
+
+.pt-nav input {
+    flex: 1;
+    min-width: 0;
+    max-width: 340px;
+    margin-left: auto;
+    padding: 11px 16px;
+    background: #111217;
+    border: 1px solid #252630;
+    border-radius: 10px;
+    color: #fff;
+    font-size: 13px;
+    transition: .2s ease;
+}
+
+.pt-nav input::placeholder {
+    color: #686975;
+}
+
+.pt-nav input:focus {
+    outline: none;
+    border-color: #5298ff;
+    box-shadow: 0 0 0 3px rgba(82,152,255,.1);
+}
+
+.pt-nav .btn {
+    padding: 10px 17px;
+    border-radius: 9px;
+    white-space: nowrap;
+    transition: .2s ease;
+}
+
+.pt-nav .btn:hover {
+    transform: translateY(-1px);
+}
+
+/* Responsive navigation */
+@media (max-width: 760px) {
+    .pt-nav {
+        padding: 12px 16px;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .pt-nav div {
+        width: 100%;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .pt-nav div::-webkit-scrollbar {
+        display: none;
+    }
+
+    .pt-nav div a {
+        white-space: nowrap;
+        padding: 9px 12px;
+    }
+
+    .pt-nav input {
+        max-width: none;
+    }
+}
+
 
 /* HERO */
 
