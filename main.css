@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,800;1,800&display=swap");
 /* Fuse Creations: main.css */
 
 /* THEMES: --accent to --spark is the fuse gradient */
@@ -153,3 +154,65 @@ footer small{display:block;margin-top:6px}
 #status:empty{display:none}
 
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* ===== FUSE UI: livery cut corners and chevrons ===== */
+:root{--cut:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);--head:"Barlow Condensed",Sora,sans-serif;--chev:repeating-linear-gradient(-45deg,var(--accent) 0 8px,transparent 8px 16px)}
+body{padding-bottom:28px}
+h1,h2,h3,.brand,.mark,.footer-brand b{font-family:var(--head)}
+h2{font-size:clamp(42px,10vw,68px);font-weight:800;text-transform:uppercase;letter-spacing:0;line-height:1}
+h3{font-size:22px;text-transform:uppercase}
+main h2::after{width:72px;height:8px;background:var(--chev)}
+
+/* floating command bar */
+.pt-nav{top:8px;margin:8px 8px 0;padding:8px;background:var(--surface);border:1px solid var(--line);border-bottom:3px solid var(--accent)}
+.brand{top:50%;transform:translate(-50%,-50%);font-size:30px}
+.menu-toggle,.search-toggle,.notification-button,.login-toggle{border-radius:2px;background:var(--bg)}
+.login-toggle{background:var(--accent);border-color:var(--accent);color:var(--on)}
+.nav-dropdown,.search-panel,.notification-panel{border-radius:2px;border-left:4px solid var(--accent)}
+.nav-dropdown a{font:600 20px var(--head);text-transform:uppercase}
+.search-panel input,.tabs input{border-radius:0;border-width:0 0 2px;border-color:var(--accent)}
+/* testing tape moves to the bottom of the screen */
+.pt-nav::after{position:fixed;left:0;right:0;bottom:0;width:auto;margin:0;padding:5px}
+
+/* hero: full-screen poster, text bottom left */
+.hero{margin-top:-72px;min-height:92svh;align-items:flex-end;text-align:left;padding:140px 22px 40px}
+.hero-content{max-width:1080px}
+.hero-label{display:inline-block;background:var(--accent);color:var(--on);padding:2px 10px}
+.mark{font-size:clamp(110px,34vw,230px);line-height:.9;letter-spacing:-.02em}
+.wire{margin:10px 0 18px;max-width:none;height:8px;background:var(--chev)}
+.wire::after{display:none}
+h1{font-size:clamp(36px,9vw,60px);text-transform:uppercase;line-height:1;letter-spacing:0;max-width:14ch}
+.hero p{max-width:440px}
+.hero .row{justify-content:flex-start}
+.hero-meta{justify-content:flex-start;border-top:1px solid #ffffff40;padding-top:14px}
+
+/* buttons */
+.btn{border-radius:0;clip-path:var(--cut);font:800 18px var(--head);text-transform:uppercase;letter-spacing:.03em}
+.tiny{font-size:15px}
+.btn:focus-visible,.swatch:focus-visible{outline-offset:-5px}
+
+/* cards become cut plates with a chevron edge */
+body .what>div,body .item,body .tool,.settings-page .panel{position:relative;border:0;border-radius:0;clip-path:var(--cut);background:var(--surface);padding:22px 20px 22px 32px}
+body .what>div::before,body .item::before,body .tool::before,.settings-page .panel::before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:var(--chev)}
+body .grid,body .what{gap:10px}
+.item i{clip-path:var(--cut);border-radius:0;height:110px!important}
+body .tool svg{width:54px;height:54px;padding:10px;background:var(--bg)}
+body .tool span{border-radius:0}
+main>section:nth-of-type(even):not(.hero){border-left:4px solid var(--accent)}
+
+/* footer */
+footer{border-top:8px solid var(--accent);background:var(--surface)}
+.footer-brand b{font-size:clamp(70px,22vw,150px);line-height:1}
+
+/* settings and docs */
+.settings-page .pt-nav .brand{transform:none}
+.settings-page .swatches{grid-template-columns:repeat(2,1fr)}
+.settings-page .swatch{border-radius:0;clip-path:var(--cut);text-align:left;font:800 18px var(--head);text-transform:uppercase}
+.settings-page .swatch i{height:54px;border-radius:0}
+.settings-page .swatch[aria-pressed=true]{outline-offset:-4px;outline-width:4px}
+.settings-page .opt input[type=checkbox]{appearance:none;width:46px;height:24px;background:var(--bg);border:2px solid var(--muted);position:relative;cursor:pointer}
+.settings-page .opt input[type=checkbox]::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;background:var(--muted)}
+.settings-page .opt input:checked{border-color:var(--accent)!important}
+.settings-page .opt input:checked::after{left:25px;background:var(--accent)}
+.settings-page .panel.danger::before{background:repeating-linear-gradient(-45deg,#e5484d 0 8px,transparent 8px 16px)}
+#status{bottom:40px;border-radius:0}
