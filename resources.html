@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en-GB" data-theme="navy">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resources | Fuse Creations</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="main.css">
+  <script src="settings.js"></script>
+</head>
+<body>
+
+<header class="pt-nav">
+  <div class="dropdown">
+    <button type="button" class="menu-toggle" id="menuButton" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <div class="nav-dropdown" id="menu" hidden>
+      <a href="index.html">Home</a>
+      <a href="tools.html">Tools</a>
+      <a href="resources.html">Resources</a>
+      <a href="design.html">Designs</a>
+      <a href="settings.html">Settings</a>
+      <a href="docs.html">Docs</a>
+      <a href="support.html">Support</a>
+    </div>
+  </div>
+  <button type="button" class="search-toggle" id="searchButton" aria-label="Search">⌕</button>
+  <a class="brand" href="index.html"><b>FUSE<em>.</em></b></a>
+  <button type="button" class="notification-button" id="bell" aria-label="Notifications"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22zm7-6V11a7 7 0 0 0-5.5-6.84V3.5a1.5 1.5 0 0 0-3 0v.66A7 7 0 0 0 5 11v5l-2 2v1h18v-1z"/></svg></button>
+  <a class="login-toggle" href="login.html">Login</a>
+  <div class="notification-panel" id="notes" hidden><h3>Notifications</h3><p>No new notifications.</p></div>
+</header>
+
+<main>
+  <section>
+    <h2>Resources</h2>
+    <p>Explore Fuse's full capabilities for your designs.</p>
+    <div class="tabs"><input type="search" id="search" placeholder="Search resources..." aria-label="Search resources"></div>
+    <div class="grid">
+      <article class="item res"><h3>Documentation</h3><p>Guides for every Fuse tool.</p><a class="btn tiny blue" href="docs.html">Read the docs</a></article>
+      <article class="item res"><h3>Livery Editor</h3><p>Design and preview vehicle liveries.</p><a class="btn tiny blue" href="livery.html">Open editor</a></article>
+      <article class="item res"><h3>Clothing Editor</h3><p>Create shirts and pants for uniforms.</p><a class="btn tiny blue" href="clothing.html">Open editor</a></article>
+      <article class="item res"><h3>Tax Calculator</h3><p>Work out what you receive from a sale.</p><a class="btn tiny blue" href="tax.html">Open calculator</a></article>
+    </div>
+    <p id="none" hidden>No resources match your search.</p>
+  </section>
+  <section>
+    <h2>Livery colours</h2>
+    <p>Starter shades for your designs. Tap one to copy its code.</p>
+    <div class="grid">
+      <button type="button" class="item" data-hex="#1D3FBF"><i style="background:#1D3FBF;height:60px"></i><h3>Police blue</h3><p>#1D3FBF</p></button>
+      <button type="button" class="item" data-hex="#D7F205"><i style="background:#D7F205;height:60px"></i><h3>Hi-vis yellow</h3><p>#D7F205</p></button>
+      <button type="button" class="item" data-hex="#C8102E"><i style="background:#C8102E;height:60px"></i><h3>Fire red</h3><p>#C8102E</p></button>
+      <button type="button" class="item" data-hex="#00843D"><i style="background:#00843D;height:60px"></i><h3>Ambulance green</h3><p>#00843D</p></button>
+      <button type="button" class="item" data-hex="#FF6A13"><i style="background:#FF6A13;height:60px"></i><h3>Highway orange</h3><p>#FF6A13</p></button>
+      <button type="button" class="item" data-hex="#FFFFFF"><i style="background:#FFFFFF;height:60px"></i><h3>White</h3><p>#FFFFFF</p></button>
+    </div>
+    <p id="copied" role="status"></p>
+  </section>
+  <section>
+    <h2>Showcase</h2>
+    <div class="grid">
+      <a href="bg1.jpg"><img src="bg1.jpg" alt="Emergency vehicle scene 1" loading="lazy" style="display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px"></a>
+      <a href="bg2.jpg"><img src="bg2.jpg" alt="Emergency vehicle scene 2" loading="lazy" style="display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px"></a>
+      <a href="bg3.jpg"><img src="bg3.jpg" alt="Emergency vehicle scene 3" loading="lazy" style="display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px"></a>
+      <a href="bg4.jpg"><img src="bg4.jpg" alt="Emergency vehicle scene 4" loading="lazy" style="display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px"></a>
+      <a href="bg5.jpg"><img src="bg5.jpg" alt="Emergency vehicle scene 5" loading="lazy" style="display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px"></a>
+      <a href="bg6.jpg"><img src="bg6.jpg" alt="Emergency vehicle scene 6" loading="lazy" style="display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px"></a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="in">
+    <div class="footer-brand"><b>FUSE<em>.</em></b><p>Resources, tools and experiences for ER:LC creators.</p></div>
+    <div class="cols">
+      <div><h3>Fuse</h3><a href="index.html">Home</a><a href="#">Community server</a><a href="#">About us</a><a href="#">Updates</a></div>
+      <div><h3>Tools &amp; resources</h3><a href="docs.html">Documentation</a><a href="#">Resources</a><a href="#">Guides</a><a href="design.html">Liveries</a></div>
+      <div><h3>Help</h3><a href="support.html">Contact support</a><a href="#">Takedown request</a><a href="#">FAQ</a></div>
+      <div><h3>Policies</h3><a href="#">Terms of service</a><a href="#">Privacy policy</a><a href="#">Site guidelines</a><a href="#">Asset usage</a></div>
+    </div>
+    <hr>
+    <p>© 2026 Fuse Creations. All Rights Reserved.</p>
+    <small>Fuse Creations is not affiliated with or endorsed by Roblox, Police Roleplay Community or any real or depicted agency.</small>
+  </div>
+</footer>
+
+<script>
+  const menu = document.getElementById("menu");
+  const menuButton = document.getElementById("menuButton");
+  const search = document.getElementById("search");
+  const cards = [...document.querySelectorAll(".res")];
+  const setMenu = open => { menu.hidden = !open; menuButton.setAttribute("aria-expanded", open); };
+
+  menuButton.addEventListener("click", () => setMenu(menu.hidden));
+  document.addEventListener("click", e => { if (!e.target.closest(".dropdown")) setMenu(false); });
+  document.getElementById("searchButton").addEventListener("click", () => search.focus());
+  const notes = document.getElementById("notes");
+  document.getElementById("bell").addEventListener("click", () => notes.hidden = !notes.hidden);
+  document.addEventListener("click", e => { if (!e.target.closest("#bell, #notes")) notes.hidden = true; });
+  search.addEventListener("input", () => {
+    const q = search.value.trim().toLowerCase();
+    cards.forEach(c => c.hidden = !c.textContent.toLowerCase().includes(q));
+    document.getElementById("none").hidden = cards.some(c => !c.hidden);
+  });
+  document.querySelectorAll("[data-hex]").forEach(b => b.addEventListener("click", async () => {
+    const out = document.getElementById("copied");
+    try { await navigator.clipboard.writeText(b.dataset.hex); out.textContent = "Copied " + b.dataset.hex; }
+    catch (e) { out.textContent = "Couldn't copy. The code is " + b.dataset.hex; }
+  }));
+</script>
+</body>
+</html>
