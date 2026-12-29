@@ -4,17 +4,209 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Fuse User Settings</title>
+  <title>Fuse Creations | Settings</title>
 
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="main.css">
 
   <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Sora", sans-serif;
+      transition: background .25s, color .25s;
+    }
+
+    body[data-theme="navy"] {
+      --settings-bg: #070a12;
+      --settings-card: #101725;
+      --settings-text: #ffffff;
+      --settings-muted: #a5afc0;
+      --settings-border: rgba(255,255,255,.1);
+      --settings-accent: #65a5ff;
+    }
+
+    body[data-theme="white"] {
+      --settings-bg: #f3f5f9;
+      --settings-card: #ffffff;
+      --settings-text: #151b29;
+      --settings-muted: #657085;
+      --settings-border: #dce1e9;
+      --settings-accent: #276bd5;
+    }
+
+    body[data-theme="newyear"] {
+      --settings-bg: #10101d;
+      --settings-card: #1b1a2b;
+      --settings-text: #fff8e7;
+      --settings-muted: #c5bda8;
+      --settings-border: rgba(230,190,100,.2);
+      --settings-accent: #e8bd62;
+    }
+
+    body {
+      background: var(--settings-bg);
+      color: var(--settings-text);
+    }
+
     .pt-nav .logo img {
       display: block;
       width: 145px;
       height: auto;
       object-fit: contain;
+    }
+
+    .settings-wrapper {
+      max-width: 1100px;
+      width: calc(100% - 40px);
+      margin: 70px auto;
+    }
+
+    .settings-heading {
+      margin-bottom: 30px;
+    }
+
+    .settings-heading h1 {
+      font-size: clamp(30px, 5vw, 44px);
+      margin-bottom: 10px;
+    }
+
+    .settings-heading p {
+      color: var(--settings-muted);
+    }
+
+    .settings-layout {
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .settings-nav,
+    .settings-content {
+      background: var(--settings-card);
+      border: 1px solid var(--settings-border);
+      border-radius: 18px;
+      padding: 20px;
+    }
+
+    .settings-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .settings-tab {
+      width: 100%;
+      border: 0;
+      border-radius: 10px;
+      padding: 13px 14px;
+      background: transparent;
+      color: var(--settings-muted);
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .settings-tab:hover,
+    .settings-tab.active {
+      background: rgba(101,165,255,.12);
+      color: var(--settings-accent);
+    }
+
+    .settings-panel {
+      display: none;
+    }
+
+    .settings-panel.active {
+      display: block;
+    }
+
+    .settings-panel h2 {
+      margin-top: 0;
+      margin-bottom: 8px;
+    }
+
+    .settings-description {
+      color: var(--settings-muted);
+      margin-bottom: 25px;
+      line-height: 1.6;
+    }
+
+    .setting-card {
+      padding: 18px;
+      border: 1px solid var(--settings-border);
+      border-radius: 13px;
+      margin-bottom: 14px;
+    }
+
+    .setting-card h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+    }
+
+    .setting-card p {
+      color: var(--settings-muted);
+      margin: 5px 0;
+      overflow-wrap: anywhere;
+    }
+
+    .setting-label {
+      display: block;
+      margin-bottom: 9px;
+      font-weight: 600;
+    }
+
+    .settings-select {
+      width: 100%;
+      max-width: 350px;
+      padding: 12px;
+      border-radius: 9px;
+      border: 1px solid var(--settings-border);
+      background: var(--settings-bg);
+      color: var(--settings-text);
+      font: inherit;
+    }
+
+    .settings-button {
+      display: inline-block;
+      padding: 11px 17px;
+      border: 0;
+      border-radius: 9px;
+      background: var(--settings-accent);
+      color: white;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .settings-button:hover {
+      opacity: .85;
+    }
+
+    .account-status {
+      color: var(--settings-muted);
+      margin-bottom: 18px;
+    }
+
+    .role-label {
+      display: inline-block;
+      padding: 6px 11px;
+      border-radius: 20px;
+      background: rgba(101,165,255,.14);
+      color: var(--settings-accent);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .staff-warning {
+      color: var(--settings-muted);
+      font-size: 13px;
+      line-height: 1.6;
     }
 
     footer .brand-logo {
@@ -24,10 +216,33 @@
       object-fit: contain;
       margin-bottom: 20px;
     }
+
+    @media (max-width: 750px) {
+      .settings-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .settings-nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .settings-wrapper {
+        margin: 40px auto;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .settings-nav {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
-<body>
 
+<body data-theme="navy">
+
+  <!-- NAVIGATION -->
   <nav class="pt-nav" aria-label="Main navigation">
     <a href="home.html" class="logo">
       <img src="logo.png" alt="Fuse Creations">
@@ -44,53 +259,199 @@
     <a href="login.html" class="login-toggle">Login</a>
   </nav>
 
-  <main class="hero">
-    <div class="slide i0"></div>
-    <div class="slide i1"></div>
-    <div class="slide i2"></div>
+  <!-- SETTINGS -->
+  <main class="settings-wrapper">
 
-    <div class="mark">FUSE</div>
-    <div class="wire"></div>
+    <div class="settings-heading">
+      <h1>Your settings</h1>
+      <p>Manage your Fuse Creations account and experience.</p>
+    </div>
 
-    <h1>Your settings.<br><span>Your experience.</span></h1>
+    <div class="settings-layout">
 
-    <p>
-      Themes, preferences, moderation settings and more.
-      Personalise your Fuse Creations experience.
-    </p>
+      <!-- SETTINGS NAVIGATION -->
+      <aside class="settings-nav">
 
-    <div class="row">
-      <a class="btn blue" href="customise.html">Customise settings →</a>
-      <a class="btn" href="#settings-info">Learn more</a>
+        <button class="settings-tab active" data-tab="account">
+          Account
+        </button>
+
+        <button class="settings-tab" data-tab="appearance">
+          Appearance
+        </button>
+
+        <button class="settings-tab" data-tab="preferences">
+          Preferences
+        </button>
+
+        <button class="settings-tab" data-tab="staff" id="staffTab"
+          style="display:none;">
+          Staff Panel
+        </button>
+
+      </aside>
+
+      <!-- SETTINGS CONTENT -->
+      <div class="settings-content">
+
+        <!-- ACCOUNT -->
+        <section class="settings-panel active" id="panel-account">
+
+          <h2>Account</h2>
+          <p class="settings-description">
+            View your Discord account information and membership details.
+          </p>
+
+          <p class="account-status" id="accountStatus">
+            Checking your account...
+          </p>
+
+          <div id="accountDetails" style="display:none;">
+
+            <div class="setting-card">
+              <h3>Username</h3>
+              <p id="accountUsername">Loading...</p>
+            </div>
+
+            <div class="setting-card">
+              <h3>Discord ID</h3>
+              <p id="accountId">Loading...</p>
+            </div>
+
+            <div class="setting-card">
+              <h3>Server role</h3>
+              <span class="role-label" id="accountRole">
+                Member
+              </span>
+            </div>
+
+            <div class="setting-card">
+              <h3>Account status</h3>
+              <p id="accountMembership">Connected</p>
+            </div>
+
+          </div>
+
+          <div id="loggedOut" style="display:none;">
+            <a href="login.html" class="settings-button">
+              Login with Discord
+            </a>
+          </div>
+
+        </section>
+
+        <!-- APPEARANCE -->
+        <section class="settings-panel" id="panel-appearance">
+
+          <h2>Appearance</h2>
+          <p class="settings-description">
+            Choose the appearance of your Fuse Creations website.
+          </p>
+
+          <div class="setting-card">
+            <h3>Website theme</h3>
+            <p>Select a theme to personalise your experience.</p>
+
+            <br>
+
+            <label class="setting-label" for="themeSelect">
+              Select theme
+            </label>
+
+            <select class="settings-select" id="themeSelect">
+              <option value="navy">Navy</option>
+              <option value="white">White</option>
+              <option value="newyear">New Year</option>
+            </select>
+          </div>
+
+          <p class="staff-warning">
+            Your theme preference is saved in this browser.
+          </p>
+
+        </section>
+
+        <!-- PREFERENCES -->
+        <section class="settings-panel" id="panel-preferences">
+
+          <h2>Preferences</h2>
+          <p class="settings-description">
+            Manage your general website preferences.
+          </p>
+
+          <div class="setting-card">
+            <h3>Personalisation</h3>
+            <p>
+              Your selected appearance is automatically remembered
+              on this browser.
+            </p>
+          </div>
+
+          <div class="setting-card">
+            <h3>Support</h3>
+            <p>Need help with your account or settings?</p>
+            <br>
+            <a href="support.html" class="settings-button">
+              Contact support
+            </a>
+          </div>
+
+        </section>
+
+        <!-- STAFF PANEL -->
+        <section class="settings-panel" id="panel-staff">
+
+          <h2>Staff Panel</h2>
+          <p class="settings-description">
+            Staff tools and moderation management.
+          </p>
+
+          <div class="setting-card">
+            <h3>Your staff permissions</h3>
+            <p id="staffRoleDisplay">Loading permissions...</p>
+          </div>
+
+          <div id="staffControls" style="display:none;">
+
+            <div class="setting-card">
+              <h3>Staff management</h3>
+
+              <p>
+                You have permission to access staff management controls.
+              </p>
+
+              <p class="staff-warning">
+                Member search and role management will be connected
+                to protected server endpoints in a later step.
+              </p>
+            </div>
+
+          </div>
+
+          <div id="staffReadOnly" style="display:none;">
+            <div class="setting-card">
+              <h3>Staff access</h3>
+              <p>
+                You can access the Staff Panel, but you do not have
+                permission to manage staff roles.
+              </p>
+            </div>
+          </div>
+
+        </section>
+
+      </div>
     </div>
   </main>
 
-  <section id="settings-info">
-    <h2>Settings & preferences</h2>
-
-    <div class="what">
-      <div>
-        <h3>Appearance</h3>
-        <p>Personalise your experience and available display options.</p>
-      </div>
-
-      <div>
-        <h3>Moderation</h3>
-        <p>Find information about moderation preferences and controls.</p>
-      </div>
-
-      <div>
-        <h3>Account</h3>
-        <p>Access account-related settings and information.</p>
-      </div>
-    </div>
-  </section>
-
+  <!-- FOOTER -->
   <footer>
     <div class="in">
+
       <img class="brand-logo" src="logo.png" alt="Fuse Creations">
 
       <div class="cols">
+
         <div>
           <h3>Fuse</h3>
           <a href="home.html">Home</a>
@@ -105,31 +466,146 @@
 
         <div>
           <h3>Help</h3>
-          <a href="help.html">Help centre</a>
+          <a href="support.html">Support</a>
         </div>
 
         <div>
           <h3>Policies</h3>
           <a href="terms.html">Terms of Service</a>
         </div>
+
       </div>
 
       <hr>
       <small>© 2026 Fuse Creations. All rights reserved.</small>
+
     </div>
   </footer>
 
   <script>
-    const slides = document.querySelectorAll(".slide");
+    // THEME SYSTEM
 
-    function show() {
-      slides.forEach(slide => slide.classList.remove("on"));
-      const index = Math.floor(Date.now() / 600000) % slides.length;
-      slides[index].classList.add("on");
+    const themeSelect = document.getElementById("themeSelect");
+
+    function applyTheme(theme) {
+      const allowedThemes = ["navy", "white", "newyear"];
+
+      if (!allowedThemes.includes(theme)) {
+        theme = "navy";
+      }
+
+      document.body.dataset.theme = theme;
+      themeSelect.value = theme;
+
+      localStorage.setItem("fuse-theme", theme);
     }
 
-    show();
-    setInterval(show, 60000);
+    const savedTheme = localStorage.getItem("fuse-theme") || "navy";
+    applyTheme(savedTheme);
+
+    themeSelect.addEventListener("change", () => {
+      applyTheme(themeSelect.value);
+    });
+
+
+    // SETTINGS TABS
+
+    const tabs = document.querySelectorAll(".settings-tab");
+    const panels = document.querySelectorAll(".settings-panel");
+
+    tabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        const target = tab.dataset.tab;
+
+        tabs.forEach(item => item.classList.remove("active"));
+        panels.forEach(panel => panel.classList.remove("active"));
+
+        tab.classList.add("active");
+
+        const selectedPanel =
+          document.getElementById("panel-" + target);
+
+        if (selectedPanel) {
+          selectedPanel.classList.add("active");
+        }
+      });
+    });
+
+
+    // DISCORD ACCOUNT
+
+    async function loadAccount() {
+      const status = document.getElementById("accountStatus");
+
+      try {
+        const response = await fetch("/api/auth/me", {
+          cache: "no-store"
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.loggedIn) {
+          status.textContent = "You are not logged in.";
+          document.getElementById("loggedOut").style.display = "block";
+          return;
+        }
+
+        const user = data.user;
+
+        document.getElementById("accountDetails").style.display = "block";
+
+        document.getElementById("accountUsername").textContent =
+          user.username || "Unknown";
+
+        document.getElementById("accountId").textContent =
+          user.id || "Unknown";
+
+        document.getElementById("accountRole").textContent =
+          user.role || "Member";
+
+        document.getElementById("accountMembership").textContent =
+          "Connected to Discord";
+
+        status.textContent = "Your account is connected.";
+
+
+        // STAFF PERMISSIONS
+
+        const canAccessStaffPanel =
+          user.permissions?.canAccessStaffPanel === true;
+
+        const canManageStaff =
+          user.permissions?.canManageStaff === true;
+
+        const staffTab = document.getElementById("staffTab");
+        const staffControls = document.getElementById("staffControls");
+        const staffReadOnly = document.getElementById("staffReadOnly");
+
+        if (canAccessStaffPanel) {
+          staffTab.style.display = "block";
+
+          document.getElementById("staffRoleDisplay").textContent =
+            (user.roles || []).join(", ") || user.role || "Staff";
+
+          if (canManageStaff) {
+            staffControls.style.display = "block";
+          } else {
+            staffReadOnly.style.display = "block";
+          }
+        }
+
+        if (user.roleCheckError) {
+          document.getElementById("staffRoleDisplay").textContent =
+            "Unable to verify Discord roles. Staff access is disabled.";
+        }
+
+      } catch (error) {
+        console.error("Account loading failed:", error);
+        status.textContent = "Unable to load your account.";
+      }
+    }
+
+    loadAccount();
   </script>
 
 </body>
