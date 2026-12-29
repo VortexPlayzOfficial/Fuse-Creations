@@ -5,6 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Docs | Fuse Creations</title>
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
+  <script>
+  try {
+    document.documentElement.dataset.theme =
+      localStorage.getItem("fuse-theme") || "navy";
+  } catch {
+    document.documentElement.dataset.theme = "navy";
+  }
+</script>
   <link rel="stylesheet" href="main.css">
   <style>
     .doc-group{margin-top:40px;scroll-margin-top:50px}
