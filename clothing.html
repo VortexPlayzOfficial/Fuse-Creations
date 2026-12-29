@@ -1,269 +1,776 @@
-<!doctype html>
-<html lang="en-GB">
+
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Clothing Editor | Fuse Creations</title>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
-<script>
-  try {
-    document.documentElement.dataset.theme =
-      localStorage.getItem("fuse-theme") || "navy";
-  } catch {
-    document.documentElement.dataset.theme = "navy";
-  }
-</script>
-<link rel="stylesheet" href="main.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fuse Creations — Clothing Studio</title>
 <style>
-.editor{max-width:1100px}
-.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
-.bar label{font-size:13px;display:flex;align-items:center;gap:6px;color:#a9b6d0}
-.editor input{width:auto;margin:0;padding:8px}
-.editor input[type=color]{width:52px;height:40px;padding:3px}
-.editor input[type=range]{padding:0;width:120px}
-.editor input[type=file]{max-width:100%;font-size:13px}
-.work{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:18px;align-items:start}
-.board{position:relative;background:repeating-conic-gradient(#1a2238 0 25%,#111829 0 50%) 0 0/20px 20px;border-radius:12px;overflow:hidden}
-.board canvas{display:block;width:100%}
-#art{touch-action:none;cursor:crosshair}
-#guide{position:absolute;inset:0;pointer-events:none}
-#preview{width:100%;background:#0d1424;border-radius:12px}
-@media(max-width:800px){.work{grid-template-columns:1fr}#preview{max-width:300px}}
+:root {
+  --bg:#0b1020; --panel:#141d32; --panel2:#1b2942;
+  --line:#2a3b5b; --text:#edf3ff; --muted:#9eafca;
+  --accent:#62d6c5; --blue:#659bff;
+}
+* { box-sizing:border-box }
+body {
+  margin:0; background:var(--bg); color:var(--text);
+  font:14px/1.4 system-ui,Arial,sans-serif;
+}
+header {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:16px 22px; border-bottom:1px solid var(--line);
+  background:#10182b; gap:12px; flex-wrap:wrap;
+}
+.brand { font-size:21px; font-weight:900; letter-spacing:1px }
+.brand span { color:var(--accent) }
+header small { color:var(--muted) }
+button,select,input { font:inherit }
+button {
+  border:1px solid var(--line); background:var(--panel2);
+  color:var(--text); padding:9px 12px; border-radius:9px;
+  cursor:pointer;
+}
+button:hover { border-color:var(--accent) }
+button.active { background:#1b514f; border-color:var(--accent) }
+button.primary { background:var(--accent); color:#071c1b; font-weight:800 }
+button:disabled { opacity:.4; cursor:not-allowed }
+input,select {
+  background:#0c1425; color:var(--text);
+  border:1px solid var(--line); border-radius:8px;
+  padding:8px; max-width:100%;
+}
+.layout {
+  display:grid; grid-template-columns:250px minmax(300px,1fr) 260px;
+  gap:14px; padding:14px; max-width:1600px; margin:auto;
+}
+.panel {
+  background:var(--panel); border:1px solid var(--line);
+  border-radius:13px; padding:13px; min-width:0;
+}
+.panel h3 { margin:0 0 12px; font-size:14px }
+.section { margin-bottom:18px }
+.muted { color:var(--muted); font-size:12px }
+.tools { display:grid; grid-template-columns:1fr 1fr; gap:7px }
+.tools button { padding:9px 5px; font-size:12px }
+.field { display:flex; flex-direction:column; gap:5px; margin:9px 0 }
+.field label { color:var(--muted); font-size:12px }
+.swatches { display:grid; grid-template-columns:repeat(6,1fr); gap:6px }
+.swatch {
+  width:100%; aspect-ratio:1; border:2px solid #ffffff30;
+  border-radius:7px; padding:0; min-width:0;
+}
+.swatch.selected { outline:2px solid white; outline-offset:2px }
+.assets { display:grid; grid-template-columns:repeat(3,1fr); gap:6px }
+.assets button { font-size:22px; padding:8px 2px }
+.workspace { display:flex; flex-direction:column; gap:12px; min-width:0 }
+.toolbar { display:flex; flex-wrap:wrap; gap:7px; align-items:center }
+.canvas-wrap {
+  background:#0e1729; border:1px solid var(--line); border-radius:13px;
+  padding:14px; overflow:auto; text-align:center;
+}
+canvas {
+  display:block; max-width:100%; height:auto; margin:auto;
+  background:#fff; image-rendering:pixelated; cursor:crosshair;
+  touch-action:none;
+}
+.preview-row {
+  display:grid; grid-template-columns:1fr 1fr; gap:10px;
+}
+.preview-card {
+  background:#0e1729; border:1px solid var(--line);
+  border-radius:10px; padding:9px; text-align:center;
+}
+.preview-card canvas { width:100%; max-width:190px; }
+.preview-card strong { display:block; margin-bottom:7px }
+.status { color:var(--muted); font-size:12px; min-height:18px }
+hr { border:0; border-top:1px solid var(--line); margin:14px 0 }
+input[type=color] { width:100%; height:38px; padding:3px }
+input[type=range] { width:100%; padding:0 }
+@media(max-width:1000px) {
+ .layout { grid-template-columns:220px minmax(280px,1fr) }
+ .right-panel { grid-column:1/-1 }
+}
+@media(max-width:650px) {
+ .layout { grid-template-columns:1fr }
+ .right-panel { grid-column:auto }
+ .preview-row { grid-template-columns:1fr 1fr }
+}
 </style>
 </head>
 <body>
-<nav class="pt-nav" aria-label="Main navigation">
-  <b>FUSE<em>.</em></b>
+<header>
   <div>
-    <a href="index.html">Home</a>
-    <a href="home.html" class="active">Tools</a>
-    <a href="design.html">Designs</a>
-    <a href="settings.html">Settings</a>
-    <a href="docs.html">Docs</a>
-    <a href="support.html">Support</a>
+    <div class="brand">FUSE <span>CREATIONS</span></div>
+    <small>Classic Clothing Studio</small>
   </div>
-  <a href="login.html" class="login-toggle">Login</a>
-</nav>
+  <div class="toolbar">
+    <button id="undoBtn">↶ Undo</button>
+    <button id="redoBtn">↷ Redo</button>
+    <button id="clearBtn">Clear</button>
+    <button class="primary" id="downloadBtn">↓ Export PNG</button>
+  </div>
+</header>
 
-<main>
-<section class="editor">
-  <h2>Clothing Editor</h2>
-
-  <div class="bar">
-    <button class="type on" data-type="shirt">Shirt</button>
-    <button class="type" data-type="pants">Pants</button>
-    <button id="undo">Undo</button>
-    <button id="clear">Clear</button>
-    <button id="save" class="blue">Download PNG</button>
-  </div>
-  <div class="bar">
-    <button class="tool on" data-tool="fill">Fill panel</button>
-    <button class="tool" data-tool="brush">Brush</button>
-    <button class="tool" data-tool="erase">Eraser</button>
-    <button class="tool" data-tool="text">Text</button>
-    <button class="tool" data-tool="image">Image</button>
-  </div>
-  <div class="bar">
-    <label>Colour <input type="color" id="colour" value="#2462d5"></label>
-    <label>Size <input type="range" id="size" min="4" max="100" value="24"></label>
-    <label>Text <input type="text" id="words" value="FUSE" maxlength="20"></label>
-    <label>Image <input type="file" id="file" accept="image/*"></label>
-  </div>
-
-  <div class="work">
-    <div class="board">
-      <canvas id="art" width="585" height="559" aria-label="Clothing template"></canvas>
-      <canvas id="guide" width="585" height="559"></canvas>
+<div class="layout">
+  <aside class="panel">
+    <div class="section">
+      <h3>Clothing type</h3>
+      <div class="toolbar">
+        <button class="active" id="shirtTab">Shirt</button>
+        <button id="pantsTab">Pants</button>
+      </div>
+      <p class="muted">Choose which classic clothing template to edit.</p>
     </div>
-    <div>
-      <h3>Preview (front and back)</h3>
-      <canvas id="preview" width="560" height="320"></canvas>
+
+    <hr>
+    <div class="section">
+      <h3>Drawing tools</h3>
+      <div class="tools" id="toolButtons">
+        <button class="active" data-tool="brush">🖌 Brush</button>
+        <button data-tool="pencil">✏️ Pencil</button>
+        <button data-tool="eraser">▱ Eraser</button>
+        <button data-tool="fill">🪣 Fill</button>
+        <button data-tool="line">／ Line</button>
+        <button data-tool="rect">▭ Rectangle</button>
+        <button data-tool="ellipse">◯ Ellipse</button>
+        <button data-tool="triangle">△ Triangle</button>
+        <button data-tool="text">T Text</button>
+        <button data-tool="eyedropper">💧 Pick colour</button>
+        <button data-tool="ruler">📏 Ruler</button>
+        <button data-tool="image">🖼 Add image</button>
+      </div>
+      <input type="file" id="imageUpload" accept="image/*" hidden>
     </div>
-  </div>
-</section>
-</main>
+
+    <hr>
+    <div class="section">
+      <h3>Brush settings</h3>
+      <div class="field">
+        <label>Brush size: <span id="sizeLabel">8</span> px</label>
+        <input type="range" id="brushSize" min="1" max="60" value="8">
+      </div>
+      <div class="field">
+        <label>Opacity: <span id="opacityLabel">100</span>%</label>
+        <input type="range" id="opacity" min="5" max="100" value="100">
+      </div>
+      <div class="field">
+        <label>Text content</label>
+        <input id="textInput" value="FUSE" maxlength="40">
+      </div>
+      <div class="field">
+        <label>Font size</label>
+        <input id="fontSize" type="number" min="8" max="100" value="30">
+      </div>
+      <label><input type="checkbox" id="filledShapes"> Filled shapes</label>
+    </div>
+  </aside>
+
+  <main class="workspace">
+    <div class="panel">
+      <div class="toolbar">
+        <button class="active" id="frontBtn">Front</button>
+        <button id="backBtn">Back</button>
+        <button id="gridBtn" class="active">Grid on</button>
+        <button id="rulerBtn">Rulers on</button>
+        <button id="mirrorBtn">Mirror drawing</button>
+      </div>
+    </div>
+
+    <div class="canvas-wrap">
+      <canvas id="editor" width="585" height="559"></canvas>
+      <div class="status" id="status">Ready — select a tool and start creating.</div>
+    </div>
+
+    <div class="preview-row">
+      <div class="preview-card">
+        <strong>Front preview</strong>
+        <canvas id="frontPreview" width="585" height="559"></canvas>
+      </div>
+      <div class="preview-card">
+        <strong>Back preview</strong>
+        <canvas id="backPreview" width="585" height="559"></canvas>
+      </div>
+    </div>
+    <p class="muted">The editor uses a 585 × 559 canvas. Keep designs inside the clothing template areas.</p>
+  </main>
+
+  <aside class="panel right-panel">
+    <div class="section">
+      <h3>Colours</h3>
+      <div class="field">
+        <label>Choose colour</label>
+        <input type="color" id="colorPicker" value="#35c9b5">
+      </div>
+      <div class="field">
+        <label>HEX colour</label>
+        <input id="hexInput" value="#35c9b5" maxlength="7">
+      </div>
+      <div class="swatches" id="swatches"></div>
+      <div class="toolbar" style="margin-top:9px">
+        <button id="saveColour">Save colour</button>
+        <button id="resetColours">Reset palette</button>
+      </div>
+    </div>
+
+    <hr>
+    <div class="section">
+      <h3>Premade assets</h3>
+      <p class="muted">Tap an asset to add it to the centre of your design.</p>
+      <div class="assets" id="assets"></div>
+    </div>
+
+    <hr>
+    <div class="section">
+      <h3>Editor options</h3>
+      <div class="field">
+        <label>Zoom</label>
+        <select id="zoom">
+          <option value="1">100%</option>
+          <option value="1.25">125%</option>
+          <option value="1.5">150%</option>
+          <option value="2">200%</option>
+        </select>
+      </div>
+      <label><input type="checkbox" id="snapToggle"> Snap to grid</label>
+      <div class="field">
+        <label>Grid spacing</label>
+        <select id="gridSpacing">
+          <option value="5">5 px</option>
+          <option value="10" selected>10 px</option>
+          <option value="20">20 px</option>
+          <option value="25">25 px</option>
+        </select>
+      </div>
+      <button id="downloadBoth" style="width:100%">Export front + back</button>
+    </div>
+  </aside>
+</div>
 
 <script>
-const $ = id => document.getElementById(id);
-const art = $('art'), ctx = art.getContext('2d');
-const guide = $('guide').getContext('2d');
-const preview = $('preview').getContext('2d');
+const W = 585, H = 559;
+const editor = document.getElementById("editor");
+const ctx = editor.getContext("2d");
+const frontPreview = document.getElementById("frontPreview");
+const backPreview = document.getElementById("backPreview");
 
-// Roblox classic clothing template (585 x 559): name, x, y, width, height
-const panels = [
-  ['UP',231,8,128,64], ['FRONT',231,74,128,128], ['DOWN',231,204,128,64],
-  ['R',165,74,64,128], ['L',361,74,64,128], ['BACK',427,74,128,128],
-  ['L',19,355,64,128], ['B',85,355,64,128], ['R',151,355,64,128], ['F',217,355,64,128],
-  ['U',217,289,64,64], ['D',217,485,64,64],
-  ['F',308,355,64,128], ['L',374,355,64,128], ['B',440,355,64,128], ['R',506,355,64,128],
-  ['U',308,289,64,64], ['D',308,485,64,64]
+let clothing = "shirt";
+let side = "front";
+let tool = "brush";
+let colour = "#35c9b5";
+let brushSize = 8;
+let opacity = 1;
+let drawing = false;
+let start = null;
+let last = null;
+let snapshot = null;
+let showGrid = true;
+let showRulers = false;
+let mirror = false;
+let zoom = 1;
+let undoStack = [];
+let redoStack = [];
+let frontImage = null;
+let backImage = null;
+let activeImage = null;
+
+const palettes = [
+ "#111827","#ffffff","#000000","#e63946","#ff6b6b","#ff9f1c",
+ "#ffd166","#f4e285","#70c1b3","#35c9b5","#2a9d8f","#277da1",
+ "#4361ee","#7209b7","#b5179e","#f72585","#a8dadc","#457b9d",
+ "#8d99ae","#6c757d","#795548","#c9a227","#a7c957","#588157",
+ "#ffcad4","#cdb4db","#bde0fe","#ffc8dd","#d8f3dc","#f1faee"
 ];
 
-let type = 'shirt', tool = 'fill', last = null, picture = null;
-const designs = { shirt: null, pants: null };
-const history = { shirt: [], pants: [] };
+const assets = [
+ ["👔","Tie"],["🎀","Bow"],["🎒","Bag"],["👑","Crown"],
+ ["★","Star"],["♥","Heart"],["⚡","Bolt"],["✦","Sparkle"],
+ ["▣","Pocket"],["●","Button"],["◆","Diamond"],["✿","Flower"],
+ ["☠","Skull"],["⬟","Shield"],["☾","Moon"],["♫","Music"],
+ ["✓","Check"],["✚","Cross"],["🔥","Flame"],["☁","Cloud"],
+ ["➤","Arrow"],["☺","Smile"],["❄","Snow"],["◎","Target"],
+ ["✧","Shine"],["♛","Royal"],["♠","Spade"],["∞","Infinity"],
+ ["◈","Gem"],["☻","Face"]
+];
 
-function drawGuide() {
-  guide.clearRect(0, 0, 585, 559);
-  guide.strokeStyle = '#8db8ff';
-  guide.fillStyle = '#fff';
-  guide.font = '11px sans-serif';
-  guide.textAlign = 'center';
-  panels.forEach(([name, x, y, w, h]) => {
-    guide.strokeRect(x + .5, y + .5, w - 1, h - 1);
-    guide.fillText(name, x + w / 2, y + h / 2 + 4);
-  });
-  guide.font = '600 14px sans-serif';
-  guide.fillText('TORSO', 100, 140);
-  guide.fillText(type === 'shirt' ? 'RIGHT ARM' : 'RIGHT LEG', 117, 320);
-  guide.fillText(type === 'shirt' ? 'LEFT ARM' : 'LEFT LEG', 468, 320);
-}
-
-function drawPreview() {
-  preview.clearRect(0, 0, 560, 320);
-  const part = (sx, sy, sw, sh, x, y) => {
-    preview.fillStyle = '#c9a27e';
-    preview.fillRect(x, y, sw, sh);
-    preview.drawImage(art, sx, sy, sw, sh, x, y, sw, sh);
-  };
-  // front view, then back view
-  [[0, 231, 217, 308], [280, 427, 440, 85]].forEach(([o, torso, leftSide, rightSide]) => {
-    preview.fillStyle = '#c9a27e';
-    preview.fillRect(o + 108, 6, 64, 56);
-    part(torso, 74, 128, 128, o + 76, 62);
-    if (type === 'shirt') {
-      part(leftSide, 355, 64, 128, o + 12, 62);
-      part(rightSide, 355, 64, 128, o + 204, 62);
-      preview.fillStyle = '#39415a';
-      preview.fillRect(o + 76, 190, 128, 128);
-    } else {
-      preview.fillStyle = '#c9a27e';
-      preview.fillRect(o + 12, 62, 64, 128);
-      preview.fillRect(o + 204, 62, 64, 128);
-      part(leftSide, 355, 64, 128, o + 76, 190);
-      part(rightSide, 355, 64, 128, o + 140, 190);
-    }
-  });
-}
-
-function remember() {
-  history[type].push(ctx.getImageData(0, 0, 585, 559));
-  if (history[type].length > 30) history[type].shift();
-}
-
-// Keep all drawing inside the template panels
-function clipped(draw) {
-  ctx.save();
-  ctx.beginPath();
-  panels.forEach(p => ctx.rect(p[1], p[2], p[3], p[4]));
-  ctx.clip();
-  draw();
-  ctx.restore();
-  drawPreview();
-}
-
-function point(e) {
-  const r = art.getBoundingClientRect();
-  return { x: (e.clientX - r.left) * 585 / r.width, y: (e.clientY - r.top) * 559 / r.height };
-}
-
-function stroke(a, b) {
-  clipped(() => {
-    ctx.globalCompositeOperation = tool === 'erase' ? 'destination-out' : 'source-over';
-    ctx.strokeStyle = $('colour').value;
-    ctx.lineWidth = +$('size').value;
-    ctx.lineCap = 'round';
-    ctx.beginPath();
-    ctx.moveTo(a.x, a.y);
-    ctx.lineTo(b.x + .01, b.y);
-    ctx.stroke();
-  });
-}
-
-art.onpointerdown = e => {
-  const p = point(e), size = +$('size').value;
-  const panel = panels.find(([, x, y, w, h]) => p.x >= x && p.x < x + w && p.y >= y && p.y < y + h);
-  if (tool === 'image' && !picture) return alert('Choose an image first.');
-  if (tool === 'fill' && !panel) return;
-  remember();
-  if (tool === 'fill') {
-    clipped(() => { ctx.fillStyle = $('colour').value; ctx.fillRect(...panel.slice(1)); });
-  } else if (tool === 'text') {
-    clipped(() => {
-      ctx.fillStyle = $('colour').value;
-      ctx.font = `800 ${size}px Sora, sans-serif`;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText($('words').value, p.x, p.y);
-    });
-  } else if (tool === 'image') {
-    const w = size * 2, h = w * picture.height / picture.width;
-    clipped(() => ctx.drawImage(picture, p.x - w / 2, p.y - h / 2, w, h));
+function templatePath(type, face) {
+  const p = new Path2D();
+  if (type === "shirt") {
+    // Classic shirt template layout: torso, arms and neck region.
+    p.rect(128, 190, 128, 128);
+    p.rect(0, 190, 128, 128);
+    p.rect(256, 190, 128, 128);
+    p.rect(128, 62, 128, 128);
+    p.rect(384, 190, 128, 128);
+    p.rect(128, 318, 128, 128);
   } else {
-    art.setPointerCapture(e.pointerId);
-    last = p;
-    stroke(p, p);
+    p.rect(128, 190, 128, 128);
+    p.rect(0, 190, 128, 128);
+    p.rect(256, 190, 128, 128);
+    p.rect(128, 62, 128, 128);
+    p.rect(384, 190, 128, 128);
+    p.rect(128, 318, 128, 128);
   }
-};
-art.onpointermove = e => {
-  if (!last) return;
-  const p = point(e);
-  stroke(last, p);
-  last = p;
-};
-art.onpointerup = art.onpointercancel = () => last = null;
-
-function choose(group, button) {
-  document.querySelectorAll(group).forEach(b => b.classList.toggle('on', b === button));
+  return p;
 }
-document.querySelectorAll('.tool').forEach(b => b.onclick = () => {
-  tool = b.dataset.tool;
-  choose('.tool', b);
-});
-document.querySelectorAll('.type').forEach(b => b.onclick = () => {
-  designs[type] = ctx.getImageData(0, 0, 585, 559);
-  type = b.dataset.type;
-  choose('.type', b);
-  ctx.clearRect(0, 0, 585, 559);
-  if (designs[type]) ctx.putImageData(designs[type], 0, 0);
-  drawGuide();
-  drawPreview();
+
+function drawGuide(target, type, face) {
+  const c = target.getContext("2d");
+  c.clearRect(0,0,W,H);
+  c.fillStyle="#fff";
+  c.fillRect(0,0,W,H);
+
+  const blocks = type === "shirt"
+    ? [[128,190,128,128],[0,190,128,128],[256,190,128,128],
+       [128,62,128,128],[384,190,128,128],[128,318,128,128]]
+    : [[128,190,128,128],[0,190,128,128],[256,190,128,128],
+       [128,62,128,128],[384,190,128,128],[128,318,128,128]];
+
+  c.fillStyle="#e8edf4";
+  blocks.forEach(([x,y,w,h])=>c.fillRect(x,y,w,h));
+  c.strokeStyle="#9aa8ba";
+  c.lineWidth=1;
+  c.setLineDash([5,4]);
+  blocks.forEach(([x,y,w,h])=>c.strokeRect(x,y,w,h));
+  c.setLineDash([]);
+
+  c.fillStyle="#66758b";
+  c.font="11px Arial";
+  c.textAlign="center";
+  c.fillText(type.toUpperCase()+" TEMPLATE — "+face.toUpperCase(),292,24);
+  c.fillText("Template guide only",292,540);
+  if(showGrid) drawGrid(c);
+}
+
+function drawGrid(c) {
+  const spacing=Number(document.getElementById("gridSpacing").value);
+  c.save();
+  c.strokeStyle="#8fa0b5";
+  c.globalAlpha=.25;
+  c.lineWidth=.5;
+  for(let x=0;x<=W;x+=spacing){
+    c.beginPath(); c.moveTo(x,0); c.lineTo(x,H); c.stroke();
+  }
+  for(let y=0;y<=H;y+=spacing){
+    c.beginPath(); c.moveTo(0,y); c.lineTo(W,y); c.stroke();
+  }
+  c.restore();
+}
+
+function saveState() {
+  undoStack.push(ctx.getImageData(0,0,W,H));
+  if(undoStack.length>40) undoStack.shift();
+  redoStack=[];
+  updateHistoryButtons();
+}
+
+function restoreState(data) {
+  ctx.putImageData(data,0,0);
+  updatePreviews();
+}
+
+function updateHistoryButtons() {
+  document.getElementById("undoBtn").disabled=!undoStack.length;
+  document.getElementById("redoBtn").disabled=!redoStack.length;
+}
+
+function updatePreviews() {
+  if(side==="front") {
+    frontPreview.getContext("2d").clearRect(0,0,W,H);
+    frontPreview.getContext("2d").drawImage(editor,0,0);
+  } else {
+    backPreview.getContext("2d").clearRect(0,0,W,H);
+    backPreview.getContext("2d").drawImage(editor,0,0);
+  }
+}
+
+function setStatus(message) {
+  document.getElementById("status").textContent=message;
+}
+
+function pointFromEvent(e) {
+  const r=editor.getBoundingClientRect();
+  let x=(e.clientX-r.left)*(W/r.width);
+  let y=(e.clientY-r.top)*(H/r.height);
+  if(document.getElementById("snapToggle").checked) {
+    const s=Number(document.getElementById("gridSpacing").value);
+    x=Math.round(x/s)*s;
+    y=Math.round(y/s)*s;
+  }
+  return {x,y};
+}
+
+function applyStyle() {
+  ctx.globalAlpha=opacity;
+  ctx.lineWidth=brushSize;
+  ctx.lineCap="round";
+  ctx.lineJoin="round";
+  ctx.strokeStyle=tool==="eraser"?"#ffffff":colour;
+  ctx.fillStyle=colour;
+}
+
+function drawLine(a,b) {
+  ctx.beginPath();
+  ctx.moveTo(a.x,a.y);
+  ctx.lineTo(b.x,b.y);
+  ctx.stroke();
+  if(mirror) {
+    ctx.beginPath();
+    ctx.moveTo(W-a.x,a.y);
+    ctx.lineTo(W-b.x,b.y);
+    ctx.stroke();
+  }
+}
+
+function drawShape(t,a,b) {
+  const x=Math.min(a.x,b.x), y=Math.min(a.y,b.y);
+  const w=Math.abs(b.x-a.x), h=Math.abs(b.y-a.y);
+  ctx.beginPath();
+  if(t==="line") {
+    ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y);
+  } else if(t==="rect") {
+    ctx.rect(x,y,w,h);
+  } else if(t==="ellipse") {
+    ctx.ellipse(x+w/2,y+h/2,Math.max(1,w/2),Math.max(1,h/2),0,0,Math.PI*2);
+  } else if(t==="triangle") {
+    ctx.moveTo(x+w/2,y); ctx.lineTo(x+w,y+h); ctx.lineTo(x,y+h); ctx.closePath();
+  }
+  if(document.getElementById("filledShapes").checked && t!=="line") ctx.fill();
+  else ctx.stroke();
+
+  if(mirror && t!=="line") {
+    ctx.save();
+    ctx.translate(W,0); ctx.scale(-1,1);
+    ctx.beginPath();
+    if(t==="rect") ctx.rect(x,y,w,h);
+    if(t==="ellipse") ctx.ellipse(x+w/2,y+h/2,Math.max(1,w/2),Math.max(1,h/2),0,0,Math.PI*2);
+    if(t==="triangle") {
+      ctx.moveTo(x+w/2,y); ctx.lineTo(x+w,y+h); ctx.lineTo(x,y+h); ctx.closePath();
+    }
+    if(document.getElementById("filledShapes").checked) ctx.fill();
+    else ctx.stroke();
+    ctx.restore();
+  }
+}
+
+function floodFill(x,y,fill) {
+  const img=ctx.getImageData(0,0,W,H);
+  const data=img.data;
+  const startIndex=(Math.floor(y)*W+Math.floor(x))*4;
+  const target=[data[startIndex],data[startIndex+1],data[startIndex+2],data[startIndex+3]];
+  const replacement=hexToRgb(fill);
+  if(!replacement) return;
+  if(target[0]===replacement[0] && target[1]===replacement[1] && target[2]===replacement[2]) return;
+  const stack=[[Math.floor(x),Math.floor(y)]];
+  const seen=new Uint8Array(W*H);
+  let count=0;
+  while(stack.length && count< W*H) {
+    const [px,py]=stack.pop();
+    if(px<0||py<0||px>=W||py>=H) continue;
+    const idx=py*W+px;
+    if(seen[idx]) continue;
+    seen[idx]=1;
+    const i=idx*4;
+    if(data[i]!==target[0]||data[i+1]!==target[1]||
+       data[i+2]!==target[2]||data[i+3]!==target[3]) continue;
+    data[i]=replacement[0]; data[i+1]=replacement[1];
+    data[i+2]=replacement[2]; data[i+3]=255;
+    stack.push([px+1,py],[px-1,py],[px,py+1],[px,py-1]);
+    count++;
+  }
+  ctx.putImageData(img,0,0);
+}
+
+function hexToRgb(hex) {
+  const m=/^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+  return m?m.slice(1).map(v=>parseInt(v,16)):null;
+}
+
+function addText(x,y,text) {
+  ctx.save();
+  ctx.globalAlpha=opacity;
+  ctx.fillStyle=colour;
+  ctx.font=`bold ${Math.max(8,Number(document.getElementById("fontSize").value)||30)}px Arial`;
+  ctx.textAlign="center";
+  ctx.textBaseline="middle";
+  ctx.fillText(text,x,y);
+  if(mirror) {
+    ctx.translate(W,0); ctx.scale(-1,1); ctx.fillText(text,W-x,y);
+  }
+  ctx.restore();
+}
+
+editor.addEventListener("pointerdown",e=>{
+  e.preventDefault();
+  const p=pointFromEvent(e);
+  if(tool==="image") {
+    document.getElementById("imageUpload").click();
+    return;
+  }
+  if(tool==="eyedropper") {
+    const px=ctx.getImageData(Math.floor(p.x),Math.floor(p.y),1,1).data;
+    colour="#"+[px[0],px[1],px[2]].map(v=>v.toString(16).padStart(2,"0")).join("");
+    setColour(colour);
+    return;
+  }
+  if(tool==="ruler") {
+    if(!start) { start=p; setStatus("Ruler: choose an end point."); }
+    else {
+      const d=Math.hypot(p.x-start.x,p.y-start.y);
+      setStatus("Distance: "+d.toFixed(1)+" px");
+      ctx.save(); ctx.strokeStyle="#e63946"; ctx.lineWidth=1;
+      ctx.setLineDash([5,4]); drawLine(start,p); ctx.restore();
+      start=null; updatePreviews();
+    }
+    return;
+  }
+
+  saveState();
+  if(tool==="fill") {
+    floodFill(p.x,p.y,colour);
+    updatePreviews();
+    return;
+  }
+  if(tool==="text") {
+    const text=document.getElementById("textInput").value||"FUSE";
+    addText(p.x,p.y,text);
+    updatePreviews();
+    return;
+  }
+
+  drawing=true;
+  start=p;
+  last=p;
+  snapshot=ctx.getImageData(0,0,W,H);
+  editor.setPointerCapture(e.pointerId);
+  if(tool==="brush"||tool==="pencil"||tool==="eraser") {
+    applyStyle();
+    ctx.beginPath(); ctx.moveTo(p.x,p.y);
+    ctx.lineWidth=tool==="pencil"?1:brushSize;
+    ctx.strokeStyle=tool==="eraser"?"#ffffff":colour;
+    ctx.lineTo(p.x+.1,p.y+.1); ctx.stroke();
+  }
 });
 
-$('file').onchange = e => {
-  const file = e.target.files[0];
-  if (!file) return;
-  const image = new Image();
-  image.onload = () => {
-    picture = image;
-    tool = 'image';
-    choose('.tool', document.querySelector('[data-tool=image]'));
-    URL.revokeObjectURL(image.src);
+editor.addEventListener("pointermove",e=>{
+  if(!drawing) return;
+  const p=pointFromEvent(e);
+  if(tool==="brush"||tool==="pencil"||tool==="eraser") {
+    applyStyle();
+    ctx.lineWidth=tool==="pencil"?1:brushSize;
+    drawLine(last,p);
+    last=p;
+  } else {
+    ctx.putImageData(snapshot,0,0);
+    applyStyle();
+    drawShape(tool,start,p);
+  }
+});
+
+function finishDrawing(e) {
+  if(!drawing) return;
+  drawing=false;
+  ctx.globalAlpha=1;
+  updatePreviews();
+  setStatus("Design updated.");
+}
+editor.addEventListener("pointerup",finishDrawing);
+editor.addEventListener("pointercancel",finishDrawing);
+editor.addEventListener("pointerleave",e=>{
+  if(drawing && e.buttons===0) finishDrawing(e);
+});
+
+function setColour(c) {
+  if(!/^#[0-9a-f]{6}$/i.test(c)) return;
+  colour=c;
+  document.getElementById("colorPicker").value=c;
+  document.getElementById("hexInput").value=c;
+  renderSwatches();
+}
+
+function renderSwatches() {
+  const root=document.getElementById("swatches");
+  root.innerHTML="";
+  palettes.forEach(c=>{
+    const b=document.createElement("button");
+    b.className="swatch"+(c.toLowerCase()===colour.toLowerCase()?" selected":"");
+    b.style.background=c;
+    b.title=c;
+    b.addEventListener("click",()=>setColour(c));
+    root.appendChild(b);
+  });
+}
+
+function renderAssets() {
+  const root=document.getElementById("assets");
+  root.innerHTML="";
+  assets.forEach(([symbol,name])=>{
+    const b=document.createElement("button");
+    b.title=name;
+    b.textContent=symbol;
+    b.addEventListener("click",()=>{
+      saveState();
+      addText(W/2,H/2,symbol);
+      updatePreviews();
+      setStatus(name+" added to design.");
+    });
+    root.appendChild(b);
+  });
+}
+
+function setTool(name) {
+  tool=name;
+  document.querySelectorAll("[data-tool]").forEach(b=>{
+    b.classList.toggle("active",b.dataset.tool===name);
+  });
+  setStatus("Selected tool: "+name);
+  if(name==="image") document.getElementById("imageUpload").click();
+}
+
+document.querySelectorAll("[data-tool]").forEach(b=>{
+  b.addEventListener("click",()=>setTool(b.dataset.tool));
+});
+
+document.getElementById("brushSize").addEventListener("input",e=>{
+  brushSize=Number(e.target.value);
+  document.getElementById("sizeLabel").textContent=brushSize;
+});
+document.getElementById("opacity").addEventListener("input",e=>{
+  opacity=Number(e.target.value)/100;
+  document.getElementById("opacityLabel").textContent=e.target.value;
+});
+document.getElementById("colorPicker").addEventListener("input",e=>setColour(e.target.value));
+document.getElementById("hexInput").addEventListener("change",e=>{
+  let v=e.target.value.trim();
+  if(!v.startsWith("#")) v="#"+v;
+  setColour(v);
+});
+document.getElementById("saveColour").addEventListener("click",()=>{
+  if(!palettes.includes(colour)) palettes.unshift(colour);
+  palettes.splice(30);
+  renderSwatches();
+});
+document.getElementById("resetColours").addEventListener("click",()=>{
+  palettes.splice(0,palettes.length,...[
+    "#111827","#ffffff","#000000","#e63946","#ff6b6b","#ff9f1c",
+    "#ffd166","#f4e285","#70c1b3","#35c9b5","#2a9d8f","#277da1",
+    "#4361ee","#7209b7","#b5179e","#f72585","#a8dadc","#457b9d",
+    "#8d99ae","#6c757d","#795548","#c9a227","#a7c957","#588157",
+    "#ffcad4","#cdb4db","#bde0fe","#ffc8dd","#d8f3dc","#f1faee"
+  ]);
+  renderSwatches();
+});
+document.getElementById("undoBtn").addEventListener("click",()=>{
+  if(!undoStack.length) return;
+  redoStack.push(ctx.getImageData(0,0,W,H));
+  restoreState(undoStack.pop());
+});
+document.getElementById("redoBtn").addEventListener("click",()=>{
+  if(!redoStack.length) return;
+  undoStack.push(ctx.getImageData(0,0,W,H));
+  restoreState(redoStack.pop());
+});
+document.getElementById("clearBtn").addEventListener("click",()=>{
+  saveState();
+  ctx.clearRect(0,0,W,H);
+  updatePreviews();
+});
+document.getElementById("gridBtn").addEventListener("click",e=>{
+  showGrid=!showGrid;
+  e.target.textContent=showGrid?"Grid on":"Grid off";
+  e.target.classList.toggle("active",showGrid);
+  redrawGuides();
+});
+document.getElementById("rulerBtn").addEventListener("click",e=>{
+  showRulers=!showRulers;
+  e.target.textContent=showRulers?"Rulers on":"Rulers off";
+  e.target.classList.toggle("active",showRulers);
+  setStatus(showRulers?"Ruler overlay enabled.":"Ruler overlay disabled.");
+});
+document.getElementById("mirrorBtn").addEventListener("click",e=>{
+  mirror=!mirror;
+  e.target.classList.toggle("active",mirror);
+});
+document.getElementById("zoom").addEventListener("change",e=>{
+  zoom=Number(e.target.value);
+  editor.style.width=(W*zoom)+"px";
+  editor.style.maxWidth="none";
+});
+document.getElementById("gridSpacing").addEventListener("change",redrawGuides);
+document.getElementById("snapToggle").addEventListener("change",e=>{
+  setStatus(e.target.checked?"Grid snapping enabled.":"Grid snapping disabled.");
+});
+
+function redrawGuides() {
+  // Guides are shown as a separate overlay in the empty editor.
+  if(!undoStack.length && !redoStack.length) {
+    drawGuide(editor,clothing,side);
+    updatePreviews();
+  }
+}
+
+function switchSide(next) {
+  if(side===next) return;
+  side=next;
+  document.getElementById("frontBtn").classList.toggle("active",side==="front");
+  document.getElementById("backBtn").classList.toggle("active",side==="back");
+  drawGuide(editor,clothing,side);
+  undoStack=[]; redoStack=[];
+  updateHistoryButtons();
+  updatePreviews();
+}
+document.getElementById("frontBtn").addEventListener("click",()=>switchSide("front"));
+document.getElementById("backBtn").addEventListener("click",()=>switchSide("back"));
+
+function switchClothing(next) {
+  clothing=next;
+  document.getElementById("shirtTab").classList.toggle("active",next==="shirt");
+  document.getElementById("pantsTab").classList.toggle("active",next==="pants");
+  undoStack=[]; redoStack=[];
+  drawGuide(editor,clothing,side);
+  updatePreviews();
+  updateHistoryButtons();
+}
+document.getElementById("shirtTab").addEventListener("click",()=>switchClothing("shirt"));
+document.getElementById("pantsTab").addEventListener("click",()=>switchClothing("pants"));
+
+document.getElementById("imageUpload").addEventListener("change",e=>{
+  const file=e.target.files[0];
+  if(!file) return;
+  const url=URL.createObjectURL(file);
+  const img=new Image();
+  img.onload=()=>{
+    saveState();
+    const scale=Math.min(220/img.width,220/img.height,1);
+    const w=img.width*scale, h=img.height*scale;
+    ctx.drawImage(img,(W-w)/2,(H-h)/2,w,h);
+    URL.revokeObjectURL(url);
+    updatePreviews();
+    setStatus("Image added. Use the drawing tools to customise it.");
   };
-  image.src = URL.createObjectURL(file);
-};
-$('undo').onclick = () => {
-  const previous = history[type].pop();
-  if (previous) ctx.putImageData(previous, 0, 0);
-  drawPreview();
-};
-$('clear').onclick = () => {
-  remember();
-  ctx.clearRect(0, 0, 585, 559);
-  drawPreview();
-};
-$('save').onclick = () => {
-  const link = document.createElement('a');
-  link.download = `fuse-${type}.png`;
-  link.href = art.toDataURL('image/png');
-  link.click();
-};
-window.onbeforeunload = e => {
-  if (history.shirt.length || history.pants.length) e.preventDefault();
-};
+  img.src=url;
+  e.target.value="";
+});
 
-drawGuide();
-drawPreview();
+function downloadCanvas(canvas,name) {
+  const link=document.createElement("a");
+  link.download=name;
+  link.href=canvas.toDataURL("image/png");
+  link.click();
+}
+document.getElementById("downloadBtn").addEventListener("click",()=>{
+  downloadCanvas(editor,"fuse-"+clothing+"-"+side+".png");
+});
+document.getElementById("downloadBoth").addEventListener("click",()=>{
+  downloadCanvas(frontPreview,"fuse-"+clothing+"-front.png");
+  setTimeout(()=>downloadCanvas(backPreview,"fuse-"+clothing+"-back.png"),300);
+});
+
+drawGuide(editor,clothing,side);
+drawGuide(frontPreview,clothing,"front");
+drawGuide(backPreview,clothing,"back");
+renderSwatches();
+renderAssets();
+updateHistoryButtons();
 </script>
 </body>
 </html>
