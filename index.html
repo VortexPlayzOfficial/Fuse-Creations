@@ -9,6 +9,14 @@
   <meta name="description" content="Resources, tools and documentation for ER:LC and Oxford designers.">
 
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+  try {
+    document.documentElement.dataset.theme =
+      localStorage.getItem("fuse-theme") || "navy";
+  } catch {
+    document.documentElement.dataset.theme = "navy";
+  }
+</script>
   <link rel="stylesheet" href="main.css">
 
   <style>
