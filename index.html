@@ -12,139 +12,453 @@
   <link rel="stylesheet" href="main.css">
 
   <style>
-    .account-area { position:relative; }
+    /* NAVIGATION */
+    .pt-nav {
+      position: sticky;
+      top: 0;
+      z-index: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .nav-brand {
+      color: white;
+      text-decoration: none;
+      font-size: 23px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .nav-brand em {
+      color: #65a5ff;
+      font-style: normal;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-dropdown-wrap,
+    .search-wrap,
+    .account-area {
+      position: relative;
+    }
+
+    .nav-toggle,
+    .search-button {
+      background: #111c30;
+      color: white;
+      border: 1px solid #29436b;
+      border-radius: 9px;
+      padding: 11px 15px;
+      cursor: pointer;
+      font: inherit;
+      font-size: 13px;
+    }
+
+    .nav-toggle:hover,
+    .search-button:hover {
+      background: #1a2d49;
+    }
+
+    .nav-dropdown {
+      display: none;
+      position: absolute;
+      top: calc(100% + 12px);
+      left: 0;
+      width: 235px;
+      padding: 9px;
+      background: #111c30;
+      border: 1px solid #29436b;
+      border-radius: 12px;
+      box-shadow: 0 12px 35px #0009;
+      z-index: 600;
+    }
+
+    .nav-dropdown.open {
+      display: block;
+    }
+
+    .nav-dropdown a {
+      display: block;
+      color: #dce8fa;
+      text-decoration: none;
+      padding: 12px;
+      border-radius: 7px;
+      font-size: 13px;
+    }
+
+    .nav-dropdown a:hover {
+      background: #203756;
+      color: #65a5ff;
+    }
+
+    .dropdown-heading {
+      color: #7f9abe;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 10px 12px 5px;
+    }
+
+    /* SEARCH */
+    .search-panel {
+      display: none;
+      position: absolute;
+      top: calc(100% + 12px);
+      right: 0;
+      width: min(340px, 85vw);
+      padding: 14px;
+      background: #111c30;
+      border: 1px solid #29436b;
+      border-radius: 12px;
+      box-shadow: 0 12px 35px #0009;
+      z-index: 600;
+    }
+
+    .search-panel.open {
+      display: block;
+    }
+
+    .search-panel input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 12px;
+      color: white;
+      background: #070d19;
+      border: 1px solid #29436b;
+      border-radius: 8px;
+      outline: none;
+      font: inherit;
+      font-size: 13px;
+    }
+
+    .search-panel input:focus {
+      border-color: #65a5ff;
+    }
+
+    .search-results {
+      margin-top: 10px;
+      max-height: 280px;
+      overflow-y: auto;
+    }
+
+    .search-results a {
+      display: block;
+      padding: 11px;
+      color: #dce8fa;
+      text-decoration: none;
+      border-radius: 7px;
+      font-size: 13px;
+    }
+
+    .search-results a:hover {
+      background: #203756;
+      color: #65a5ff;
+    }
+
+    .search-results p {
+      color: #a9b6d0;
+      font-size: 12px;
+      padding: 5px;
+    }
+
+    /* MOBILE NAV */
+    .mobile-menu-button {
+      display: none;
+      background: #111c30;
+      border: 1px solid #29436b;
+      color: white;
+      padding: 10px 13px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-size: 18px;
+    }
+
+    .mobile-nav-panel {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      padding: 15px;
+      background: #0b1220;
+      border: 1px solid #29436b;
+      border-radius: 0 0 12px 12px;
+      box-shadow: 0 12px 30px #0009;
+    }
+
+    .mobile-nav-panel.open {
+      display: block;
+    }
+
+    .mobile-nav-panel a {
+      display: block;
+      color: white;
+      text-decoration: none;
+      padding: 13px;
+      border-radius: 7px;
+      font-size: 14px;
+    }
+
+    .mobile-nav-panel a:hover {
+      background: #203756;
+      color: #65a5ff;
+    }
+
+    /* ACCOUNT */
     .account-button {
-      display:none;
-      align-items:center;
-      gap:10px;
-      padding:5px 12px 5px 5px;
-      border-radius:30px;
-      background:#111c30;
-      border:1px solid #29436b;
-      color:white;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      padding: 5px 12px 5px 5px;
+      border-radius: 30px;
+      background: #111c30;
+      border: 1px solid #29436b;
+      color: white;
+      cursor: pointer;
     }
+
     .account-button img {
-      width:36px;
-      height:36px;
-      border-radius:50%;
-      object-fit:cover;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
     }
+
     .account-button span {
-      font-size:13px;
-      font-weight:600;
+      font-size: 13px;
+      font-weight: 600;
     }
+
     .account-menu {
-      display:none;
-      position:absolute;
-      top:55px;
-      right:0;
-      width:230px;
-      padding:16px;
-      background:#111c30;
-      border:1px solid #29436b;
-      border-radius:12px;
-      z-index:200;
-      box-shadow:0 12px 35px #0009;
+      display: none;
+      position: absolute;
+      top: 55px;
+      right: 0;
+      width: 230px;
+      padding: 16px;
+      background: #111c30;
+      border: 1px solid #29436b;
+      border-radius: 12px;
+      z-index: 700;
+      box-shadow: 0 12px 35px #0009;
     }
-    .account-menu.open { display:block; }
+
+    .account-menu.open {
+      display: block;
+    }
+
     .account-menu img {
-      width:55px;
-      height:55px;
-      border-radius:50%;
-      display:block;
-      margin-bottom:10px;
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      display: block;
+      margin-bottom: 10px;
     }
+
     .account-menu p {
-      color:#a9b6d0;
-      font-size:12px;
-      overflow-wrap:anywhere;
-      margin:5px 0;
+      color: #a9b6d0;
+      font-size: 12px;
+      overflow-wrap: anywhere;
+      margin: 5px 0;
     }
+
     .account-menu button {
-      width:100%;
-      margin-top:14px;
+      width: 100%;
+      margin-top: 14px;
     }
+
+    /* PAGE */
     .welcome {
-      display:none;
-      width:min(900px,92%);
-      margin:25px auto 0;
-      padding:18px;
-      background:#111c30;
-      border:1px solid #29436b;
-      border-radius:12px;
-      text-align:left;
+      display: none;
+      width: min(900px, 92%);
+      margin: 25px auto 0;
+      padding: 18px;
+      background: #111c30;
+      border: 1px solid #29436b;
+      border-radius: 12px;
+      text-align: left;
     }
-    .welcome strong { color:#65a5ff; }
-    .welcome p { color:#b9c9e2; }
-    .hero .mark { color:white; }
-    .hero .hero-subtitle { color:white; }
+
+    .welcome strong,
+    .feature-card h3 {
+      color: #65a5ff;
+    }
+
+    .welcome p,
+    .feature-card p {
+      color: #a9b6d0;
+    }
+
     .features {
-      display:grid;
-      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-      gap:16px;
-      margin-top:25px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 25px;
     }
+
     .feature-card {
-      padding:22px;
-      background:linear-gradient(145deg,#111c30,#0b1220);
-      border:1px solid #263b5d;
-      border-radius:12px;
+      padding: 22px;
+      background: linear-gradient(145deg, #111c30, #0b1220);
+      border: 1px solid #263b5d;
+      border-radius: 12px;
     }
-    .feature-card h3 { color:#65a5ff; margin-bottom:8px; }
-    .feature-card p { color:#a9b6d0; font-size:14px; }
+
+    .feature-card h3 {
+      margin-bottom: 8px;
+    }
+
+    .feature-card p {
+      font-size: 14px;
+    }
+
     .feature-card a {
-      display:inline-block;
-      margin-top:15px;
-      color:#65a5ff;
-      font-weight:600;
-      font-size:13px;
+      display: inline-block;
+      margin-top: 15px;
+      color: #65a5ff;
+      font-weight: 600;
+      font-size: 13px;
     }
-    .hero .row { flex-direction:row; justify-content:center; }
-    @media(max-width:700px) {
-      .hero .row { flex-direction:column; }
-      .account-button span { display:none; }
+
+    .hero .mark,
+    .hero .hero-subtitle {
+      color: white;
+    }
+
+    .hero .row {
+      flex-direction: row;
+      justify-content: center;
+    }
+
+    @media(max-width: 700px) {
+      .pt-nav {
+        flex-wrap: wrap;
+      }
+
+      .desktop-navigation {
+        display: none !important;
+      }
+
+      .mobile-menu-button {
+        display: block;
+      }
+
+      .nav-actions {
+        gap: 7px;
+      }
+
+      .account-button span {
+        display: none;
+      }
+
+      .hero .row {
+        flex-direction: column;
+      }
     }
   </style>
 </head>
 
 <body>
 
-  <!-- Navigation -->
+  <!-- NAVIGATION -->
   <nav class="pt-nav" aria-label="Main navigation">
 
-    <a href="index.html"><b>FUSE<em>.</em></b></a>
+    <a href="index.html" class="nav-brand">
+      FUSE<em>.</em>
+    </a>
 
-    <div>
-      <a href="home.html" class="nav-link">Tools</a>
-      <a href="design.html" class="nav-link">Designs</a>
-      <a href="settings.html" class="nav-link">Settings</a>
-      <a href="docs.html" class="nav-link">Docs</a>
-      <a href="support.html" class="nav-link">Support</a>
-    </div>
+    <div class="nav-actions">
 
-    <div class="account-area">
+      <!-- Desktop dropdown -->
+      <div class="nav-dropdown-wrap desktop-navigation">
+        <button class="nav-toggle" id="pagesButton" type="button"
+          aria-expanded="false" aria-controls="pagesDropdown">
+          Explore ▾
+        </button>
 
-      <a href="/api/auth/discord/login" class="login-toggle" id="loginLink">
-        Login with Discord
-      </a>
-
-      <button type="button" class="account-button" id="accountButton">
-        <img id="navAvatar" src="" alt="Discord avatar">
-        <span id="navUsername">Account</span>
-      </button>
-
-      <div class="account-menu" id="accountMenu">
-        <img id="menuAvatar" src="" alt="Discord profile picture">
-        <strong id="menuUsername">Discord user</strong>
-        <p id="menuDisplayName"></p>
-        <p id="menuId"></p>
-        <button type="button" id="logoutButton">Log out</button>
+        <div class="nav-dropdown" id="pagesDropdown">
+          <div class="dropdown-heading">Navigate website</div>
+          <a href="index.html">Home</a>
+          <a href="tools.html">Tools</a>
+          <a href="design.html">Designs</a>
+          <a href="settings.html">Settings</a>
+          <a href="docs.html">Documentation</a>
+          <a href="support.html">Support</a>
+          <a href="links.html">Resources</a>
+        </div>
       </div>
 
+      <!-- Search -->
+      <div class="search-wrap">
+        <button class="search-button" id="searchButton" type="button"
+          aria-expanded="false" aria-controls="searchPanel">
+          Search
+        </button>
+
+        <div class="search-panel" id="searchPanel">
+          <input
+            type="search"
+            id="siteSearch"
+            placeholder="Search Fuse Creations..."
+            autocomplete="off"
+            aria-label="Search website pages">
+
+          <div class="search-results" id="searchResults">
+            <p>Search for a page or resource.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile menu -->
+      <button class="mobile-menu-button" id="mobileMenuButton"
+        type="button" aria-expanded="false" aria-controls="mobileNavPanel"
+        aria-label="Open navigation menu">
+        ☰
+      </button>
+
+      <!-- Discord account -->
+      <div class="account-area">
+
+        <a href="/api/auth/discord/login" class="login-toggle" id="loginLink">
+          Login with Discord
+        </a>
+
+        <button type="button" class="account-button" id="accountButton"
+          aria-expanded="false" aria-controls="accountMenu">
+          <img id="navAvatar" src="" alt="Discord avatar">
+          <span id="navUsername">Account</span>
+        </button>
+
+        <div class="account-menu" id="accountMenu">
+          <img id="menuAvatar" src="" alt="Discord profile picture">
+          <strong id="menuUsername">Discord user</strong>
+          <p id="menuDisplayName"></p>
+          <p id="menuId"></p>
+          <button type="button" id="logoutButton">Log out</button>
+        </div>
+
+      </div>
     </div>
+
+    <!-- Mobile dropdown links -->
+    <div class="mobile-nav-panel" id="mobileNavPanel">
+      <a href="index.html">Home</a>
+      <a href="tools.html">Tools</a>
+      <a href="design.html">Designs</a>
+      <a href="settings.html">Settings</a>
+      <a href="docs.html">Documentation</a>
+      <a href="support.html">Support</a>
+      <a href="links.html">Resources</a>
+    </div>
+
   </nav>
 
-  <!-- Hero -->
+  <!-- HERO -->
   <header class="hero">
 
     <div class="slide i0 on"></div>
@@ -167,13 +481,13 @@
 
   </header>
 
-  <!-- Personal welcome -->
+  <!-- WELCOME -->
   <div class="welcome" id="welcome">
     <h2>Welcome back, <strong id="welcomeName"></strong>!</h2>
     <p>Your Discord account is connected to Fuse Creations.</p>
   </div>
 
-  <!-- Main content -->
+  <!-- MAIN CONTENT -->
   <section>
     <h2>Explore Fuse Creations</h2>
 
@@ -210,7 +524,7 @@
     </div>
   </section>
 
-  <!-- Footer -->
+  <!-- FOOTER -->
   <footer id="foot">
     <div class="in">
 
@@ -231,7 +545,7 @@
         <div>
           <h3>Tools &amp; resources</h3>
           <a href="docs.html">Documentation</a>
-          <a href="#">Resources</a>
+          <a href="links.html">Resources</a>
           <a href="#">Guides</a>
           <a href="design.html">Liveries</a>
         </div>
@@ -266,7 +580,7 @@
   </footer>
 
   <script>
-    // Background slideshow
+    // BACKGROUND SLIDESHOW
     const slides = document.querySelectorAll(".slide");
 
     function showSlide() {
@@ -278,9 +592,159 @@
     }
 
     showSlide();
-    setInterval(showSlide, 1000);
+    setInterval(showSlide, 60000);
 
-    // Discord account
+
+    // DROPDOWN NAVIGATION
+    const pagesButton = document.getElementById("pagesButton");
+    const pagesDropdown = document.getElementById("pagesDropdown");
+
+    pagesButton.addEventListener("click", () => {
+      const open = pagesDropdown.classList.toggle("open");
+      pagesButton.setAttribute("aria-expanded", String(open));
+    });
+
+
+    // MOBILE NAVIGATION
+    const mobileMenuButton = document.getElementById("mobileMenuButton");
+    const mobileNavPanel = document.getElementById("mobileNavPanel");
+
+    mobileMenuButton.addEventListener("click", () => {
+      const open = mobileNavPanel.classList.toggle("open");
+      mobileMenuButton.setAttribute("aria-expanded", String(open));
+      mobileMenuButton.setAttribute(
+        "aria-label",
+        open ? "Close navigation menu" : "Open navigation menu"
+      );
+      mobileMenuButton.textContent = open ? "✕" : "☰";
+    });
+
+    mobileNavPanel.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        mobileNavPanel.classList.remove("open");
+        mobileMenuButton.setAttribute("aria-expanded", "false");
+        mobileMenuButton.textContent = "☰";
+      });
+    });
+
+
+    // WEBSITE SEARCH
+    const searchButton = document.getElementById("searchButton");
+    const searchPanel = document.getElementById("searchPanel");
+    const siteSearch = document.getElementById("siteSearch");
+    const searchResults = document.getElementById("searchResults");
+
+    // Add more pages here whenever you create them.
+    const sitePages = [
+      { name: "Home", url: "index.html", keywords: "main homepage fuse" },
+      { name: "Tools", url: "tools.html", keywords: "utilities tools resources" },
+      { name: "Designs", url: "design.html", keywords: "liveries designs graphics" },
+      { name: "Settings", url: "settings.html", keywords: "account preferences customise" },
+      { name: "Documentation", url: "docs.html", keywords: "docs tutorials instructions guides" },
+      { name: "Support", url: "support.html", keywords: "help contact assistance" },
+      { name: "Resources", url: "links.html", keywords: "downloads links resources" },
+      { name: "Customise", url: "customise.html", keywords: "customise appearance preferences" },
+      { name: "Login", url: "login.html", keywords: "discord sign in account" }
+    ];
+
+    searchButton.addEventListener("click", () => {
+      const open = searchPanel.classList.toggle("open");
+      searchButton.setAttribute("aria-expanded", String(open));
+
+      if (open) {
+        siteSearch.focus();
+      }
+    });
+
+    function searchWebsite() {
+      const query = siteSearch.value.trim().toLowerCase();
+
+      searchResults.replaceChildren();
+
+      if (!query) {
+        const message = document.createElement("p");
+        message.textContent = "Search for a page or resource.";
+        searchResults.appendChild(message);
+        return;
+      }
+
+      const matches = sitePages.filter(page => {
+        return (
+          page.name.toLowerCase().includes(query) ||
+          page.keywords.toLowerCase().includes(query)
+        );
+      });
+
+      if (matches.length === 0) {
+        const message = document.createElement("p");
+        message.textContent = "No matching pages found.";
+        searchResults.appendChild(message);
+        return;
+      }
+
+      matches.forEach(page => {
+        const link = document.createElement("a");
+        link.href = page.url;
+        link.textContent = page.name + " →";
+        searchResults.appendChild(link);
+      });
+    }
+
+    siteSearch.addEventListener("input", searchWebsite);
+
+    siteSearch.addEventListener("keydown", event => {
+      if (event.key === "Enter") {
+        const firstResult = searchResults.querySelector("a");
+
+        if (firstResult) {
+          window.location.href = firstResult.href;
+        }
+      }
+    });
+
+
+    // CLOSE MENUS WHEN CLICKING OUTSIDE
+    document.addEventListener("click", event => {
+      if (!event.target.closest(".nav-dropdown-wrap")) {
+        pagesDropdown.classList.remove("open");
+        pagesButton.setAttribute("aria-expanded", "false");
+      }
+
+      if (!event.target.closest(".search-wrap")) {
+        searchPanel.classList.remove("open");
+        searchButton.setAttribute("aria-expanded", "false");
+      }
+
+      if (!event.target.closest(".account-area")) {
+        accountMenu.classList.remove("open");
+        accountButton.setAttribute("aria-expanded", "false");
+      }
+
+      if (!event.target.closest(".pt-nav")) {
+        mobileNavPanel.classList.remove("open");
+        mobileMenuButton.setAttribute("aria-expanded", "false");
+        mobileMenuButton.textContent = "☰";
+      }
+    });
+
+    // CLOSE MENUS WITH ESCAPE
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") {
+        pagesDropdown.classList.remove("open");
+        searchPanel.classList.remove("open");
+        accountMenu.classList.remove("open");
+        mobileNavPanel.classList.remove("open");
+
+        pagesButton.setAttribute("aria-expanded", "false");
+        searchButton.setAttribute("aria-expanded", "false");
+        accountButton.setAttribute("aria-expanded", "false");
+        mobileMenuButton.setAttribute("aria-expanded", "false");
+        mobileMenuButton.textContent = "☰";
+      }
+    });
+
+
+    // DISCORD ACCOUNT
     const loginLink = document.getElementById("loginLink");
     const accountButton = document.getElementById("accountButton");
     const accountMenu = document.getElementById("accountMenu");
@@ -349,13 +813,6 @@
     accountButton.addEventListener("click", () => {
       const open = accountMenu.classList.toggle("open");
       accountButton.setAttribute("aria-expanded", String(open));
-    });
-
-    document.addEventListener("click", event => {
-      if (!event.target.closest(".account-area")) {
-        accountMenu.classList.remove("open");
-        accountButton.setAttribute("aria-expanded", "false");
-      }
     });
 
     document.getElementById("logoutButton").addEventListener("click", async () => {
