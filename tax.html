@@ -1,0 +1,457 @@
+
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FUSE Tax Calculator</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="main.css">
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  background:#070a12;
+  color:#edf2ff;
+  font-family:Sora,sans-serif;
+}
+
+main{padding:35px 18px}
+
+.calculator{
+  max-width:850px;
+  margin:auto;
+}
+
+h2{font-size:27px;margin-bottom:8px}
+
+.subtitle{
+  color:#8998b5;
+  font-size:12px;
+  line-height:1.7;
+}
+
+.panel{
+  background:#111b31;
+  border:1px solid #293b5e;
+  border-radius:13px;
+  padding:20px;
+  margin-top:17px;
+}
+
+label{
+  display:block;
+  color:#a9b8d3;
+  font-size:12px;
+  margin-bottom:9px;
+}
+
+input,select{
+  width:100%;
+  background:#080f20;
+  border:1px solid #293b5e;
+  color:white;
+  border-radius:9px;
+  padding:13px;
+  outline:none;
+  font-family:inherit;
+}
+
+input:focus,select:focus{
+  border-color:#4988ff;
+}
+
+.field{margin-bottom:17px}
+
+button{
+  border:0;
+  background:#287bff;
+  color:white;
+  border-radius:9px;
+  padding:12px 16px;
+  font-family:inherit;
+  font-weight:600;
+  cursor:pointer;
+}
+
+button:hover{background:#1764dc}
+
+.results{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+  margin-top:17px;
+}
+
+.result{
+  background:#080f20;
+  border:1px solid #293b5e;
+  border-radius:11px;
+  padding:16px;
+}
+
+.result small{
+  color:#8998b5;
+  font-size:10px;
+}
+
+.result strong{
+  display:block;
+  font-size:21px;
+  margin-top:8px;
+  overflow-wrap:anywhere;
+}
+
+.highlight{
+  border-color:#287bff;
+}
+
+.breakdown{
+  width:100%;
+  border-collapse:collapse;
+  font-size:12px;
+  margin-top:10px;
+}
+
+.breakdown td{
+  padding:12px 4px;
+  border-bottom:1px solid #293b5e;
+}
+
+.breakdown td:last-child{
+  text-align:right;
+  font-weight:600;
+}
+
+.rate-controls{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+}
+
+.note{
+  color:#8998b5;
+  font-size:11px;
+  line-height:1.7;
+  margin-top:15px;
+}
+
+.actions{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.secondary{
+  background:#1a2945;
+}
+
+@media(max-width:550px){
+  .results{grid-template-columns:1fr}
+  .rate-controls{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<nav class="pt-nav" aria-label="Main navigation">
+  <b>FUSE<em>.</em></b>
+  <div>
+    <a href="index.html">Home</a>
+    <a href="home.html" class="active">Tools</a>
+    <a href="design.html">Designs</a>
+    <a href="settings.html">Settings</a>
+    <a href="docs.html">Docs</a>
+    <a href="support.html">Support</a>
+  </div>
+  <a href="login.html" class="login-toggle">Login</a>
+</nav>
+
+<main>
+<section class="calculator">
+
+<h2>ER:LC Tax Calculator</h2>
+
+<p class="subtitle">
+Calculate Roblox roleplay taxes on vehicle purchases,
+property purchases and other transactions.
+</p>
+
+<div class="panel">
+
+<h3>Transaction Details</h3>
+
+<div class="field">
+<label for="type">Transaction Type</label>
+<select id="type">
+<option value="vehicle">Vehicle Purchase</option>
+<option value="property">Property Purchase</option>
+<option value="general">General Transaction</option>
+<option value="salary">Salary / Payment</option>
+</select>
+</div>
+
+<div class="field">
+<label for="amount">Transaction Amount ($)</label>
+<input id="amount" type="number" min="0" step="1" placeholder="Enter amount">
+</div>
+
+<div class="field">
+<label for="rate">Tax Rate (%)</label>
+<input id="rate" type="number" min="0" max="100" step="0.1" value="10">
+</div>
+
+<div class="field">
+<label for="mode">Tax Method</label>
+<select id="mode">
+<option value="added">Tax added to purchase price</option>
+<option value="included">Tax included in purchase price</option>
+<option value="deducted">Tax deducted from payment</option>
+</select>
+</div>
+
+<button id="calculate">Calculate Tax</button>
+
+<div class="results">
+
+<div class="result">
+<small>Tax Amount</small>
+<strong id="tax">$0</strong>
+</div>
+
+<div class="result highlight">
+<small id="totalLabel">Total Cost</small>
+<strong id="total">$0</strong>
+</div>
+
+<div class="result">
+<small>Original Amount</small>
+<strong id="original">$0</strong>
+</div>
+
+<div class="result">
+<small>Effective Tax Rate</small>
+<strong id="effective">0%</strong>
+</div>
+
+</div>
+
+</div>
+
+<div class="panel">
+
+<h3>Tax Breakdown</h3>
+
+<table class="breakdown">
+<tr>
+<td>Original Transaction</td>
+<td id="bOriginal">$0</td>
+</tr>
+<tr>
+<td>Tax Rate</td>
+<td id="bRate">0%</td>
+</tr>
+<tr>
+<td>Tax Collected</td>
+<td id="bTax">$0</td>
+</tr>
+<tr>
+<td><strong>Final Amount</strong></td>
+<td id="bTotal">$0</td>
+</tr>
+</table>
+
+<p class="note" id="explanation">
+Enter a transaction amount to calculate your tax.
+</p>
+
+<div class="actions">
+<button class="secondary" id="copy">Copy Results</button>
+<button class="secondary" id="reset">Reset</button>
+</div>
+
+</div>
+
+<div class="panel">
+
+<h3>Quick Tax Rates</h3>
+
+<p class="note">
+These are example roleplay tax presets. They are not official
+ER:LC game tax rates.
+</p>
+
+<div class="rate-controls">
+<button class="secondary" data-rate="5">5% Tax</button>
+<button class="secondary" data-rate="10">10% Tax</button>
+<button class="secondary" data-rate="15">15% Tax</button>
+<button class="secondary" data-rate="20">20% Tax</button>
+<button class="secondary" data-rate="25">25% Tax</button>
+<button class="secondary" data-rate="0">No Tax</button>
+</div>
+
+</div>
+
+</section>
+</main>
+
+<script>
+
+const amount = document.getElementById("amount");
+const rate = document.getElementById("rate");
+const mode = document.getElementById("mode");
+
+let lastResult = null;
+
+const money = value =>
+  "$" + value.toLocaleString("en-US",{
+    minimumFractionDigits:2,
+    maximumFractionDigits:2
+  });
+
+function calculate(){
+
+  const price = Number(amount.value);
+  const percentage = Number(rate.value);
+
+  if(amount.value === "" || !Number.isFinite(price) ||
+     price < 0 || !Number.isFinite(percentage) ||
+     percentage < 0 || percentage > 100){
+
+    alert("Enter a valid amount and tax rate between 0 and 100.");
+    return;
+  }
+
+  let tax = 0;
+  let total = 0;
+  let original = price;
+
+  if(mode.value === "added"){
+
+    tax = price * percentage / 100;
+    total = price + tax;
+
+  }
+
+  else if(mode.value === "included"){
+
+    tax = price * percentage / (100 + percentage);
+    total = price;
+    original = price - tax;
+
+  }
+
+  else if(mode.value === "deducted"){
+
+    tax = price * percentage / 100;
+    total = price - tax;
+
+  }
+
+  const effective = original > 0
+    ? tax / original * 100
+    : 0;
+
+  document.getElementById("tax").textContent = money(tax);
+  document.getElementById("total").textContent = money(total);
+  document.getElementById("original").textContent = money(original);
+  document.getElementById("effective").textContent =
+    effective.toFixed(2) + "%";
+
+  document.getElementById("totalLabel").textContent =
+    mode.value === "added" ? "Total Cost" :
+    mode.value === "included" ? "Price Including Tax" :
+    "Payment After Tax";
+
+  document.getElementById("bOriginal").textContent = money(original);
+  document.getElementById("bRate").textContent = percentage + "%";
+  document.getElementById("bTax").textContent = money(tax);
+  document.getElementById("bTotal").textContent = money(total);
+
+  document.getElementById("explanation").textContent =
+    "Tax of " + money(tax) + " is calculated at " +
+    percentage + "% using the selected tax method.";
+
+  lastResult = {
+    original,
+    tax,
+    total,
+    percentage
+  };
+
+}
+
+document.getElementById("calculate").onclick = calculate;
+
+amount.addEventListener("keydown",e=>{
+  if(e.key==="Enter") calculate();
+});
+
+rate.addEventListener("keydown",e=>{
+  if(e.key==="Enter") calculate();
+});
+
+document.querySelectorAll("[data-rate]").forEach(button=>{
+
+  button.onclick = ()=>{
+    rate.value = button.dataset.rate;
+    calculate();
+  };
+
+});
+
+document.getElementById("reset").onclick = ()=>{
+
+  amount.value = "";
+  rate.value = 10;
+  mode.value = "added";
+
+  lastResult = null;
+
+  ["tax","total","original","effective"].forEach(id=>{
+    document.getElementById(id).textContent =
+      id === "effective" ? "0%" : "$0";
+  });
+
+  document.getElementById("totalLabel").textContent = "Total Cost";
+
+  document.getElementById("bOriginal").textContent = "$0";
+  document.getElementById("bRate").textContent = "0%";
+  document.getElementById("bTax").textContent = "$0";
+  document.getElementById("bTotal").textContent = "$0";
+
+  document.getElementById("explanation").textContent =
+    "Enter a transaction amount to calculate your tax.";
+
+};
+
+document.getElementById("copy").onclick = async ()=>{
+
+  if(!lastResult){
+    alert("Calculate a transaction first.");
+    return;
+  }
+
+  const text =
+`FUSE ER:LC TAX CALCULATOR
+Original: ${money(lastResult.original)}
+Tax Rate: ${lastResult.percentage}%
+Tax: ${money(lastResult.tax)}
+Total: ${money(lastResult.total)}`;
+
+  try {
+    await navigator.clipboard.writeText(text);
+    alert("Results copied!");
+  } catch {
+    alert("Clipboard unavailable. Please copy the results manually.");
+  }
+
+};
+
+</script>
+
+</body>
+</html>
