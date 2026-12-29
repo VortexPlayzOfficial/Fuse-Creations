@@ -455,51 +455,80 @@
 
         </section>
 
-        <!-- STAFF PANEL -->
-        <section class="settings-panel" id="panel-staff">
+        
+<!-- STAFF PANEL -->
+<section class="settings-panel" id="panel-staff">
 
-          <h2>Staff Panel</h2>
-          <p class="settings-description">
-            Staff tools and moderation management.
-          </p>
+  <h2>Staff Panel</h2>
 
-          <div class="setting-card">
-            <h3>Your staff permissions</h3>
-            <p id="staffRoleDisplay">Loading permissions...</p>
-          </div>
+  <p class="settings-description">
+    Staff tools and moderation management.
+  </p>
 
-          <div id="staffControls" style="display:none;">
+  <!-- STAFF PERMISSIONS -->
+  <div class="setting-card">
+    <h3>Your staff permissions</h3>
+    <p id="staffRoleDisplay">Loading permissions...</p>
+  </div>
 
-            <div class="setting-card">
-              <h3>Staff management</h3>
+  <!-- STAFF MANAGEMENT -->
+  <div id="staffControls" style="display:none;">
 
-              <p>
-                You have permission to access staff management controls.
-              </p>
+    <div class="setting-card">
+      <h3>Search Discord members</h3>
 
-              <p class="staff-warning">
-                Member search and role management will be connected
-                to protected server endpoints in a later step.
-              </p>
-            </div>
+      <p>Search for members of your Discord server.</p>
 
-          </div>
+      <div class="staff-search">
+        <input
+          id="staffSearchInput"
+          type="search"
+          placeholder="Enter a Discord username..."
+          maxlength="50"
+        >
 
-          <div id="staffReadOnly" style="display:none;">
-            <div class="setting-card">
-              <h3>Staff access</h3>
-              <p>
-                You can access the Staff Panel, but you do not have
-                permission to manage staff roles.
-              </p>
-            </div>
-          </div>
-
-        </section>
-
+        <button
+          class="settings-button"
+          id="staffSearchButton"
+          type="button"
+        >
+          Search
+        </button>
       </div>
+
+      <p id="staffMessage" role="status" aria-live="polite"></p>
+
+      <div id="staffResults"></div>
     </div>
-  </main>
+
+    <p class="staff-warning">
+      Role changes are checked by the server. The Owner role
+      cannot be changed here. Discord's bot role hierarchy
+      must also permit the requested change.
+    </p>
+
+  </div>
+
+  <!-- STAFF READ ONLY -->
+  <div id="staffReadOnly" style="display:none;">
+
+    <div class="setting-card">
+      <h3>Staff access</h3>
+
+      <p>
+        You can access the Staff Panel, but you do not have
+        permission to manage staff roles.
+      </p>
+    </div>
+
+  </div>
+
+</section>
+
+</div>
+</div>
+</main>
+
 
   <!-- FOOTER -->
   <footer>
