@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="navy">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Documentation | Fuse Creations</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="main.css">
+<script src="settings.js"></script>
+</head>
+<body class="settings-page">
+<header class="pt-nav">
+  <a class="brand" href="index.html"><b>FUSE<em>.</em></b></a>
+  <a class="back btn ghost" href="index.html">Back to site</a>
+</header>
+<main class="wrap">
+  <h2>Docs</h2>
+  <p>Guides for Fuse Creations tools.</p>
+  <p class="tabs"><input type="search" id="find" placeholder="Search the docs..." aria-label="Search the docs"></p>
+  <nav class="jump"><a class="btn ghost" href="#start">Start</a><a class="btn ghost" href="#tools">Tools</a><a class="btn ghost" href="#help">Help</a></nav>
+
+  <section class="panel" id="start">
+    <h2>Getting started</h2>
+    <details class="opt"><summary>What is Fuse Creations?</summary><p>A platform for ER:LC and Oxford Response designers, with tools and guides in one place.</p></details>
+    <details class="opt"><summary>Changing your theme</summary><p>Open <a href="settings.html"><u>Settings</u></a> and tap a theme. It's saved on your device.</p></details>
+  </section>
+
+  <section class="panel" id="tools">
+    <h2>Tools</h2>
+    <details class="opt"><summary>Colour Converter</summary><p>Converts colours between formats such as HEX and RGB. For example, #FF0000 is RGB 255, 0, 0.</p></details>
+    <details class="opt"><summary>Asset Editor</summary><p>A workspace for editing your assets. A full guide will be added when the tool is ready.</p></details>
+    <details class="opt"><summary>Asset Archive</summary><p>A place to browse creative resources. Only upload work you made or have permission to share.</p></details>
+    <details class="opt"><summary>Roblox Tax Calculator</summary><p>On marketplace sales such as game passes, Roblox keeps 30%. A 100 Robux sale gives you 70. To receive 100, charge 143.</p></details>
+    <details class="opt"><summary>Clothing Previewer</summary><p>Preview designs before uploading. Classic shirt and trouser templates are 585 × 559 pixels.</p></details>
+  </section>
+
+  <section class="panel" id="help">
+    <h2>Help</h2>
+    <details class="opt"><summary>A page shows 404</summary><p>That page may not have been built yet. Go back to the home page and try another link.</p></details>
+    <details class="opt"><summary>My settings disappeared</summary><p>Settings are stored in your browser. Clearing browser data or changing device resets them.</p></details>
+  </section>
+  <p id="none" hidden>No guides match your search.</p>
+</main>
+<script>
+const items = [...document.querySelectorAll("details")];
+document.getElementById("find").addEventListener("input", e => {
+  const q = e.target.value.trim().toLowerCase();
+  items.forEach(d => { d.hidden = !d.textContent.toLowerCase().includes(q); d.open = q !== "" && !d.hidden; });
+  document.querySelectorAll(".panel").forEach(p => p.hidden = !p.querySelector("details:not([hidden])"));
+  document.getElementById("none").hidden = items.some(d => !d.hidden);
+});
+// .opt is a flex row by default, so stack the question above its answer
+items.forEach(d => d.style.display = "block");
+</script>
+</body>
+</html>
