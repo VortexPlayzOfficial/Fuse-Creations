@@ -88,6 +88,85 @@ footer b em{color:#3b82ff;font-style:normal}
 footer hr{border:0;border-top:1px solid #263b5d;margin-bottom:22px}
 footer small{display:block;margin-top:10px;color:#95a3c6}
 
+/* FUSE CREATIONS SHARED THEMES */
+
+html[data-theme="navy"] {
+  color-scheme: dark;
+  --bg: #070a12;
+  --surface: #101725;
+  --surface-2: #151e2e;
+  --surface-3: #1b2638;
+  --text: #ffffff;
+  --muted: #a5afc0;
+  --border: rgba(255,255,255,.1);
+  --border-hover: rgba(101,165,255,.4);
+  --accent: #5b9bff;
+  --accent-bright: #65a5ff;
+  --success: #45cf91;
+}
+
+html[data-theme="white"] {
+  color-scheme: light;
+  --bg: #f3f5f9;
+  --surface: #ffffff;
+  --surface-2: #edf0f5;
+  --surface-3: #e3e8f0;
+  --text: #151b29;
+  --muted: #657085;
+  --border: #dce1e9;
+  --border-hover: #9ab9e9;
+  --accent: #276bd5;
+  --accent-bright: #195bbd;
+  --success: #16834f;
+}
+
+html[data-theme="newyear"] {
+  color-scheme: dark;
+  --bg: #10101d;
+  --surface: #1b1a2b;
+  --surface-2: #242238;
+  --surface-3: #302b43;
+  --text: #fff8e7;
+  --muted: #c5bda8;
+  --border: rgba(230,190,100,.2);
+  --border-hover: rgba(230,190,100,.5);
+  --accent: #d7a943;
+  --accent-bright: #e8bd62;
+  --success: #70c99b;
+}
+
+/* Apply the shared variables */
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  transition: background-color .25s, color .25s;
+}
+
+.card,
+.what > div,
+.settings-content,
+.settings-nav {
+  background-color: var(--surface);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+p,
+small,
+.muted {
+  color: var(--muted);
+}
+
+a {
+  transition: color .2s;
+}
+
+.btn.blue,
+.settings-button {
+  background-color: var(--accent);
+}
+
 /* RESPONSIVE */
 @media(max-width:900px){
 .pt-nav{grid-template-columns:1fr auto;row-gap:10px;padding-inline:14px}
