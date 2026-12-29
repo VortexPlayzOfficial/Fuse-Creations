@@ -2,27 +2,33 @@
 const { getSession } = require("../../lib/session");
 
 const ROLE_IDS = {
-    owner: "1584754982023078070",
-    staffManager: "1584872691968770059",
-    administrator: "1584873696768819222",
-    seniorMod: "1584873770156556369",
-    moderator: "1584873840637378600",
-    juniorMod: "1584874031629471896",
-    tester: "1584874102693302313"
+    Owner: "1584754982023078070",
+    "Staff Manager": "1584872691968770059",
+    Administrator: "1584873696768819222",
+    "Senior Mod": "1584873770156556369",
+    Moderator: "1584873840637378600",
+    "Junior Mod": "1584874031629471896",
+    Tester: "1584874102693302313"
 };
 
-const ROLE_NAMES = {
-    [ROLE_IDS.owner]: "Owner",
-    [ROLE_IDS.staffManager]: "Staff Manager",
-    [ROLE_IDS.administrator]: "Administrator",
-    [ROLE_IDS.seniorMod]: "Senior Mod",
-    [ROLE_IDS.moderator]: "Moderator",
-    [ROLE_IDS.juniorMod]: "Junior Mod",
-    [ROLE_IDS.tester]: "Tester"
-};
+const ROLE_PRIORITY = [
+    "Owner",
+    "Staff Manager",
+    "Administrator",
+    "Senior Mod",
+    "Moderator",
+    "Junior Mod",
+    "Tester"
+];
 
 module.exports = async (req, res) => {
     res.setHeader("Cache-Control", "no-store");
+
+    if (req.method !== "GET") {
+        return res.status(405).json({
+            error: "Method not allowed."
+        });
+    }
 
     const user = getSession(req);
 
@@ -32,13 +38,13 @@ module.exports = async (req, res) => {
         });
     }
 
-    const {
-        DISCORD_BOT_TOKEN,
-        DISCORD_GUILD_ID,
-        DISCORD_OWNER_ID
-    } = process.env;
+    const botToken = process.env.DISCORD_BOT_TOKEN;
+    const guildId = process.env.DISCORD_GUILD_ID;
+    const ownerId = process.env.DISCORD_OWNER_ID;
 
-    if (!DISCORD_BOT_TOKEN || !DISCORD_GUILD_ID) {
+    if (!botToken || !guildId || !ownerId) {
+        console.error("Discord role-check environment variables are missing.");
+
         return res.status(200).json({
             loggedIn: true,
             user: {
@@ -46,6 +52,7 @@ module.exports = async (req, res) => {
                 username: user.username,
                 role: "Member",
                 roles: [],
+                isOwner: false,
                 permissions: {
                     canAccessStaffPanel: false,
                     canManageStaff: false
@@ -57,10 +64,10 @@ module.exports = async (req, res) => {
 
     try {
         const response = await fetch(
-            `https://discord.com/api/v10/guilds/${DISCORD_GUILD_ID}/members/${user.id}`,
+            `https://discord.com/api/v10/guilds/${guildId}/members/${user.id}`,
             {
                 headers: {
-                    Authorization: `Bot ${DISCORD_BOT_TOKEN}`
+                    Authorization: `Bot ${botToken}`
                 }
             }
         );
@@ -74,6 +81,7 @@ module.exports = async (req, res) => {
                         username: user.username,
                         role: "Member",
                         roles: [],
+                        isOwner: false,
                         permissions: {
                             canAccessStaffPanel: false,
                             canManageStaff: false
@@ -82,72 +90,78 @@ module.exports = async (req, res) => {
                 });
             }
 
-            throw new Error("Discord role lookup failed");
+            throw new Error(
+                `Discord API returned status ${response.status}`
+            );
         }
 
         const member = await response.json();
-        const memberRoles = member.roles || [];
+        const discordRoles = member.roles || [];
 
-        const isOwner =
-            user.id === DISCORD_OWNER_ID ||
-            memberRoles.includes(ROLE_IDS.owner);
+        const isOwner = user.id === ownerId ||
+            discordRoles.includes(ROLE_IDS.Owner);
 
-        const roles = memberRoles
-            .map(id => ROLE_NAMES[id])
-            .filter(Boolean);
+        const roles = ROLE_PRIORITY.filter(role =>
+            discordRoles.includes(ROLE_IDS[role])
+        );
 
-        let role = "Member";
+        if (isOwner && !roles.includes("Owner")) {
+            roles.unshift("Owner");
+        }
 
-        const rolePriority = [
-            "Owner",
-            "Staff Manager",
-            "Administrator",
-            "Senior Mod",
-            "Moderator",
-            "Junior Mod",
-            "Tester"
-        ];
+        const primaryRole = isOwner
+            ? "Owner"
+            : roles[0] || "Member";
 
-        role = rolePriority.find(name =>
-            isOwner ? name === "Owner" : roles.includes(name)
-        ) || "Member";
-
-        const isStaff = isOwner || roles.some(name =>
-            [
+        const canAccessStaffPanel =
+            isOwner ||
+            roles.some(role => [
                 "Staff Manager",
                 "Administrator",
                 "Senior Mod",
                 "Moderator",
                 "Junior Mod"
-            ].includes(name)
-        );
+            ].includes(role));
 
-        const canManageStaff = isOwner ||
-            roles.includes("Staff Manager") ||
-            roles.includes("Administrator");
+        const canManageStaff =
+            isOwner ||
+            roles.some(role => [
+                "Staff Manager",
+                "Administrator"
+            ].includes(role));
 
         return res.status(200).json({
             loggedIn: true,
             user: {
                 id: user.id,
                 username: user.username,
-                role,
-                roles: isOwner ? ["Owner", ...roles.filter(r => r !== "Owner")] : roles,
+                role: primaryRole,
+                roles,
                 isOwner,
                 permissions: {
-                    canAccessStaffPanel: isStaff,
+                    canAccessStaffPanel,
                     canManageStaff
                 }
             }
         });
 
     } catch (error) {
-        console.error("Discord role check failed:", error);
+        console.error("Discord role check failed:", error.message);
 
-        return res.status(503).json({
+        return res.status(200).json({
             loggedIn: true,
-            roleCheckError: true,
-            message: "Unable to verify Discord roles right now."
+            user: {
+                id: user.id,
+                username: user.username,
+                role: "Member",
+                roles: [],
+                isOwner: false,
+                permissions: {
+                    canAccessStaffPanel: false,
+                    canManageStaff: false
+                },
+                roleCheckError: true
+            }
         });
     }
 };
