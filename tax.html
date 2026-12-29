@@ -1,457 +1,280 @@
 
 <!DOCTYPE html>
-<html lang="en-GB">
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FUSE Tax Calculator</title>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="main.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roblox Tax Calculator | FUSE Creations</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-<style>
-*{box-sizing:border-box}
+    body {
+      min-height: 100vh;
+      background: #080d18;
+      color: white;
+      font-family: 'Sora', sans-serif;
+      padding: 25px;
+    }
 
-body{
-  margin:0;
-  background:#070a12;
-  color:#edf2ff;
-  font-family:Sora,sans-serif;
-}
+    nav {
+      max-width: 1050px;
+      margin: auto;
+      padding: 18px 0;
+      border-bottom: 1px solid #202b40;
+    }
 
-main{padding:35px 18px}
+    .logo {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
 
-.calculator{
-  max-width:850px;
-  margin:auto;
-}
+    .logo span { color: #3988ff; }
 
-h2{font-size:27px;margin-bottom:8px}
+    main {
+      max-width: 650px;
+      margin: 75px auto;
+    }
 
-.subtitle{
-  color:#8998b5;
-  font-size:12px;
-  line-height:1.7;
-}
+    .tag {
+      color: #438fff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 15px;
+    }
 
-.panel{
-  background:#111b31;
-  border:1px solid #293b5e;
-  border-radius:13px;
-  padding:20px;
-  margin-top:17px;
-}
+    h1 { font-size: clamp(30px, 6vw, 45px); }
 
-label{
-  display:block;
-  color:#a9b8d3;
-  font-size:12px;
-  margin-bottom:9px;
-}
+    .subtitle {
+      color: #9ba9bd;
+      line-height: 1.7;
+      margin: 12px 0 35px;
+      font-size: 14px;
+    }
 
-input,select{
-  width:100%;
-  background:#080f20;
-  border:1px solid #293b5e;
-  color:white;
-  border-radius:9px;
-  padding:13px;
-  outline:none;
-  font-family:inherit;
-}
+    .calculator {
+      background: #101a2b;
+      border: 1px solid #263650;
+      border-radius: 16px;
+      padding: 28px;
+    }
 
-input:focus,select:focus{
-  border-color:#4988ff;
-}
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
 
-.field{margin-bottom:17px}
+    input {
+      width: 100%;
+      background: #080f1d;
+      border: 1px solid #2b3b56;
+      border-radius: 9px;
+      padding: 15px;
+      color: white;
+      font-family: inherit;
+      font-size: 16px;
+      outline: none;
+      margin-bottom: 23px;
+    }
 
-button{
-  border:0;
-  background:#287bff;
-  color:white;
-  border-radius:9px;
-  padding:12px 16px;
-  font-family:inherit;
-  font-weight:600;
-  cursor:pointer;
-}
+    input:focus { border-color: #3988ff; }
 
-button:hover{background:#1764dc}
+    .fixed-rate {
+      display: flex;
+      justify-content: space-between;
+      background: #0b1423;
+      border: 1px solid #293951;
+      border-radius: 9px;
+      padding: 15px;
+      margin-bottom: 23px;
+      font-size: 13px;
+      color: #aab7ca;
+    }
 
-.results{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:10px;
-  margin-top:17px;
-}
+    .fixed-rate strong { color: #50a0ff; }
 
-.result{
-  background:#080f20;
-  border:1px solid #293b5e;
-  border-radius:11px;
-  padding:16px;
-}
+    button {
+      width: 100%;
+      background: #287df0;
+      color: white;
+      border: none;
+      border-radius: 9px;
+      padding: 15px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
 
-.result small{
-  color:#8998b5;
-  font-size:10px;
-}
+    button:hover { background: #4591ff; }
 
-.result strong{
-  display:block;
-  font-size:21px;
-  margin-top:8px;
-  overflow-wrap:anywhere;
-}
+    .results {
+      display: none;
+      margin-top: 25px;
+      border-top: 1px solid #293951;
+      padding-top: 23px;
+    }
 
-.highlight{
-  border-color:#287bff;
-}
+    .result-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      padding: 13px 0;
+      color: #aab7ca;
+      font-size: 13px;
+    }
 
-.breakdown{
-  width:100%;
-  border-collapse:collapse;
-  font-size:12px;
-  margin-top:10px;
-}
+    .result-row strong {
+      color: white;
+      font-size: 15px;
+    }
 
-.breakdown td{
-  padding:12px 4px;
-  border-bottom:1px solid #293b5e;
-}
+    .result-row.total {
+      border-top: 1px solid #293951;
+      margin-top: 8px;
+      padding-top: 20px;
+    }
 
-.breakdown td:last-child{
-  text-align:right;
-  font-weight:600;
-}
+    .result-row.total strong {
+      color: #50a0ff;
+      font-size: 21px;
+    }
 
-.rate-controls{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:10px;
-}
+    .copy {
+      margin-top: 15px;
+      background: #1b2a40;
+    }
 
-.note{
-  color:#8998b5;
-  font-size:11px;
-  line-height:1.7;
-  margin-top:15px;
-}
+    .note {
+      color: #75859d;
+      font-size: 11px;
+      line-height: 1.7;
+      margin-top: 20px;
+    }
 
-.actions{
-  display:flex;
-  gap:10px;
-  flex-wrap:wrap;
-}
-
-.secondary{
-  background:#1a2945;
-}
-
-@media(max-width:550px){
-  .results{grid-template-columns:1fr}
-  .rate-controls{grid-template-columns:1fr}
-}
-</style>
+    footer {
+      max-width: 1050px;
+      margin: 80px auto 0;
+      padding: 20px 0;
+      border-top: 1px solid #202b40;
+      color: #687991;
+      font-size: 11px;
+      text-align: center;
+    }
+  </style>
 </head>
 
 <body>
-
-<nav class="pt-nav" aria-label="Main navigation">
-  <b>FUSE<em>.</em></b>
-  <div>
-    <a href="index.html">Home</a>
-    <a href="home.html" class="active">Tools</a>
-    <a href="design.html">Designs</a>
-    <a href="settings.html">Settings</a>
-    <a href="docs.html">Docs</a>
-    <a href="support.html">Support</a>
-  </div>
-  <a href="login.html" class="login-toggle">Login</a>
-</nav>
-
-<main>
-<section class="calculator">
-
-<h2>ER:LC Tax Calculator</h2>
-
-<p class="subtitle">
-Calculate Roblox roleplay taxes on vehicle purchases,
-property purchases and other transactions.
-</p>
-
-<div class="panel">
-
-<h3>Transaction Details</h3>
-
-<div class="field">
-<label for="type">Transaction Type</label>
-<select id="type">
-<option value="vehicle">Vehicle Purchase</option>
-<option value="property">Property Purchase</option>
-<option value="general">General Transaction</option>
-<option value="salary">Salary / Payment</option>
-</select>
-</div>
-
-<div class="field">
-<label for="amount">Transaction Amount ($)</label>
-<input id="amount" type="number" min="0" step="1" placeholder="Enter amount">
-</div>
-
-<div class="field">
-<label for="rate">Tax Rate (%)</label>
-<input id="rate" type="number" min="0" max="100" step="0.1" value="10">
-</div>
-
-<div class="field">
-<label for="mode">Tax Method</label>
-<select id="mode">
-<option value="added">Tax added to purchase price</option>
-<option value="included">Tax included in purchase price</option>
-<option value="deducted">Tax deducted from payment</option>
-</select>
-</div>
-
-<button id="calculate">Calculate Tax</button>
-
-<div class="results">
-
-<div class="result">
-<small>Tax Amount</small>
-<strong id="tax">$0</strong>
-</div>
-
-<div class="result highlight">
-<small id="totalLabel">Total Cost</small>
-<strong id="total">$0</strong>
-</div>
-
-<div class="result">
-<small>Original Amount</small>
-<strong id="original">$0</strong>
-</div>
-
-<div class="result">
-<small>Effective Tax Rate</small>
-<strong id="effective">0%</strong>
-</div>
-
-</div>
-
-</div>
-
-<div class="panel">
-
-<h3>Tax Breakdown</h3>
-
-<table class="breakdown">
-<tr>
-<td>Original Transaction</td>
-<td id="bOriginal">$0</td>
-</tr>
-<tr>
-<td>Tax Rate</td>
-<td id="bRate">0%</td>
-</tr>
-<tr>
-<td>Tax Collected</td>
-<td id="bTax">$0</td>
-</tr>
-<tr>
-<td><strong>Final Amount</strong></td>
-<td id="bTotal">$0</td>
-</tr>
-</table>
-
-<p class="note" id="explanation">
-Enter a transaction amount to calculate your tax.
-</p>
-
-<div class="actions">
-<button class="secondary" id="copy">Copy Results</button>
-<button class="secondary" id="reset">Reset</button>
-</div>
-
-</div>
-
-<div class="panel">
-
-<h3>Quick Tax Rates</h3>
-
-<p class="note">
-These are example roleplay tax presets. They are not official
-ER:LC game tax rates.
-</p>
-
-<div class="rate-controls">
-<button class="secondary" data-rate="5">5% Tax</button>
-<button class="secondary" data-rate="10">10% Tax</button>
-<button class="secondary" data-rate="15">15% Tax</button>
-<button class="secondary" data-rate="20">20% Tax</button>
-<button class="secondary" data-rate="25">25% Tax</button>
-<button class="secondary" data-rate="0">No Tax</button>
-</div>
-
-</div>
-
-</section>
-</main>
-
-<script>
-
-const amount = document.getElementById("amount");
-const rate = document.getElementById("rate");
-const mode = document.getElementById("mode");
-
-let lastResult = null;
-
-const money = value =>
-  "$" + value.toLocaleString("en-US",{
-    minimumFractionDigits:2,
-    maximumFractionDigits:2
-  });
-
-function calculate(){
-
-  const price = Number(amount.value);
-  const percentage = Number(rate.value);
-
-  if(amount.value === "" || !Number.isFinite(price) ||
-     price < 0 || !Number.isFinite(percentage) ||
-     percentage < 0 || percentage > 100){
-
-    alert("Enter a valid amount and tax rate between 0 and 100.");
-    return;
-  }
-
-  let tax = 0;
-  let total = 0;
-  let original = price;
-
-  if(mode.value === "added"){
-
-    tax = price * percentage / 100;
-    total = price + tax;
-
-  }
-
-  else if(mode.value === "included"){
-
-    tax = price * percentage / (100 + percentage);
-    total = price;
-    original = price - tax;
-
-  }
-
-  else if(mode.value === "deducted"){
-
-    tax = price * percentage / 100;
-    total = price - tax;
-
-  }
-
-  const effective = original > 0
-    ? tax / original * 100
-    : 0;
-
-  document.getElementById("tax").textContent = money(tax);
-  document.getElementById("total").textContent = money(total);
-  document.getElementById("original").textContent = money(original);
-  document.getElementById("effective").textContent =
-    effective.toFixed(2) + "%";
-
-  document.getElementById("totalLabel").textContent =
-    mode.value === "added" ? "Total Cost" :
-    mode.value === "included" ? "Price Including Tax" :
-    "Payment After Tax";
-
-  document.getElementById("bOriginal").textContent = money(original);
-  document.getElementById("bRate").textContent = percentage + "%";
-  document.getElementById("bTax").textContent = money(tax);
-  document.getElementById("bTotal").textContent = money(total);
-
-  document.getElementById("explanation").textContent =
-    "Tax of " + money(tax) + " is calculated at " +
-    percentage + "% using the selected tax method.";
-
-  lastResult = {
-    original,
-    tax,
-    total,
-    percentage
-  };
-
-}
-
-document.getElementById("calculate").onclick = calculate;
-
-amount.addEventListener("keydown",e=>{
-  if(e.key==="Enter") calculate();
-});
-
-rate.addEventListener("keydown",e=>{
-  if(e.key==="Enter") calculate();
-});
-
-document.querySelectorAll("[data-rate]").forEach(button=>{
-
-  button.onclick = ()=>{
-    rate.value = button.dataset.rate;
-    calculate();
-  };
-
-});
-
-document.getElementById("reset").onclick = ()=>{
-
-  amount.value = "";
-  rate.value = 10;
-  mode.value = "added";
-
-  lastResult = null;
-
-  ["tax","total","original","effective"].forEach(id=>{
-    document.getElementById(id).textContent =
-      id === "effective" ? "0%" : "$0";
-  });
-
-  document.getElementById("totalLabel").textContent = "Total Cost";
-
-  document.getElementById("bOriginal").textContent = "$0";
-  document.getElementById("bRate").textContent = "0%";
-  document.getElementById("bTax").textContent = "$0";
-  document.getElementById("bTotal").textContent = "$0";
-
-  document.getElementById("explanation").textContent =
-    "Enter a transaction amount to calculate your tax.";
-
-};
-
-document.getElementById("copy").onclick = async ()=>{
-
-  if(!lastResult){
-    alert("Calculate a transaction first.");
-    return;
-  }
-
-  const text =
-`FUSE ER:LC TAX CALCULATOR
-Original: ${money(lastResult.original)}
-Tax Rate: ${lastResult.percentage}%
-Tax: ${money(lastResult.tax)}
-Total: ${money(lastResult.total)}`;
-
-  try {
-    await navigator.clipboard.writeText(text);
-    alert("Results copied!");
-  } catch {
-    alert("Clipboard unavailable. Please copy the results manually.");
-  }
-
-};
-
-</script>
-
+  <nav>
+    <div class="logo">FUSE <span>CREATIONS</span></div>
+  </nav>
+
+  <main>
+    <div class="tag">ROBLOX TOOL</div>
+    <h1>Roblox Tax Calculator</h1>
+    <p class="subtitle">
+      Calculate your Robux earnings after Roblox's standard
+      30% marketplace fee.
+    </p>
+
+    <section class="calculator">
+      <label for="amount">Robux Amount (R$)</label>
+      <input
+        id="amount"
+        type="number"
+        min="0"
+        step="1"
+        placeholder="Enter Robux amount"
+      >
+
+      <label>Roblox Tax Rate</label>
+      <div class="fixed-rate">
+        <span>Fixed Roblox fee</span>
+        <strong>30%</strong>
+      </div>
+
+      <button onclick="calculateTax()">Calculate</button>
+
+      <div class="results" id="results">
+        <div class="result-row">
+          <span>Original Amount</span>
+          <strong id="original">R$0</strong>
+        </div>
+
+        <div class="result-row">
+          <span>Roblox Tax (30%)</span>
+          <strong id="deducted">R$0</strong>
+        </div>
+
+        <div class="result-row total">
+          <span>You Receive (70%)</span>
+          <strong id="received">R$0</strong>
+        </div>
+
+        <button class="copy" onclick="copyResults()">
+          Copy Results
+        </button>
+      </div>
+
+      <p class="note">
+        This calculator estimates the standard 70% creator payout
+        for eligible sales of your own game passes and developer
+        products in your own experience. Other Roblox transactions
+        can have different revenue splits.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 FUSE Creations. All rights reserved.
+  </footer>
+
+  <script>
+    let latestResults = "";
+
+    function calculateTax() {
+      const input = document.getElementById("amount");
+      const amount = Number(input.value);
+
+      if (
+        input.value.trim() === "" ||
+        !Number.isSafeInteger(amount) ||
+        amount <= 0
+      ) {
+        alert("Please enter a valid whole Robux amount.");
+        return;
+      }
+
+      const received = Math.floor(amount * 0.70);
+      const tax = amount - received;
+
+      const format = value =>
+        "R$" + value.toLocaleString("en-US");
+
+      document.getElementById("original").textContent = format(amount);
+      document.getElementById("deducted").textContent = format(tax);
+      document.getElementById("received").textContent = format(received);
+
+      latestResults =
+        "Roblox Tax Calculation\n" +
+        "Original Amount: " + format(amount) + "\n" +
+        "Roblox Tax (30%): " + format(tax) + "\n" +
+        "You Receive (70%): " + format(received);
+
+      document.getElementById("results").style.display = "block";
+    }
+
+    function copyResults() {
+      if (!latestResults) return;
+
+      navigator.clipboard.writeText(latestResults)
+        .then(() => alert("Results copied!"))
+        .catch(() => alert("Unable to copy results."));
+    }
+  </script>
 </body>
 </html>
