@@ -1,109 +1,564 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="navy">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#0a0a0a">
+    <meta name="theme-color" content="#08090e">
 
     <title>Fuse Creations</title>
-    <meta name="description" content="Discover tools and designs for ER:LC and Oxford Response.">
+    <meta name="description" content="Discover tools, resources and creative experiences built for creators.">
+
     <link rel="stylesheet" href="main.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
+
 <body>
 
-    <header>
-        <nav>
-            <a href="/" class="logo">Fuse.</a>
+<!-- NAVIGATION -->
+<header class="pt-nav">
 
-            <div class="nav-links">
-                <a href="tools.html">Tools</a>
-                <a href="about.html">About Us</a>
-                <a href="creations.html">Creations</a>
-                <a href="docs.html">Documentions</a>
+    <a href="#" class="brand">
+        <b>FUSE<em>.</em></b>
+    </a>
+
+    <div class="nav-links">
+        <a href="#home" class="active">Home</a>
+        <a href="#tools">Tools</a>
+        <a href="#resources">Resources</a>
+        <a href="#about">About</a>
+
+        <div class="dropdown">
+    <button type="button" class="menu-toggle" id="toolsDropdown"
+        aria-label="More tools" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <div class="nav-dropdown" id="toolsMenu" hidden>
+        <a href="/tools">All Tools</a>
+        <a href="/resources">Resources</a>
+        <a href="/docs">Documentation</a>
+        <a href="/support">Support</a>
+    </div>
+</div>
+
+    <span class="nav-actions">
+
+        <button class="search-toggle" id="searchToggle" aria-label="Search">
+            ⌕
+        </button>
+
+        <button class="notification-button" id="notificationToggle" aria-label="Notifications">
+            ♧
+            <span class="notification-count" id="notificationCount">2</span>
+        </button>
+
+        <a href="/auth/discord" class="login-toggle" id="loginButton">
+            Login with Discord
+        </a>
+
+        <a href="/profile" class="user-profile" id="userProfile" hidden>
+            <img src="profile-placeholder.png" alt="Profile">
+            <span id="username">Username</span>
+        </a>
+
+    </span>
+
+    <!-- SEARCH PANEL -->
+    <div class="search-panel" id="searchPanel" hidden>
+        <input
+            type="search"
+            id="siteSearch"
+            placeholder="Search tools, resources..."
+            aria-label="Search website"
+        >
+        <div id="searchResults"></div>
+    </div>
+
+    <!-- NOTIFICATIONS -->
+    <div class="notification-panel" id="notificationPanel" hidden>
+
+        <div class="notification-header">
+            <h3>Notifications</h3>
+            <button type="button" class="btn tiny ghost" id="markRead">
+                Mark all read
+            </button>
+        </div>
+
+        <div id="notificationList">
+
+            <div class="notification-item unread">
+                <span class="notification-dot"></span>
+                <div>
+                    <strong>Welcome to Fuse Creations</strong>
+                    <p>Thanks for visiting our new platform.</p>
+                    <small>Announcement</small>
+                </div>
             </div>
 
-            <a href="#contact" class="nav-button">Get Started</a>
-        </nav>
-    </header>
+            <div class="notification-item unread">
+                <span class="notification-dot"></span>
+                <div>
+                    <strong>Platform update</strong>
+                    <p>We're working on new tools and features.</p>
+                    <small>Development</small>
+                </div>
+            </div>
 
-    <main>
-        <section id="home" class="hero">
+        </div>
 
-            <div class="hero-content">
-                <span class="hero-label">Welcome to Fuse</span>
+        <a href="/notifications" class="btn ghost" style="width:100%;margin-top:12px">
+            View all notifications
+        </a>
 
-                <h1>
-                    Explore from the vast majority of<br>
-                    <span>tools and features for ER:LC and Oxford Response.</span>
-                </h1>
+    </div>
 
-                <p>
-                    Fuse Creations is a similar tool to ERLCX and Loom Creative but for Oxford Response and ER:LC.
-                    We provide high quality tools for your creations and help them get seen.
-                </p>
-                
-                
-                <footer class="site-footer">
+</header>
 
-    <div class="footer-top">
-        <div class="footer-brand">
-            <h2>Fuse Creations</h2>
+
+<!-- HERO -->
+<main>
+
+<section class="hero" id="home">
+
+    <div class="slide on i0"></div>
+    <div class="slide i1"></div>
+    <div class="slide i2"></div>
+
+    <div class="hero-content">
+
+        <span class="hero-label">
+            FUSE CREATIONS · BUILT FOR CREATORS
+        </span>
+
+        <div class="mark">FUSE</div>
+
+        <div class="wire"></div>
+
+        <h1>
+            Everything you need.
+            <span>All in one place.</span>
+        </h1>
+
+        <p>
+            Discover a growing collection of tools, resources and
+            creative solutions designed to make your workflow easier.
+        </p>
+
+        <div class="row">
+            <a href="#tools" class="btn blue">
+                Get Started →
+            </a>
+
+            <a href="#documentation" class="btn ghost">
+                Documentation ↗
+            </a>
+        </div>
+
+        <div class="hero-meta">
+            <span>✦ Built for creators</span>
+            <span>✦ Tools & resources</span>
+            <span>✦ Always evolving</span>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- INTRODUCTION -->
+<section id="about">
+
+    <span class="section-label">INTRODUCING FUSE</span>
+
+    <h2>A better way to create.</h2>
+
+    <p>
+        Fuse Creations brings useful tools, creative resources and
+        practical utilities together in one convenient platform.
+        Everything is designed with simplicity, accessibility
+        and functionality in mind.
+    </p>
+
+    <div class="what">
+
+        <div>
+            <h3>✦ Powerful Tools</h3>
             <p>
-                The leading platform for designers across ER:LC and Oxford Response.
+                Useful utilities designed to simplify everyday
+                creative tasks.
             </p>
         </div>
-    </div>
 
-    <div class="footer-grid">
-
-        <div class="footer-column">
-            <h3>COMPANY</h3>
-            <a href="/">Home</a>
-            <a href="/about">About Us</a>
-            <a href="/pro">Premium</a>
-            <a href="/changelog">Changelogs</a>
-            <a href="/blog">Blogs</a>
+        <div>
+            <h3>◈ Creative Resources</h3>
+            <p>
+                Explore resources and assets to support your
+                next project.
+            </p>
         </div>
 
-        <div class="footer-column">
-            <h3>TOOLS & RESOURCES</h3>
-            <a href="/tools">All Tools</a>
-            <a href="/knowledgebase">Knowledgebase</a>
-            <a href="/archive">Asset Archive</a>
-            <a href="/converter">Colour Converter</a>
-            <a href="/editor">Asset Editor</a>
-            <a href="/resources">Resources</a>
-        </div>
-
-        <div class="footer-column">
-            <h3>SUPPORT</h3>
-            <a href="/support">Contact Support</a>
-            <a href="/discord">Support Server</a>
-            <a href="/faq">Frequently Asked Questions</a>
-            <a href="/report">Report an Issue</a>
-        </div>
-
-        <div class="footer-column">
-            <h3>LEGAL</h3>
-            <a href="/policies">All Policies</a>
-            <a href="/guidelines">Site Guidelines</a>
-            <a href="/terms">Terms of Service</a>
-            <a href="/privacy">Privacy Policy</a>
-            <a href="/cookies">Cookie Policy</a>
+        <div>
+            <h3>⌘ Constant Development</h3>
+            <p>
+                New features, improvements and tools are
+                continually being developed.
+            </p>
         </div>
 
     </div>
 
-    <div class="footer-bottom">
+</section>
+
+
+<!-- TOOLS -->
+<section id="tools">
+
+    <span class="section-label">EXPLORE THE PLATFORM</span>
+
+    <h2>Tools & Resources.</h2>
+
+    <p>
+        Explore some of the tools available across Fuse Creations.
+        More tools and features will be introduced over time.
+    </p>
+
+    <div class="tabs">
+        <input
+            type="search"
+            id="toolSearch"
+            placeholder="Search our tools..."
+            aria-label="Search tools"
+        >
+    </div>
+
+    <div class="grid" id="toolGrid">
+
+        <a href="/tools/color-converter" class="item" data-search="color colour converter">
+            <i style="background:linear-gradient(135deg,#6656d9,#347fdb);height:140px"></i>
+            <h3>Colour Converter</h3>
+            <p>Convert and explore different colour formats.</p>
+            <span class="tool-tag">UTILITY</span>
+        </a>
+
+        <a href="/tools/asset-editor" class="item" data-search="asset editor creation">
+            <i style="background:linear-gradient(135deg,#202e52,#6656d9);height:140px"></i>
+            <h3>Asset Editor</h3>
+            <p>A workspace for editing and managing assets.</p>
+            <span class="tool-tag">CREATION</span>
+        </a>
+
+        <a href="/tools/asset-archive" class="item" data-search="asset archive resources">
+            <i style="background:linear-gradient(135deg,#1d5260,#347fdb);height:140px"></i>
+            <h3>Asset Archive</h3>
+            <p>Browse a collection of creative resources.</p>
+            <span class="tool-tag">RESOURCES</span>
+        </a>
+
+        <a href="/tools/roblox-tax" class="item" data-search="roblox tax calculator">
+            <i style="background:linear-gradient(135deg,#34415a,#6656d9);height:140px"></i>
+            <h3>Roblox Tax Calculator</h3>
+            <p>Calculate values using your selected settings.</p>
+            <span class="tool-tag">UTILITY</span>
+        </a>
+
+        <a href="/tools/clothing-preview" class="item" data-search="clothing preview clothing creator">
+            <i style="background:linear-gradient(135deg,#49365f,#a05dba);height:140px"></i>
+            <h3>Clothing Previewer</h3>
+            <p>Preview clothing designs in one place.</p>
+            <span class="tool-tag">CREATION</span>
+        </a>
+
+        <a href="/tools" class="item" data-search="all tools more tools">
+            <i style="background:linear-gradient(135deg,#222b42,#8272ff);height:140px"></i>
+            <h3>Explore All Tools</h3>
+            <p>Discover everything available on the platform.</p>
+            <span class="tool-tag">EXPLORE</span>
+        </a>
+
+    </div>
+
+    <div class="section-action">
+        <a href="/tools" class="btn ghost">
+            View All Tools →
+        </a>
+    </div>
+
+</section>
+
+
+<!-- DOCUMENTATION -->
+<section id="documentation">
+
+    <span class="section-label">NEED SOME HELP?</span>
+
+    <h2>Everything explained.</h2>
+
+    <p>
+        Find guides, instructions and helpful information
+        to get the most out of Fuse Creations.
+    </p>
+
+    <div class="what">
+
+        <div>
+            <h3>Documentation</h3>
+            <p>Learn how to use our tools and features.</p>
+            <a href="/docs" class="btn ghost">Read Documentation →</a>
+        </div>
+
+        <div>
+            <h3>Knowledgebase</h3>
+            <p>Find answers to common questions.</p>
+            <a href="/knowledgebase" class="btn ghost">Explore Guides →</a>
+        </div>
+
+        <div>
+            <h3>Support</h3>
+            <p>Get assistance when you need it.</p>
+            <a href="/support" class="btn ghost">Get Support →</a>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- RESOURCES -->
+<section id="resources">
+
+    <span class="section-label">MORE FROM FUSE</span>
+
+    <h2>Discover more.</h2>
+
+    <div class="what">
+
+        <div>
+            <h3>Asset Library</h3>
+            <p>Explore useful creative assets and resources.</p>
+            <a href="/archive" class="btn tiny ghost">Explore →</a>
+        </div>
+
+        <div>
+            <h3>Latest Updates</h3>
+            <p>Keep up with new features and platform changes.</p>
+            <a href="/changelog" class="btn tiny ghost">View Updates →</a>
+        </div>
+
+        <div>
+            <h3>Community</h3>
+            <p>Connect with the Fuse Creations community.</p>
+            <a href="/community" class="btn tiny ghost">Discover →</a>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SUPPORT -->
+<section id="support">
+
+    <span class="section-label">WE'RE HERE TO HELP</span>
+
+    <h2>Need assistance?</h2>
+
+    <p>
+        Have a question, found an issue or need some help?
+        Our support resources are here to help.
+    </p>
+
+    <div class="row" style="margin-top:22px">
+        <a href="/support" class="btn blue">Contact Support →</a>
+        <a href="/faq" class="btn ghost">Frequently Asked Questions</a>
+    </div>
+
+</section>
+
+</main>
+
+
+<!-- FOOTER -->
+<footer>
+
+    <div class="in">
+
+        <div class="footer-brand">
+            <b>FUSE<em>.</em></b>
+
+            <p>
+                A growing platform for tools, resources and
+                creative experiences.
+            </p>
+        </div>
+
+        <div class="cols">
+
+            <div>
+                <h3>Company</h3>
+                <a href="/">Home</a>
+                <a href="/about">About Us</a>
+                <a href="/changelog">Changelogs</a>
+                <a href="/blog">Blogs</a>
+                <a href="/community">Community</a>
+            </div>
+
+            <div>
+                <h3>Tools & Resources</h3>
+                <a href="/tools">All Tools</a>
+                <a href="/archive">Asset Archive</a>
+                <a href="/knowledgebase">Knowledgebase</a>
+                <a href="/resources">Resources</a>
+                <a href="/docs">Documentation</a>
+            </div>
+
+            <div>
+                <h3>Support</h3>
+                <a href="/support">Contact Support</a>
+                <a href="/faq">FAQs</a>
+                <a href="/report">Report an Issue</a>
+                <a href="/discord">Discord Server</a>
+            </div>
+
+            <div>
+                <h3>Legal</h3>
+                <a href="/policies">All Policies</a>
+                <a href="/terms">Terms of Service</a>
+                <a href="/privacy">Privacy Policy</a>
+                <a href="/guidelines">Site Guidelines</a>
+            </div>
+
+        </div>
+
+        <hr>
+
         <p>© 2026 Fuse Creations. All Rights Reserved.</p>
 
-        <p class="footer-disclaimer">
+        <small>
             Fuse Creations is an independent platform and is not
-            affiliated with or endorsed by Roblox Corporation, Police Roleplay Community or Oxford Response.
-        </p>
+            affiliated with or endorsed by Roblox Corporation.
+        </small>
+
     </div>
 
 </footer>
 
-            
-        
+
+<!-- BASIC INTERACTIONS -->
+<script>
+
+    // Tools dropdown
+    const dropdownButton = document.getElementById("toolsDropdown");
+    const toolsMenu = document.getElementById("toolsMenu");
+
+    dropdownButton.addEventListener("click", () => {
+        toolsMenu.hidden = !toolsMenu.hidden;
+    });
+
+    // Notifications
+    const notificationButton = document.getElementById("notificationToggle");
+    const notificationPanel = document.getElementById("notificationPanel");
+
+    notificationButton.addEventListener("click", () => {
+        notificationPanel.hidden = !notificationPanel.hidden;
+    });
+
+    // Search panel
+    const searchToggle = document.getElementById("searchToggle");
+    const searchPanel = document.getElementById("searchPanel");
+    const siteSearch = document.getElementById("siteSearch");
+
+    searchToggle.addEventListener("click", () => {
+        searchPanel.hidden = !searchPanel.hidden;
+
+        if (!searchPanel.hidden) {
+            siteSearch.focus();
+        }
+    });
+
+    // Tool search
+    const toolSearch = document.getElementById("toolSearch");
+    const toolCards = document.querySelectorAll("#toolGrid .item");
+
+    toolSearch.addEventListener("input", () => {
+        const query = toolSearch.value.toLowerCase();
+
+        toolCards.forEach(card => {
+            const text = (
+                card.innerText + " " +
+                (card.dataset.search || "")
+            ).toLowerCase();
+
+            card.hidden = !text.includes(query);
+        });
+    });
+
+    // Global search
+    siteSearch.addEventListener("input", () => {
+        const query = siteSearch.value.toLowerCase();
+        const results = document.getElementById("searchResults");
+
+        results.innerHTML = "";
+
+        toolCards.forEach(card => {
+            const text = (
+                card.innerText + " " +
+                (card.dataset.search || "")
+            ).toLowerCase();
+
+            if (query && text.includes(query)) {
+                const link = document.createElement("a");
+                link.href = card.href;
+                link.textContent = card.querySelector("h3").textContent;
+                link.style.display = "block";
+                link.style.padding = "10px";
+
+                results.appendChild(link);
+            }
+        });
+    });
+
+    // Mark notifications as read
+    document.getElementById("markRead").addEventListener("click", () => {
+        document.querySelectorAll(".notification-item").forEach(item => {
+            item.classList.remove("unread");
+        });
+
+        document.getElementById("notificationCount").hidden = true;
+    });
+
+    // Close panels when clicking elsewhere
+    document.addEventListener("click", event => {
+
+        if (
+            !notificationPanel.contains(event.target) &&
+            !notificationButton.contains(event.target)
+        ) {
+            notificationPanel.hidden = true;
+        }
+
+        if (
+            !toolsMenu.contains(event.target) &&
+            !dropdownButton.contains(event.target)
+        ) {
+            toolsMenu.hidden = true;
+        }
+
+        if (
+            !searchPanel.contains(event.target) &&
+            !searchToggle.contains(event.target)
+        ) {
+            searchPanel.hidden = true;
+        }
+
+    });
+
+</script>
+
+</body>
+</html>
