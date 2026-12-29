@@ -7,16 +7,16 @@ module.exports = (req, res) => {
         `discord_state=${state}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=600`
     );
 
-    const params = new URLSearchParams({
-        client_id: process.env.DISCORD_CLIENT_ID,
-        redirect_uri: process.env.DISCORD_REDIRECT_URI,
-        response_type: "code",
-        scope: "identify",
-        state
-    });
+    const params = new URLSearchParams();
 
-    return res.redirect(
-        302,
-        `https://discord.com/oauth2/authorize?${params.toString()}`
-    );
+    params.set("client_id", process.env.DISCORD_CLIENT_ID);
+    params.set("redirect_uri", process.env.DISCORD_REDIRECT_URI);
+    params.set("response_type", "code");
+    params.set("scope", "identify");
+    params.set("state", state);
+
+    const discordURL =
+        "https://discord.com/oauth2/authorize?" + params.toString();
+
+    return res.redirect(302, discordURL);
 };
