@@ -1,0 +1,776 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="navy">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070a12">
+  <title>Design Uploads | Fuse Creations</title>
+  <link rel="stylesheet" href="main.css">
+
+  <style>
+    .upload-hero {
+      min-height: 38vh;
+      padding: 65px 22px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background:
+        radial-gradient(ellipse at 50% 0%,rgba(47,123,255,.22),transparent 65%);
+    }
+
+    .upload-hero h1 { color: #5b9bff; }
+    .upload-hero p { max-width: 650px; color: #a9b6d0; }
+
+    .form-panel {
+      background: linear-gradient(145deg,#111c30,#0b1220);
+      border: 1px solid rgba(90,125,180,.23);
+      border-radius: 13px;
+      padding: 25px;
+      margin: 20px 0;
+    }
+
+    .form-panel h2 { font-size: 24px; }
+
+    .form-panel label {
+      display: block;
+      margin: 15px 0 7px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .form-panel input,
+    .form-panel select,
+    .form-panel textarea {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid rgba(90,125,180,.3);
+      border-radius: 9px;
+      background: #0d1424;
+      color: white;
+      font: inherit;
+      margin-bottom: 5px;
+    }
+
+    .form-panel textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .form-panel input:focus,
+    .form-panel select:focus,
+    .form-panel textarea:focus {
+      outline: none;
+      border-color: #438cff;
+      box-shadow: 0 0 0 3px rgba(47,123,255,.12);
+    }
+
+    .upload-box {
+      border: 2px dashed rgba(90,150,255,.5);
+      background: rgba(47,123,255,.06);
+      border-radius: 12px;
+      padding: 28px 18px;
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .upload-box strong {
+      display: block;
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .upload-box input { margin-top: 14px; }
+
+    .preview {
+      display: none;
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    .preview img {
+      max-width: 100%;
+      max-height: 350px;
+      object-fit: contain;
+      border-radius: 10px;
+      background: white;
+    }
+
+    .info-box,
+    .warning-box {
+      padding: 17px;
+      border-radius: 10px;
+      margin: 15px 0;
+      line-height: 1.7;
+    }
+
+    .info-box {
+      background: rgba(47,123,255,.1);
+      border-left: 4px solid #438cff;
+    }
+
+    .warning-box {
+      background: rgba(220,155,50,.09);
+      border-left: 4px solid #e5ad4d;
+    }
+
+    .info-box p,
+    .warning-box p { color: #c2cee2; }
+
+    .form-panel ul,
+    .form-panel ol {
+      padding-left: 22px;
+      color: #b9c9e2;
+      margin: 10px 0;
+    }
+
+    .form-panel li { margin: 6px 0; }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      margin: 15px 0;
+      color: #c2cee2;
+      font-size: 14px;
+    }
+
+    .check-row input {
+      width: auto;
+      margin: 4px 0 0;
+      accent-color: #438cff;
+    }
+
+    .check-row label {
+      margin: 0;
+      font-weight: 400;
+    }
+
+    .code-section {
+      display: none;
+      border-top: 1px solid #263b5d;
+      margin-top: 25px;
+      padding-top: 20px;
+    }
+
+    .code-help {
+      color: #9eafca;
+      font-size: 12px;
+      margin-top: 5px;
+    }
+
+    .required-tag {
+      display: inline-block;
+      color: #8ebaff;
+      background: rgba(67,140,255,.13);
+      border: 1px solid rgba(67,140,255,.3);
+      padding: 3px 8px;
+      border-radius: 20px;
+      font-size: 11px;
+      margin-left: 5px;
+    }
+
+    .success-message {
+      display: none;
+      padding: 15px;
+      border-radius: 9px;
+      background: rgba(69,207,145,.1);
+      border: 1px solid rgba(69,207,145,.4);
+      color: #72e0ad;
+      margin-top: 18px;
+    }
+
+    .error-message {
+      color: #ff8585;
+      margin-top: 12px;
+      font-size: 13px;
+    }
+
+    .muted-text {
+      color: #a9b6d0;
+      font-size: 13px;
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .form-actions button { flex: 1; }
+
+    .rules-link {
+      color: #72adff;
+      text-decoration: underline;
+    }
+
+    @media(max-width:600px) {
+      .form-panel { padding: 17px; }
+      .form-actions { flex-direction: column; }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav class="pt-nav">
+  <b>FUSE <em>CREATIONS</em></b>
+
+  <div>
+    <a href="index.html">Home</a>
+    <a href="clothing.html">Clothing Studio</a>
+    <a href="designs.html" class="active">Design Uploads</a>
+  </div>
+
+  <a href="index.html" class="login-toggle">Main Site</a>
+</nav>
+
+<!-- HERO -->
+<div class="upload-hero">
+  <div class="mark">FC</div>
+  <div class="wire"></div>
+  <h1>Design Upload Centre</h1>
+  <p>
+    Submit your ERLC liveries, ELS configurations, uniforms,
+    map editor projects, vehicle designs, logos and more.
+  </p>
+</div>
+
+<!-- INTRODUCTION -->
+<section>
+  <h2>Submit your work</h2>
+  <p>
+    Welcome to the Fuse Creations Design Upload Centre.
+    Complete the submission form with your design details,
+    image and any required codes or asset references.
+  </p>
+
+  <div class="what">
+    <div>
+      <h3>01. Upload</h3>
+      <p>Upload your artwork, livery preview, logo or project image.</p>
+    </div>
+    <div>
+      <h3>02. Add codes</h3>
+      <p>Provide the relevant design code, asset ID or project reference.</p>
+    </div>
+    <div>
+      <h3>03. Review</h3>
+      <p>Submissions are checked before they can be approved.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SUBMISSION FORM -->
+<section>
+  <div class="form-panel">
+    <h2>Design submission form</h2>
+    <p class="muted-text">
+      Fields marked required must be completed.
+    </p>
+
+    <form id="designForm">
+
+      <label for="creator">Creator / Roblox username *</label>
+      <input
+        id="creator"
+        name="creator"
+        maxlength="40"
+        placeholder="Your Roblox username"
+        required
+      >
+
+      <label for="designName">Design name *</label>
+      <input
+        id="designName"
+        name="designName"
+        maxlength="80"
+        placeholder="Give your design a name"
+        required
+      >
+
+      <label for="category">Submission category *</label>
+      <select id="category" name="category" required>
+        <option value="">Select a category</option>
+        <option value="livery">ERLC Vehicle Livery</option>
+        <option value="els">ELS Configuration</option>
+        <option value="uniform">Uniform Design</option>
+        <option value="map">Map Editor Project</option>
+        <option value="vehicle">Oxford / Vehicle Design</option>
+        <option value="vehicle-logo">Vehicle Logo</option>
+        <option value="group-logo">Roblox Group Logo</option>
+        <option value="badge">Badge / Emblem</option>
+        <option value="clothing">Classic Clothing</option>
+        <option value="other">Other Artwork</option>
+      </select>
+
+      <label for="description">Description</label>
+      <textarea
+        id="description"
+        name="description"
+        maxlength="600"
+        placeholder="Describe your design, what it is used for and any relevant details..."
+      ></textarea>
+
+      <!-- IMAGE UPLOAD -->
+      <div class="code-section" id="imageSection" style="display:block">
+        <h2>Design image</h2>
+        <p class="muted-text">
+          Upload an image that shows your design.
+          Accepted formats: PNG, JPG and WEBP. Maximum 10 MB.
+        </p>
+
+        <div class="upload-box">
+          <strong>Upload your design image</strong>
+          <p class="muted-text">Choose an image from your device.</p>
+          <input
+            type="file"
+            id="designFile"
+            accept="image/png,image/jpeg,image/webp"
+            required
+          >
+        </div>
+
+        <div class="preview" id="preview">
+          <h3>Image preview</h3>
+          <img id="previewImage" alt="Uploaded design preview">
+          <p class="muted-text" id="fileInfo"></p>
+          <button type="button" class="ghost tiny" id="removeImage">
+            Remove image
+          </button>
+        </div>
+      </div>
+
+      <!-- CONDITIONAL CODE FIELDS -->
+      <div class="code-section" id="codeSection">
+        <h2>Codes & project information</h2>
+        <p class="muted-text">
+          Some categories require a code or project reference.
+          Enter the correct reference for your submission.
+        </p>
+
+        <label for="designCode" id="codeLabel">
+          Design code
+        </label>
+        <input
+          type="text"
+          id="designCode"
+          name="designCode"
+          maxlength="150"
+          placeholder="Enter your code"
+        >
+        <p class="code-help" id="codeHelp"></p>
+
+        <label for="assetId">Roblox asset ID</label>
+        <input
+          type="text"
+          id="assetId"
+          name="assetId"
+          maxlength="40"
+          placeholder="Enter Roblox asset ID if applicable"
+        >
+
+        <label for="projectLink">Project / reference link</label>
+        <input
+          type="url"
+          id="projectLink"
+          name="projectLink"
+          maxlength="500"
+          placeholder="https://..."
+        >
+
+        <label for="codeNotes">Additional configuration details</label>
+        <textarea
+          id="codeNotes"
+          name="codeNotes"
+          maxlength="600"
+          placeholder="Add any relevant configuration details or instructions..."
+        ></textarea>
+      </div>
+
+      <!-- ROBLOX RULES -->
+      <div class="code-section" style="display:block">
+        <h2>Roblox compliance</h2>
+
+        <div class="info-box">
+          <strong>Roblox Community Standards</strong>
+          <p>
+            All designs must comply with Roblox's current
+            Community Standards and Terms of Use.
+          </p>
+          <p>
+            <a class="rules-link"
+              href="https://www.roblox.com/info/community-guidelines"
+              target="_blank" rel="noopener noreferrer">
+              Read Roblox Community Standards
+            </a>
+          </p>
+        </div>
+
+        <div class="warning-box">
+          <strong>Do not submit content containing:</strong>
+          <ul>
+            <li>Hate speech, harassment or discriminatory content.</li>
+            <li>Sexual, exploitative or inappropriate material.</li>
+            <li>Threats, graphic violence or extremist propaganda.</li>
+            <li>Scams, malicious links or misleading information.</li>
+            <li>Someone else's personal or private information.</li>
+            <li>Copyrighted artwork or trademarks without permission.</li>
+            <li>Content that violates Roblox rules or applicable law.</li>
+          </ul>
+          <p class="muted-text">
+            This list is not exhaustive. Fuse Creations can reject
+            submissions that are unsuitable for its community.
+          </p>
+        </div>
+
+        <h3 style="margin-top:22px">Required confirmations</h3>
+
+        <div class="check-row">
+          <input type="checkbox" id="tos" required>
+          <label for="tos">
+            I confirm that my submission follows Roblox's current
+            Community Standards and Terms of Use.
+          </label>
+        </div>
+
+        <div class="check-row">
+          <input type="checkbox" id="ownership" required>
+          <label for="ownership">
+            I created this work or have permission to submit and share it.
+          </label>
+        </div>
+
+        <div class="check-row">
+          <input type="checkbox" id="appropriate" required>
+          <label for="appropriate">
+            I confirm that my submission does not contain prohibited
+            or inappropriate content.
+          </label>
+        </div>
+
+        <div class="check-row">
+          <input type="checkbox" id="review" required>
+          <label for="review">
+            I understand that Fuse Creations moderators can review,
+            reject or remove my submission.
+          </label>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button class="blue" type="submit" id="submitBtn">
+          Submit design
+        </button>
+        <button class="ghost" type="reset">
+          Reset form
+        </button>
+      </div>
+
+      <p class="error-message" id="errorMessage" role="alert"></p>
+      <div class="success-message" id="successMessage" role="status"></div>
+
+    </form>
+  </div>
+</section>
+
+<!-- REVIEW PROCESS -->
+<section>
+  <h2>What happens after submission?</h2>
+
+  <div class="what">
+    <div>
+      <h3>Submission received</h3>
+      <p>Your design and its information are sent for review.</p>
+    </div>
+    <div>
+      <h3>Moderator checks</h3>
+      <p>Codes, references, image content and compliance are checked.</p>
+    </div>
+    <div>
+      <h3>Approval decision</h3>
+      <p>Approved designs can be added to the Fuse Creations gallery.</p>
+    </div>
+  </div>
+
+  <div class="warning-box">
+    <strong>Important</strong>
+    <p>
+      A successful form submission does not mean Roblox has approved
+      the design. Fuse Creations review is separate from Roblox moderation.
+    </p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="in">
+    <b>FUSE <em>CREATIONS</em></b>
+
+    <div class="cols">
+      <div>
+        <h3>Navigation</h3>
+        <a href="index.html">Home</a>
+        <a href="clothing.html">Clothing Studio</a>
+        <a href="designs.html">Design Uploads</a>
+      </div>
+      <div>
+        <h3>Information</h3>
+        <a href="https://www.roblox.com/info/community-guidelines"
+           target="_blank" rel="noopener noreferrer">Roblox Standards</a>
+        <a href="https://www.roblox.com/info/terms"
+           target="_blank" rel="noopener noreferrer">Roblox Terms</a>
+      </div>
+    </div>
+
+    <hr>
+    <p>© Fuse Creations. All rights reserved.</p>
+    <small>
+      Fuse Creations is not affiliated with or endorsed by Roblox Corporation.
+    </small>
+  </div>
+</footer>
+
+<script>
+const form = document.getElementById("designForm");
+const category = document.getElementById("category");
+const codeSection = document.getElementById("codeSection");
+const codeInput = document.getElementById("designCode");
+const codeLabel = document.getElementById("codeLabel");
+const codeHelp = document.getElementById("codeHelp");
+
+const fileInput = document.getElementById("designFile");
+const preview = document.getElementById("preview");
+const previewImage = document.getElementById("previewImage");
+const fileInfo = document.getElementById("fileInfo");
+
+const errorMessage = document.getElementById("errorMessage");
+const successMessage = document.getElementById("successMessage");
+
+let selectedFile = null;
+let previewURL = null;
+
+const requirements = {
+  livery: {
+    label: "ERLC livery code",
+    placeholder: "Enter your livery code",
+    help: "Required: enter the code or reference used to identify your ERLC livery.",
+    required: true
+  },
+  els: {
+    label: "ELS code / configuration",
+    placeholder: "Enter your ELS code or configuration reference",
+    help: "Required: enter the ELS configuration or project reference.",
+    required: true
+  },
+  uniform: {
+    label: "Uniform code / asset reference",
+    placeholder: "Enter your uniform code or asset reference",
+    help: "Required: provide the uniform code or relevant clothing asset reference.",
+    required: true
+  },
+  map: {
+    label: "Map editor code / project ID",
+    placeholder: "Enter your map project code",
+    help: "Required: provide the map editor code or project ID.",
+    required: true
+  },
+  vehicle: {
+    label: "Vehicle design code",
+    placeholder: "Enter your vehicle design code",
+    help: "Required: provide the vehicle design reference.",
+    required: true
+  },
+  "vehicle-logo": {
+    label: "Logo reference",
+    placeholder: "Enter your logo reference",
+    help: "Optional: provide a relevant image or decal asset ID.",
+    required: false
+  },
+  "group-logo": {
+    label: "Group logo reference",
+    placeholder: "Enter your logo reference",
+    help: "Optional: provide a relevant Roblox image or decal asset ID.",
+    required: false
+  },
+  badge: {
+    label: "Badge / emblem reference",
+    placeholder: "Enter your badge reference",
+    help: "Optional: provide an image or decal asset ID.",
+    required: false
+  },
+  clothing: {
+    label: "Clothing asset ID / reference",
+    placeholder: "Enter your clothing asset reference",
+    help: "Required: provide the relevant clothing asset ID or reference.",
+    required: true
+  },
+  other: {
+    label: "Project reference",
+    placeholder: "Enter a project reference",
+    help: "Optional: provide a reference if your artwork uses one.",
+    required: false
+  }
+};
+
+function updateCategoryFields() {
+  const requirement = requirements[category.value];
+
+  if (!requirement) {
+    codeSection.style.display = "none";
+    codeInput.required = false;
+    return;
+  }
+
+  codeSection.style.display = "block";
+  codeLabel.textContent = requirement.label;
+  codeInput.placeholder = requirement.placeholder;
+  codeHelp.textContent = requirement.help;
+  codeInput.required = requirement.required;
+}
+
+category.addEventListener("change", updateCategoryFields);
+
+fileInput.addEventListener("change", () => {
+  const file = fileInput.files[0];
+
+  errorMessage.textContent = "";
+  successMessage.style.display = "none";
+
+  if (!file) {
+    clearImage();
+    return;
+  }
+
+  const allowedTypes = [
+    "image/png",
+    "image/jpeg",
+    "image/webp"
+  ];
+
+  if (!allowedTypes.includes(file.type)) {
+    errorMessage.textContent = "Please choose a PNG, JPG or WEBP image.";
+    fileInput.value = "";
+    clearImage();
+    return;
+  }
+
+  if (file.size > 10 * 1024 * 1024) {
+    errorMessage.textContent = "Your image must be smaller than 10 MB.";
+    fileInput.value = "";
+    clearImage();
+    return;
+  }
+
+  selectedFile = file;
+
+  if (previewURL) URL.revokeObjectURL(previewURL);
+
+  previewURL = URL.createObjectURL(file);
+  previewImage.src = previewURL;
+
+  fileInfo.textContent =
+    file.name + " · " +
+    (file.size / 1024 / 1024).toFixed(2) + " MB";
+
+  preview.style.display = "block";
+});
+
+function clearImage() {
+  selectedFile = null;
+
+  if (previewURL) {
+    URL.revokeObjectURL(previewURL);
+    previewURL = null;
+  }
+
+  previewImage.removeAttribute("src");
+  preview.style.display = "none";
+}
+
+document.getElementById("removeImage").addEventListener("click", () => {
+  fileInput.value = "";
+  clearImage();
+});
+
+form.addEventListener("reset", () => {
+  setTimeout(() => {
+    clearImage();
+    updateCategoryFields();
+    errorMessage.textContent = "";
+    successMessage.style.display = "none";
+  }, 0);
+});
+
+form.addEventListener("submit", event => {
+  event.preventDefault();
+
+  errorMessage.textContent = "";
+  successMessage.style.display = "none";
+
+  if (!selectedFile) {
+    errorMessage.textContent = "Please upload a design image.";
+    return;
+  }
+
+  const requirement = requirements[category.value];
+
+  if (!requirement) {
+    errorMessage.textContent = "Please choose a submission category.";
+    return;
+  }
+
+  if (requirement.required && !codeInput.value.trim()) {
+    errorMessage.textContent = "The selected category requires a code or reference.";
+    codeInput.focus();
+    return;
+  }
+
+  if (!form.reportValidity()) return;
+
+  const submission = {
+    creator: document.getElementById("creator").value.trim(),
+    designName: document.getElementById("designName").value.trim(),
+    category: category.value,
+    description: document.getElementById("description").value.trim(),
+    designCode: codeInput.value.trim(),
+    assetId: document.getElementById("assetId")?.value?.trim() || "",
+    projectLink: document.getElementById("projectLink")?.value?.trim() || "",
+    codeNotes: document.getElementById("codeNotes")?.value?.trim() || "",
+    fileName: selectedFile.name,
+    fileSize: selectedFile.size,
+    confirmations: {
+      tos: document.getElementById("tos").checked,
+      ownership: document.getElementById("ownership").checked,
+      appropriate: document.getElementById("appropriate").checked,
+      review: document.getElementById("review").checked
+    }
+  };
+
+  /*
+    DEMO MODE:
+    This page currently validates the form in the browser.
+    It does not transmit or store the image.
+
+    Connect a secure backend to receive the image and submission,
+    check uploaded files, and create a moderator review queue.
+  */
+
+  console.log("Fuse Creations submission:", submission);
+
+  successMessage.textContent =
+    "Your form passed the checks! This is demo mode, so your design has not yet been sent to moderators. A secure upload backend is needed to complete submission.";
+
+  successMessage.style.display = "block";
+  successMessage.scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+
+updateCategoryFields();
+</script>
+
+</body>
+</html>
