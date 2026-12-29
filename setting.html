@@ -7,32 +7,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="main.css">
 <script src="settings.js"></script>
-<style>
-.pt-nav{justify-content:space-between;padding-top:12px}
-.pt-nav .brand{position:static;transform:none;order:1}
-.back{order:2;font-size:14px}
-main.wrap{max-width:720px;margin:auto;padding:36px 16px 90px}
-.jump{display:flex;gap:8px;margin:20px 0}
-.jump a{flex:1;text-align:center}
-.panel{background:var(--surface);border:1px solid #8aa4d63d;border-radius:14px;padding:18px;margin-bottom:18px}
-.panel h2{font-size:24px}
-.swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-:where(.swatch){--text:#f4f7ff}
-.swatch{background:var(--bg);color:var(--text);border:2px solid #8886;border-radius:10px;padding:8px;font-size:12px}
-.swatch i{display:block;height:34px;border-radius:6px;margin-bottom:6px;background:linear-gradient(135deg,var(--surface) 55%,var(--accent) 55%)}
-.swatch[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent)}
-.opt{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 0;border-top:1px solid #8aa4d62e}
-.opt small{display:block;color:var(--muted)}
-.opt input{flex:none;width:22px;height:22px;accent-color:var(--deep)}
-select,.field{background:var(--bg);color:var(--text);border:1px solid #8aa4d64d;border-radius:8px;padding:9px;font:inherit;max-width:100%}
-.danger{border-color:#e5484d}
-.red{background:#c62a2f;border-color:#c62a2f;color:#fff}
-.red:disabled{opacity:.45;cursor:not-allowed}
-#status{position:fixed;left:16px;right:16px;bottom:16px;max-width:420px;margin:auto;padding:12px;text-align:center;background:var(--surface);border:1px solid var(--accent);border-radius:10px}
-#status:empty{display:none}
-</style>
 </head>
-<body>
+<body class="settings-page">
 <header class="pt-nav">
   <a class="brand" href="index.html"><b>FUSE<em>.</em></b></a>
   <a class="back btn ghost" href="index.html">Back to site</a>
