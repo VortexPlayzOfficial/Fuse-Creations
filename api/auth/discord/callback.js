@@ -1,3 +1,7 @@
+const {
+    createSessionCookie
+} = require("../../../lib/session");
+
 module.exports = async (req, res) => {
     try {
         const { code, state } = req.query;
@@ -17,12 +21,11 @@ module.exports = async (req, res) => {
 
         const savedState = cookies.discord_state;
 
-        res.setHeader("Set-Cookie",
-            "discord_state=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0"
-        );
-
-        if (!code || !state || !savedState || state !== savedState) {
-            return res.status(400).send("Invalid login request.");
+        if (!code || !state || !savedState ||
+            state !== savedState) {
+            return res.status(400).send(
+                "Invalid login request."
+            );
         }
 
         const tokenResponse = await fetch(
@@ -44,9 +47,10 @@ module.exports = async (req, res) => {
 
         const tokens = await tokenResponse.json();
 
-        if (!tokenResponse.ok) {
-            console.error(tokens);
-            return res.status(401).send("Discord authentication failed.");
+        if (!tokenResponse.ok || !tokens.access_token) {
+            return res.status(401).send(
+                "Discord authentication failed."
+            );
         }
 
         const userResponse = await fetch(
@@ -61,28 +65,24 @@ module.exports = async (req, res) => {
         const user = await userResponse.json();
 
         if (!userResponse.ok) {
-            return res.status(401).send("Could not retrieve Discord user.");
+            return res.status(401).send(
+                "Could not retrieve Discord account."
+            );
         }
 
-        res.setHeader("Content-Type", "text/html; charset=utf-8");
+        const sessionCookie = createSessionCookie(user);
 
-        return res.status(200).send(`
-            <!DOCTYPE html>
-            <html>
-            <head>
-                <title>Fuse Creations - Logged In</title>
-            </head>
-            <body>
-                <h1>Welcome to Fuse Creations!</h1>
-                <h2>${String(user.username).replace(/[&<>"']/g, "")}</h2>
-                <p>Discord ID: ${String(user.id).replace(/[&<>"']/g, "")}</p>
-                <a href="/">Return Home</a>
-            </body>
-            </html>
-        `);
+        res.setHeader("Set-Cookie", [
+            "discord_state=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0",
+            sessionCookie
+        ]);
+
+        return res.redirect(302, "/?login=success");
 
     } catch (error) {
-        console.error(error);
-        return res.status(500).send("Something went wrong.");
+        console.error("Login error:", error);
+        return res.status(500).send(
+            "Something went wrong during login."
+        );
     }
 };
