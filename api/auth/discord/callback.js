@@ -1,8 +1,6 @@
-const {
-    createSessionCookie
-} = require("../../../lib/session");
+import { createSessionCookie } from "../../../lib/session.js";
 
-module.exports = async (req, res) => {
+export default async (req, res) => {
     try {
         const { code, state } = req.query;
 
@@ -21,11 +19,8 @@ module.exports = async (req, res) => {
 
         const savedState = cookies.discord_state;
 
-        if (!code || !state || !savedState ||
-            state !== savedState) {
-            return res.status(400).send(
-                "Invalid login request."
-            );
+        if (!code || !state || !savedState || state !== savedState) {
+            return res.status(400).send("Invalid login request.");
         }
 
         const tokenResponse = await fetch(
@@ -48,9 +43,7 @@ module.exports = async (req, res) => {
         const tokens = await tokenResponse.json();
 
         if (!tokenResponse.ok || !tokens.access_token) {
-            return res.status(401).send(
-                "Discord authentication failed."
-            );
+            return res.status(401).send("Discord authentication failed.");
         }
 
         const userResponse = await fetch(
@@ -65,9 +58,7 @@ module.exports = async (req, res) => {
         const user = await userResponse.json();
 
         if (!userResponse.ok) {
-            return res.status(401).send(
-                "Could not retrieve Discord account."
-            );
+            return res.status(401).send("Could not retrieve Discord account.");
         }
 
         const sessionCookie = createSessionCookie(user);
@@ -81,8 +72,6 @@ module.exports = async (req, res) => {
 
     } catch (error) {
         console.error("Login error:", error);
-        return res.status(500).send(
-            "Something went wrong during login."
-        );
+        return res.status(500).send("Something went wrong during login.");
     }
 };
