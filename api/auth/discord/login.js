@@ -1,7 +1,6 @@
+import crypto from "node:crypto";
 
-const crypto = require("crypto");
-
-module.exports = (req, res) => {
+export default (req, res) => {
     const clientId = process.env.DISCORD_CLIENT_ID;
     const redirectUri = process.env.DISCORD_REDIRECT_URI;
 
@@ -12,7 +11,8 @@ module.exports = (req, res) => {
 
     const state = crypto.randomBytes(32).toString("hex");
 
-    res.setHeader("Set-Cookie",
+    res.setHeader(
+        "Set-Cookie",
         `discord_state=${state}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=600`
     );
 
