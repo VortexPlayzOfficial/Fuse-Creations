@@ -1,0 +1,1125 @@
+
+<!doctype html>
+<html lang="en-GB" data-theme="navy">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a32">
+
+  <title>Design Library | Fuse Creations</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="main.css">
+  <script src="settings.js"></script>
+
+  <style>
+    .library-header {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:15px;
+      margin-bottom:24px;
+    }
+
+    .library-header p {
+      opacity:.7;
+      font-size:13px;
+    }
+
+    .library-button {
+      border:1px solid var(--line);
+      background:var(--surface);
+      color:var(--text);
+      padding:11px 16px;
+      border-radius:10px;
+      font-family:inherit;
+      font-size:12px;
+      font-weight:700;
+      cursor:pointer;
+    }
+
+    .library-button.primary {
+      background:#3158d5;
+      color:white;
+      border-color:#3158d5;
+    }
+
+    .library-button:hover {
+      opacity:.8;
+    }
+
+    .library-toolbar {
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      margin-bottom:20px;
+    }
+
+    .library-search {
+      flex:1;
+      min-width:180px;
+      padding:12px 14px;
+      border-radius:10px;
+      border:1px solid var(--line);
+      background:var(--surface);
+      color:var(--text);
+      font-family:inherit;
+    }
+
+    .library-filter {
+      padding:12px;
+      border-radius:10px;
+      border:1px solid var(--line);
+      background:var(--surface);
+      color:var(--text);
+      font-family:inherit;
+    }
+
+    .asset-grid {
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:17px;
+    }
+
+    .asset-card {
+      background:var(--surface);
+      border:1px solid var(--line);
+      border-radius:17px;
+      overflow:hidden;
+      min-width:0;
+    }
+
+    .asset-image {
+      height:170px;
+      background:var(--bg);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
+    }
+
+    .asset-image img {
+      max-width:100%;
+      max-height:100%;
+      object-fit:contain;
+    }
+
+    .asset-placeholder {
+      font-size:40px;
+      opacity:.6;
+    }
+
+    .asset-content {
+      padding:16px;
+    }
+
+    .asset-top {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:8px;
+    }
+
+    .asset-top h3 {
+      font-size:15px;
+      margin:0;
+      overflow-wrap:anywhere;
+    }
+
+    .asset-type {
+      font-size:10px;
+      padding:5px 8px;
+      background:var(--bg);
+      border:1px solid var(--line);
+      border-radius:20px;
+      white-space:nowrap;
+    }
+
+    .asset-description {
+      font-size:12px;
+      opacity:.65;
+      margin:10px 0;
+      overflow-wrap:anywhere;
+    }
+
+    .asset-codes {
+      margin-top:15px;
+      border-top:1px solid var(--line);
+      padding-top:13px;
+    }
+
+    .asset-codes h4 {
+      font-size:12px;
+      margin:0 0 10px;
+    }
+
+    .code-entry {
+      background:var(--bg);
+      border:1px solid var(--line);
+      border-radius:10px;
+      padding:10px;
+      margin-bottom:8px;
+    }
+
+    .code-entry-top {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:8px;
+    }
+
+    .code-entry strong {
+      font-size:12px;
+      overflow-wrap:anywhere;
+    }
+
+    .code-value {
+      font-family:monospace;
+      font-size:11px;
+      opacity:.75;
+      margin-top:6px;
+      overflow-wrap:anywhere;
+    }
+
+    .code-actions {
+      display:flex;
+      gap:7px;
+      margin-top:9px;
+    }
+
+    .small-button {
+      border:1px solid var(--line);
+      background:var(--surface);
+      color:var(--text);
+      border-radius:7px;
+      padding:7px 10px;
+      font-family:inherit;
+      font-size:10px;
+      cursor:pointer;
+    }
+
+    .asset-actions {
+      display:flex;
+      flex-wrap:wrap;
+      gap:7px;
+      margin-top:14px;
+    }
+
+    .empty-library {
+      grid-column:1/-1;
+      background:var(--surface);
+      border:1px dashed var(--line);
+      border-radius:17px;
+      padding:50px 20px;
+      text-align:center;
+    }
+
+    .empty-library .empty-icon {
+      font-size:40px;
+      margin-bottom:12px;
+    }
+
+    .empty-library p {
+      font-size:12px;
+      opacity:.65;
+    }
+
+    /* Modal */
+
+    .modal-backdrop {
+      position:fixed;
+      inset:0;
+      z-index:1000;
+      background:#000a;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:16px;
+    }
+
+    .modal-backdrop.open {
+      display:flex;
+    }
+
+    .asset-modal {
+      width:100%;
+      max-width:480px;
+      max-height:90vh;
+      overflow:auto;
+      background:var(--surface);
+      border:1px solid var(--line);
+      border-radius:20px;
+      padding:22px;
+    }
+
+    .modal-heading {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:18px;
+    }
+
+    .modal-heading h3 {
+      margin:0;
+    }
+
+    .modal-close {
+      border:0;
+      background:transparent;
+      color:var(--text);
+      font-size:23px;
+      cursor:pointer;
+    }
+
+    .form-field {
+      display:grid;
+      gap:7px;
+      margin-bottom:15px;
+    }
+
+    .form-field label {
+      font-size:12px;
+      font-weight:700;
+    }
+
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      width:100%;
+      box-sizing:border-box;
+      background:var(--bg);
+      color:var(--text);
+      border:1px solid var(--line);
+      border-radius:10px;
+      padding:12px;
+      font-family:inherit;
+      font-size:12px;
+    }
+
+    .form-field textarea {
+      min-height:75px;
+      resize:vertical;
+    }
+
+    .code-form {
+      background:var(--bg);
+      border:1px solid var(--line);
+      border-radius:12px;
+      padding:13px;
+      margin-bottom:12px;
+    }
+
+    .code-form-header {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:12px;
+      font-size:12px;
+      font-weight:700;
+    }
+
+    .remove-code {
+      background:transparent;
+      border:0;
+      color:#e56a6a;
+      cursor:pointer;
+      font-size:11px;
+    }
+
+    .modal-buttons {
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:20px;
+    }
+
+    .modal-buttons button {
+      flex:1;
+    }
+
+    .toast {
+      position:fixed;
+      bottom:25px;
+      left:50%;
+      transform:translateX(-50%);
+      background:#263b32;
+      color:white;
+      padding:12px 18px;
+      border-radius:10px;
+      font-size:12px;
+      z-index:2000;
+      opacity:0;
+      pointer-events:none;
+      transition:opacity .2s;
+    }
+
+    .toast.show {
+      opacity:1;
+    }
+
+    @media(max-width:950px) {
+      .asset-grid {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+      }
+    }
+
+    @media(max-width:600px) {
+      .asset-grid {
+        grid-template-columns:1fr;
+      }
+
+      .library-header {
+        align-items:flex-start;
+      }
+
+      .library-header button {
+        width:100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="pt-nav">
+
+  <div class="dropdown">
+    <button type="button" class="menu-toggle"
+      id="menuButton" aria-label="Menu"
+      aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <div class="nav-dropdown" id="menu" hidden>
+      <a href="index.html">Home</a>
+      <a href="tools.html">Tools</a>
+      <a href="design.html">Designs</a>
+      <a href="settings.html">Settings</a>
+      <a href="docs.html">Docs</a>
+      <a href="support.html">Support</a>
+    </div>
+  </div>
+
+  <a class="brand" href="index.html">
+    <b>FUSE<em>.</em></b>
+  </a>
+
+  <button type="button" class="notification-button"
+    id="bell" aria-label="Notifications">
+    <svg width="20" height="20" viewBox="0 0 24 24"
+      fill="currentColor" aria-hidden="true">
+      <path d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22zm7-6V11a7 7 0 0 0-5.5-6.84V3.5a1.5 1.5 0 0 0-3 0v.66A7 7 0 0 0 5 11v5l-2 2v1h18v-1z"/>
+    </svg>
+  </button>
+
+  <a class="login-toggle" href="login.html">Login</a>
+
+  <div class="notification-panel" id="notes" hidden>
+    <h3>Notifications</h3>
+    <p>No new notifications.</p>
+  </div>
+
+</header>
+
+<main>
+<section>
+
+  <div class="library-header">
+    <div>
+      <h2>Design Library</h2>
+      <p>Upload, organise and manage your Roblox assets and codes.</p>
+    </div>
+
+    <button class="library-button primary" id="addAsset">
+      + Upload asset
+    </button>
+  </div>
+
+  <div class="library-toolbar">
+
+    <input
+      class="library-search"
+      type="search"
+      id="searchAssets"
+      placeholder="Search your assets..."
+    >
+
+    <select class="library-filter" id="filterAssets">
+      <option value="all">All assets</option>
+      <option value="Shirt">Shirts</option>
+      <option value="Pants">Pants</option>
+      <option value="Livery">Liveries</option>
+      <option value="Logo">Logos</option>
+      <option value="Other">Other</option>
+    </select>
+
+  </div>
+
+  <div class="asset-grid" id="assetGrid">
+
+    <div class="empty-library">
+      <div class="empty-icon">📁</div>
+      <h3>Your library is empty</h3>
+      <p>Upload your first asset to get started.</p>
+    </div>
+
+  </div>
+
+</section>
+</main>
+
+<!-- ADD ASSET MODAL -->
+
+<div class="modal-backdrop" id="assetModal">
+
+  <div class="asset-modal">
+
+    <div class="modal-heading">
+      <h3 id="modalTitle">Upload asset</h3>
+      <button class="modal-close" id="closeModal"
+        aria-label="Close">&times;</button>
+    </div>
+
+    <form id="assetForm">
+
+      <div class="form-field">
+        <label for="assetName">Asset name</label>
+        <input
+          id="assetName"
+          type="text"
+          placeholder="e.g. Metropolitan Police Uniform"
+          required
+          maxlength="80"
+        >
+      </div>
+
+      <div class="form-field">
+        <label for="assetType">Asset category</label>
+        <select id="assetType" required>
+          <option value="Shirt">Shirt</option>
+          <option value="Pants">Pants</option>
+          <option value="Livery">Vehicle Livery</option>
+          <option value="Logo">Logo</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <div class="form-field">
+        <label for="assetDescription">Description (optional)</label>
+        <textarea
+          id="assetDescription"
+          placeholder="Add a description..."
+          maxlength="500"
+        ></textarea>
+      </div>
+
+      <div class="form-field">
+        <label for="assetFile">Upload asset file</label>
+        <input
+          type="file"
+          id="assetFile"
+          accept="image/*,.png,.jpg,.jpeg,.webp"
+        >
+      </div>
+
+      <hr>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+        <div>
+          <h3 style="font-size:14px;margin:0">Asset codes</h3>
+          <p style="font-size:11px;opacity:.65">
+            Add Roblox asset IDs or other codes.
+          </p>
+        </div>
+
+        <button type="button" class="library-button"
+          id="addCode">
+          + Add code
+        </button>
+      </div>
+
+      <div id="codeForms"></div>
+
+      <div class="modal-buttons">
+        <button type="button" class="library-button"
+          id="cancelAsset">
+          Cancel
+        </button>
+
+        <button type="submit"
+          class="library-button primary">
+          Save asset
+        </button>
+      </div>
+
+    </form>
+
+  </div>
+</div>
+
+<div class="toast" id="toast">Copied!</div>
+
+<footer>
+  <div class="in">
+
+    <div class="footer-brand">
+      <b>FUSE<em>.</em></b>
+      <p>Resources, tools and experiences for ER:LC creators.</p>
+    </div>
+
+    <div class="cols">
+
+      <div>
+        <h3>Fuse</h3>
+        <a href="index.html">Home</a>
+        <a href="#">Community server</a>
+        <a href="#">About us</a>
+        <a href="#">Updates</a>
+      </div>
+
+      <div>
+        <h3>Tools &amp; resources</h3>
+        <a href="docs.html">Documentation</a>
+        <a href="#">Resources</a>
+        <a href="#">Guides</a>
+        <a href="design.html">Liveries</a>
+      </div>
+
+      <div>
+        <h3>Help</h3>
+        <a href="support.html">Contact support</a>
+        <a href="#">Takedown request</a>
+        <a href="#">FAQ</a>
+      </div>
+
+      <div>
+        <h3>Policies</h3>
+        <a href="#">Terms of service</a>
+        <a href="#">Privacy policy</a>
+        <a href="#">Site guidelines</a>
+        <a href="#">Asset usage</a>
+      </div>
+
+    </div>
+
+    <hr>
+
+    <p>© 2026 Fuse Creations. All Rights Reserved.</p>
+
+    <small>
+      Fuse Creations is not affiliated with or endorsed by Roblox,
+      Police Roleplay Community or any real or depicted agency.
+    </small>
+
+  </div>
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+
+// Navigation
+
+const menu = $("menu");
+const mb = $("menuButton");
+const notes = $("notes");
+
+mb.onclick = () => {
+  menu.hidden = !menu.hidden;
+  mb.setAttribute("aria-expanded", !menu.hidden);
+};
+
+$("bell").onclick = () => notes.hidden = !notes.hidden;
+
+document.addEventListener("click",e => {
+  if(!e.target.closest(".dropdown")) menu.hidden = true;
+  if(!e.target.closest("#bell,#notes")) notes.hidden = true;
+});
+
+// IndexedDB storage
+
+const DB_NAME = "FuseDesignLibrary";
+const STORE = "assets";
+
+let db;
+let assets = [];
+let editingId = null;
+let pendingFile = null;
+
+function openDatabase() {
+  return new Promise((resolve,reject) => {
+    const request = indexedDB.open(DB_NAME,1);
+
+    request.onupgradeneeded = () => {
+      const database = request.result;
+
+      if(!database.objectStoreNames.contains(STORE)) {
+        database.createObjectStore(STORE,{
+          keyPath:"id"
+        });
+      }
+    };
+
+    request.onsuccess = () => {
+      db = request.result;
+      resolve(db);
+    };
+
+    request.onerror = () => reject(request.error);
+  });
+}
+
+function saveAsset(asset) {
+  return new Promise((resolve,reject) => {
+    const tx = db.transaction(STORE,"readwrite");
+    tx.objectStore(STORE).put(asset);
+    tx.oncomplete = resolve;
+    tx.onerror = () => reject(tx.error);
+  });
+}
+
+function deleteAsset(id) {
+  return new Promise((resolve,reject) => {
+    const tx = db.transaction(STORE,"readwrite");
+    tx.objectStore(STORE).delete(id);
+    tx.oncomplete = resolve;
+    tx.onerror = () => reject(tx.error);
+  });
+}
+
+function getAssets() {
+  return new Promise((resolve,reject) => {
+    const tx = db.transaction(STORE,"readonly");
+    const request = tx.objectStore(STORE).getAll();
+
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+  });
+}
+
+// Toast
+
+let toastTimer;
+
+function toast(message) {
+  const element = $("toast");
+  element.textContent = message;
+  element.classList.add("show");
+
+  clearTimeout(toastTimer);
+
+  toastTimer = setTimeout(() => {
+    element.classList.remove("show");
+  },2200);
+}
+
+// Modal
+
+function openModal(asset=null) {
+  editingId = asset ? asset.id : null;
+  pendingFile = null;
+
+  $("assetForm").reset();
+  $("codeForms").innerHTML = "";
+
+  $("modalTitle").textContent =
+    asset ? "Edit asset" : "Upload asset";
+
+  if(asset) {
+    $("assetName").value = asset.name;
+    $("assetType").value = asset.type;
+    $("assetDescription").value = asset.description || "";
+
+    (asset.codes || []).forEach(code => {
+      addCodeForm(code);
+    });
+  } else {
+    addCodeForm();
+  }
+
+  $("assetModal").classList.add("open");
+}
+
+function closeModal() {
+  $("assetModal").classList.remove("open");
+  pendingFile = null;
+}
+
+$("addAsset").onclick = () => openModal();
+$("closeModal").onclick = closeModal;
+$("cancelAsset").onclick = closeModal;
+
+$("assetModal").addEventListener("click",e => {
+  if(e.target === $("assetModal")) closeModal();
+});
+
+// Upload code forms
+
+function addCodeForm(code={}) {
+  const wrapper = document.createElement("div");
+  wrapper.className = "code-form";
+
+  const heading = document.createElement("div");
+  heading.className = "code-form-header";
+
+  const title = document.createElement("span");
+  title.textContent = "Asset code";
+
+  const remove = document.createElement("button");
+  remove.type = "button";
+  remove.className = "remove-code";
+  remove.textContent = "Remove";
+
+  remove.onclick = () => wrapper.remove();
+
+  heading.append(title,remove);
+
+  const nameField = document.createElement("div");
+  nameField.className = "form-field";
+
+  const nameLabel = document.createElement("label");
+  nameLabel.textContent = "Code name";
+
+  const nameInput = document.createElement("input");
+  nameInput.type = "text";
+  nameInput.placeholder = "e.g. Shirt ID";
+  nameInput.value = code.name || "";
+  nameInput.className = "code-name";
+  nameInput.maxLength = 80;
+
+  nameField.append(nameLabel,nameInput);
+
+  const idField = document.createElement("div");
+  idField.className = "form-field";
+  idField.style.marginBottom = "0";
+
+  const idLabel = document.createElement("label");
+  idLabel.textContent = "Code / Asset ID";
+
+  const idInput = document.createElement("input");
+  idInput.type = "text";
+  idInput.placeholder = "e.g. 1234567890";
+  idInput.value = code.value || "";
+  idInput.className = "code-value-input";
+  idInput.maxLength = 200;
+
+  idField.append(idLabel,idInput);
+
+  wrapper.append(heading,nameField,idField);
+
+  $("codeForms").appendChild(wrapper);
+}
+
+$("addCode").onclick = () => addCodeForm();
+
+// File selection
+
+$("assetFile").addEventListener("change",e => {
+  pendingFile = e.target.files[0] || null;
+
+  if(pendingFile && pendingFile.size > 15*1024*1024) {
+    alert("Please choose a file smaller than 15MB.");
+    pendingFile = null;
+    e.target.value = "";
+  }
+});
+
+// Save asset
+
+$("assetForm").onsubmit = async e => {
+  e.preventDefault();
+
+  const name = $("assetName").value.trim();
+
+  if(!name) return;
+
+  const old = editingId
+    ? assets.find(a => a.id === editingId)
+    : null;
+
+  const codes = [
+    ...document.querySelectorAll(".code-form")
+  ].map(form => ({
+    name:form.querySelector(".code-name").value.trim(),
+    value:form.querySelector(".code-value-input").value.trim()
+  })).filter(code => code.name && code.value);
+
+  const asset = {
+    id:editingId || crypto.randomUUID(),
+    name,
+    type:$("assetType").value,
+    description:$("assetDescription").value.trim(),
+    file:pendingFile || (old ? old.file : null),
+    codes,
+    created:old ? old.created : Date.now()
+  };
+
+  try {
+    await saveAsset(asset);
+    await refreshAssets();
+    closeModal();
+    toast("Asset saved successfully!");
+  } catch(error) {
+    console.error(error);
+    alert("Unable to save this asset. Your browser storage may be full.");
+  }
+};
+
+// Copy codes
+
+async function copyCode(value) {
+  try {
+    await navigator.clipboard.writeText(value);
+    toast("Code copied to clipboard!");
+  } catch {
+    const input = document.createElement("textarea");
+    input.value = value;
+    document.body.appendChild(input);
+    input.select();
+
+    try {
+      document.execCommand("copy");
+      toast("Code copied!");
+    } catch {
+      toast("Unable to copy code.");
+    }
+
+    input.remove();
+  }
+}
+
+// Download asset
+
+function downloadAsset(asset) {
+  if(!asset.file) {
+    toast("This asset has no uploaded file.");
+    return;
+  }
+
+  const url = URL.createObjectURL(asset.file);
+  const a = document.createElement("a");
+
+  a.href = url;
+  a.download = asset.file.name || asset.name + ".png";
+  a.click();
+
+  setTimeout(() => URL.revokeObjectURL(url),1000);
+}
+
+// Render library
+
+function renderAssets() {
+  const grid = $("assetGrid");
+
+  const search = $("searchAssets").value.toLowerCase();
+  const filter = $("filterAssets").value;
+
+  const filtered = assets.filter(asset => {
+    const matchesSearch =
+      asset.name.toLowerCase().includes(search) ||
+      asset.description.toLowerCase().includes(search) ||
+      asset.codes.some(code =>
+        code.name.toLowerCase().includes(search) ||
+        code.value.toLowerCase().includes(search)
+      );
+
+    const matchesFilter =
+      filter === "all" || asset.type === filter;
+
+    return matchesSearch && matchesFilter;
+  });
+
+  grid.innerHTML = "";
+
+  if(filtered.length === 0) {
+    const empty = document.createElement("div");
+    empty.className = "empty-library";
+
+    const icon = document.createElement("div");
+    icon.className = "empty-icon";
+    icon.textContent = "📁";
+
+    const heading = document.createElement("h3");
+    heading.textContent = assets.length
+      ? "No matching assets"
+      : "Your library is empty";
+
+    const description = document.createElement("p");
+    description.textContent = assets.length
+      ? "Try changing your search or filter."
+      : "Upload your first asset to get started.";
+
+    empty.append(icon,heading,description);
+    grid.appendChild(empty);
+    return;
+  }
+
+  filtered.forEach(asset => {
+    const card = document.createElement("article");
+    card.className = "asset-card";
+
+    // Image preview
+
+    const imageBox = document.createElement("div");
+    imageBox.className = "asset-image";
+
+    if(asset.file && asset.file.type.startsWith("image/")) {
+      const img = document.createElement("img");
+      const url = URL.createObjectURL(asset.file);
+
+      img.src = url;
+      img.alt = asset.name;
+
+      img.onload = () => URL.revokeObjectURL(url);
+
+      imageBox.appendChild(img);
+    } else {
+      const placeholder = document.createElement("div");
+      placeholder.className = "asset-placeholder";
+      placeholder.textContent =
+        asset.type === "Shirt" ? "👕" :
+        asset.type === "Pants" ? "👖" :
+        asset.type === "Livery" ? "🚓" :
+        asset.type === "Logo" ? "🎨" : "📁";
+
+      imageBox.appendChild(placeholder);
+    }
+
+    const content = document.createElement("div");
+    content.className = "asset-content";
+
+    const top = document.createElement("div");
+    top.className = "asset-top";
+
+    const heading = document.createElement("h3");
+    heading.textContent = asset.name;
+
+    const type = document.createElement("span");
+    type.className = "asset-type";
+    type.textContent = asset.type;
+
+    top.append(heading,type);
+
+    const description = document.createElement("p");
+    description.className = "asset-description";
+    description.textContent =
+      asset.description || "No description provided.";
+
+    content.append(top,description);
+
+    // Code list
+
+    const codesBox = document.createElement("div");
+    codesBox.className = "asset-codes";
+
+    const codesHeading = document.createElement("h4");
+    codesHeading.textContent =
+      "Asset codes (" + asset.codes.length + ")";
+
+    codesBox.appendChild(codesHeading);
+
+    if(asset.codes.length === 0) {
+      const noCodes = document.createElement("p");
+      noCodes.style.fontSize = "11px";
+      noCodes.textContent = "No codes added yet.";
+      codesBox.appendChild(noCodes);
+    }
+
+    asset.codes.forEach(code => {
+      const entry = document.createElement("div");
+      entry.className = "code-entry";
+
+      const row = document.createElement("div");
+      row.className = "code-entry-top";
+
+      const codeName = document.createElement("strong");
+      codeName.textContent = code.name;
+
+      row.appendChild(codeName);
+
+      const value = document.createElement("div");
+      value.className = "code-value";
+      value.textContent = code.value;
+
+      const actions = document.createElement("div");
+      actions.className = "code-actions";
+
+      const copy = document.createElement("button");
+      copy.className = "small-button";
+      copy.textContent = "Copy code";
+      copy.onclick = () => copyCode(code.value);
+
+      actions.appendChild(copy);
+
+      entry.append(row,value,actions);
+      codesBox.appendChild(entry);
+    });
+
+    content.appendChild(codesBox);
+
+    // Asset actions
+
+    const actions = document.createElement("div");
+    actions.className = "asset-actions";
+
+    const edit = document.createElement("button");
+    edit.className = "small-button";
+    edit.textContent = "Edit";
+    edit.onclick = () => openModal(asset);
+
+    const download = document.createElement("button");
+    download.className = "small-button";
+    download.textContent = "Download";
+    download.onclick = () => downloadAsset(asset);
+
+    const remove = document.createElement("button");
+    remove.className = "small-button";
+    remove.textContent = "Delete";
+    remove.style.color = "#e56a6a";
+
+    remove.onclick = async () => {
+      if(!confirm("Delete " + asset.name + "?")) return;
+
+      await deleteAsset(asset.id);
+      await refreshAssets();
+      toast("Asset deleted.");
+    };
+
+    actions.append(edit,download,remove);
+    content.appendChild(actions);
+
+    card.append(imageBox,content);
+    grid.appendChild(card);
+  });
+}
+
+// Search and filter
+
+$("searchAssets").addEventListener("input",renderAssets);
+$("filterAssets").addEventListener("change",renderAssets);
+
+// Refresh
+
+async function refreshAssets() {
+  assets = await getAssets();
+  renderAssets();
+}
+
+// Initialise
+
+async function init() {
+  try {
+    await openDatabase();
+    await refreshAssets();
+  } catch(error) {
+    console.error(error);
+    alert("Unable to access your asset library storage.");
+  }
+}
+
+init();
+
+</script>
+
+</body>
+</html>
