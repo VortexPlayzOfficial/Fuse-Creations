@@ -3,482 +3,445 @@ import { createClient } from "@supabase/supabase-js";
 import { SignJWT, jwtVerify } from "jose";
 import crypto from "node:crypto";
 
-const {
-  DISCORD_CLIENT_ID,
-  DISCORD_CLIENT_SECRET,
-  DISCORD_REDIRECT_URI,
-  SUPABASE_URL,
-  SUPABASE_SECRET_KEY,
-  SESSION_SECRET,
-  OWNER_DISCORD_ID,
-  SITE_URL
-} = process.env;
-
-const supabase = createClient(
-  SUPABASE_URL,
-  SUPABASE_SECRET_KEY
+const db = createClient(
+  process.env.SUPABASE_URL,
+  process.env.SUPABASE_SECRET_KEY,
+  { auth: { persistSession: false } }
 );
 
-const secret = new TextEncoder().encode(SESSION_SECRET);
+const secret = new TextEncoder().encode(
+  process.env.SESSION_SECRET
+);
 
-const COOKIE_NAME = "fuse_staff_session";
-const STATE_COOKIE = "fuse_oauth_state";
+const cookieName = "fuse_session";
+const stateCookie = "fuse_oauth_state";
+const site = process.env.SITE_URL;
 
-function cookieOptions(maxAge) {
-  return [
-    "HttpOnly",
-    "Secure",
-    "SameSite=Lax",
-    "Path=/",
-    `Max-Age=${maxAge}`
-  ].join("; ");
-}
+const permissions = {
+  Owner: ["dashboard", "assets", "reports", "staff", "users", "logs", "settings"],
+  Administrator: ["dashboard", "assets", "reports", "users", "logs", "settings"],
+  Moderator: ["dashboard", "assets", "reports", "users", "logs"],
+  Support: ["dashboard", "reports", "users"]
+};
 
-function getCookies(req) {
-  const result = {};
-  const header = req.headers.cookie || "";
-
-  for (const part of header.split(";")) {
-    const index = part.indexOf("=");
-    if (index < 0) continue;
-
-    const key = part.slice(0, index).trim();
-    const value = part.slice(index + 1).trim();
-
-    result[key] = decodeURIComponent(value);
-  }
-
-  return result;
-}
-
-function send(res, status, data) {
-  return res.status(status).json(data);
-}
-
-function redirect(res, url) {
-  res.setHeader("Location", url);
-  return res.status(302).end();
-}
-
-function safeCompare(a, b) {
-  const first = Buffer.from(a || "");
-  const second = Buffer.from(b || "");
-
-  return (
-    first.length === second.length &&
-    crypto.timingSafeEqual(first, second)
+function cookies(req) {
+  return Object.fromEntries(
+    (req.headers.cookie || "")
+      .split(";")
+      .map(v => v.trim())
+      .filter(Boolean)
+      .map(v => {
+        const i = v.indexOf("=");
+        return [v.slice(0, i), decodeURIComponent(v.slice(i + 1))];
+      })
   );
 }
 
-function checkConfig() {
-  const required = [
-    DISCORD_CLIENT_ID,
-    DISCORD_CLIENT_SECRET,
-    DISCORD_REDIRECT_URI,
-    SUPABASE_URL,
-    SUPABASE_SECRET_KEY,
-    SESSION_SECRET,
-    OWNER_DISCORD_ID,
-    SITE_URL
-  ];
+function setCookie(res, name, value, maxAge) {
+  const previous = res.getHeader("Set-Cookie") || [];
+  const list = Array.isArray(previous) ? previous : [previous];
 
-  return required.every(Boolean);
+  list.push(
+    `${name}=${encodeURIComponent(value)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${maxAge}`
+  );
+
+  res.setHeader("Set-Cookie", list);
 }
 
-async function createSession(user) {
-  return new SignJWT({
-    discordId: user.id,
-    username: user.username,
-    avatar: user.avatar || null
-  })
-    .setProtectedHeader({ alg: "HS256" })
-    .setIssuedAt()
-    .setExpirationTime("8h")
-    .sign(secret);
+function clearCookie(res, name) {
+  setCookie(res, name, "", 0);
+}
+
+function json(res, status, data) {
+  return res.status(status).json(data);
+}
+
+function fail(res, status, message) {
+  return json(res, status, { message });
+}
+
+function body(req) {
+  if (typeof req.body === "string") {
+    return JSON.parse(req.body);
+  }
+  return req.body || {};
+}
+
+async function getStaff(discordId, displayName = "") {
+  if (discordId === process.env.OWNER_DISCORD_ID) {
+    return {
+      discordId,
+      displayName: displayName || "Owner",
+      role: "Owner"
+    };
+  }
+
+  const { data, error } = await db
+    .from("staff")
+    .select("discord_id,display_name,role")
+    .eq("discord_id", discordId)
+    .maybeSingle();
+
+  if (error) throw error;
+  if (!data) return null;
+
+  return {
+    discordId: data.discord_id,
+    displayName: data.display_name || displayName,
+    role: data.role
+  };
 }
 
 async function getSession(req) {
-  const cookies = getCookies(req);
-  const token = cookies[COOKIE_NAME];
-
+  const token = cookies(req)[cookieName];
   if (!token) return null;
 
   try {
     const { payload } = await jwtVerify(token, secret);
-    return payload;
+
+    const staff = await getStaff(
+      String(payload.sub),
+      String(payload.name || "")
+    );
+
+    return staff;
   } catch {
     return null;
   }
 }
 
-async function getStaff(discordId) {
-  if (discordId === OWNER_DISCORD_ID) {
-    return {
-      discord_id: discordId,
-      role: "owner"
-    };
-  }
-
-  const { data, error } = await supabase
-    .from("staff")
-    .select("discord_id, role")
-    .eq("discord_id", discordId)
-    .maybeSingle();
-
-  if (error) throw error;
-
-  return data;
+function allowed(staff, permission) {
+  return !!staff &&
+    permissions[staff.role]?.includes(permission);
 }
 
-async function requireStaff(req) {
-  const session = await getSession(req);
+async function record(staff, action, target, reason = "") {
+  const { error } = await db.from("mod_logs").insert({
+    staff_name: staff.displayName,
+    staff_discord_id: staff.discordId,
+    action,
+    target: String(target || ""),
+    reason
+  });
 
-  if (!session) {
-    const error = new Error("Not logged in");
-    error.status = 401;
-    throw error;
+  if (error) throw error;
+}
+
+async function discordLogin(req, res) {
+  const state = crypto.randomBytes(32).toString("hex");
+
+  setCookie(res, stateCookie, state, 600);
+
+  const url = new URL("https://discord.com/oauth2/authorize");
+
+  url.searchParams.set("client_id", process.env.DISCORD_CLIENT_ID);
+  url.searchParams.set("response_type", "code");
+  url.searchParams.set("redirect_uri", process.env.DISCORD_REDIRECT_URI);
+  url.searchParams.set("scope", "identify");
+  url.searchParams.set("state", state);
+
+  return res.redirect(url.toString());
+}
+
+async function discordCallback(req, res) {
+  const query = req.query || {};
+  const savedState = cookies(req)[stateCookie];
+
+  clearCookie(res, stateCookie);
+
+  if (
+    !query.code ||
+    !query.state ||
+    !savedState ||
+    typeof query.state !== "string" ||
+    typeof savedState !== "string" ||
+    !crypto.timingSafeEqual(
+      Buffer.from(query.state),
+      Buffer.from(savedState)
+    )
+  ) {
+    return fail(res, 400, "Invalid OAuth state.");
   }
 
-  const staff = await getStaff(session.discordId);
+  const tokenResponse = await fetch(
+    "https://discord.com/api/oauth2/token",
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      body: new URLSearchParams({
+        client_id: process.env.DISCORD_CLIENT_ID,
+        client_secret: process.env.DISCORD_CLIENT_SECRET,
+        grant_type: "authorization_code",
+        code: query.code,
+        redirect_uri: process.env.DISCORD_REDIRECT_URI
+      })
+    }
+  );
+
+  if (!tokenResponse.ok) {
+    return fail(res, 401, "Discord authentication failed.");
+  }
+
+  const tokenData = await tokenResponse.json();
+
+  const userResponse = await fetch(
+    "https://discord.com/api/users/@me",
+    {
+      headers: {
+        Authorization: `Bearer ${tokenData.access_token}`
+      }
+    }
+  );
+
+  if (!userResponse.ok) {
+    return fail(res, 401, "Unable to verify Discord account.");
+  }
+
+  const user = await userResponse.json();
+
+  const staff = await getStaff(user.id, user.global_name || user.username);
 
   if (!staff) {
-    const error = new Error("You are not authorized staff");
-    error.status = 403;
-    throw error;
+    return res.redirect(
+      site + "/login.html?error=not_authorised"
+    );
   }
 
-  return { session, staff };
+  const session = await new SignJWT({
+    name: staff.displayName
+  })
+    .setProtectedHeader({ alg: "HS256" })
+    .setSubject(user.id)
+    .setIssuedAt()
+    .setExpirationTime("7d")
+    .sign(secret);
+
+  setCookie(res, cookieName, session, 604800);
+
+  return res.redirect(site + "/moderation.html");
 }
 
-function requireOwner(staff) {
-  if (staff.role !== "owner") {
-    const error = new Error("Owner permission required");
-    error.status = 403;
-    throw error;
+async function requireStaff(req, res) {
+  const staff = await getSession(req);
+
+  if (!staff) {
+    fail(res, 401, "Staff authentication required.");
+    return null;
   }
-}
 
-async function readTable(table) {
-  const { data, error } = await supabase
-    .from(table)
-    .select("*")
-    .order("created_at", { ascending: false })
-    .limit(100);
-
-  if (error) throw error;
-  return data || [];
+  return staff;
 }
 
 export default async function handler(req, res) {
-  if (!checkConfig()) {
-    return send(res, 500, {
-      error: "Server environment variables are missing."
-    });
-  }
-
-  const action = req.query.action;
-
   try {
-    // DISCORD LOGIN
+    const action = req.query.action;
+
+    if (req.method === "OPTIONS") {
+      return res.status(204).end();
+    }
+
     if (action === "login" && req.method === "GET") {
-      const state = crypto.randomBytes(32).toString("hex");
-
-      res.setHeader("Set-Cookie", [
-        `${STATE_COOKIE}=${state}; ${cookieOptions(600)}`
-      ]);
-
-      const params = new URLSearchParams({
-        client_id: DISCORD_CLIENT_ID,
-        redirect_uri: DISCORD_REDIRECT_URI,
-        response_type: "code",
-        scope: "identify",
-        state
-      });
-
-      return redirect(
-        res,
-        `https://discord.com/oauth2/authorize?${params}`
-      );
+      return await discordLogin(req, res);
     }
 
-    // DISCORD CALLBACK
     if (action === "callback" && req.method === "GET") {
-      const cookies = getCookies(req);
-      const code = req.query.code;
-      const state = req.query.state;
-
-      if (
-        !code ||
-        !state ||
-        !cookies[STATE_COOKIE] ||
-        !safeCompare(state, cookies[STATE_COOKIE])
-      ) {
-        return send(res, 400, {
-          error: "Invalid OAuth state."
-        });
-      }
-
-      res.setHeader("Set-Cookie", [
-        `${STATE_COOKIE}=; ${cookieOptions(0)}`
-      ]);
-
-      const tokenResponse = await fetch(
-        "https://discord.com/api/oauth2/token",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/x-www-form-urlencoded"
-          },
-          body: new URLSearchParams({
-            client_id: DISCORD_CLIENT_ID,
-            client_secret: DISCORD_CLIENT_SECRET,
-            grant_type: "authorization_code",
-            code,
-            redirect_uri: DISCORD_REDIRECT_URI
-          })
-        }
-      );
-
-      const tokenData = await tokenResponse.json();
-
-      if (!tokenResponse.ok || !tokenData.access_token) {
-        return send(res, 401, {
-          error: "Discord authentication failed."
-        });
-      }
-
-      const userResponse = await fetch(
-        "https://discord.com/api/users/@me",
-        {
-          headers: {
-            Authorization: `Bearer ${tokenData.access_token}`
-          }
-        }
-      );
-
-      const user = await userResponse.json();
-
-      if (!userResponse.ok || !user.id) {
-        return send(res, 401, {
-          error: "Could not retrieve Discord user."
-        });
-      }
-
-      const staff = await getStaff(user.id);
-
-      if (!staff) {
-        return send(res, 403, {
-          error: "Your Discord account is not authorized staff."
-        });
-      }
-
-      const sessionToken = await createSession(user);
-
-      res.setHeader("Set-Cookie", [
-        `${COOKIE_NAME}=${sessionToken}; ${cookieOptions(28800)}`
-      ]);
-
-      return redirect(res, `${SITE_URL}/moderation.html`);
+      return await discordCallback(req, res);
     }
 
-    // LOGOUT
     if (action === "logout" && req.method === "POST") {
-      res.setHeader("Set-Cookie", [
-        `${COOKIE_NAME}=; ${cookieOptions(0)}`
-      ]);
-
-      return send(res, 200, {
-        success: true
-      });
+      clearCookie(res, cookieName);
+      return json(res, 200, { success: true });
     }
 
-    // CHECK SESSION
+    // Require a same-origin request for all mutations.
+    if (!["GET", "HEAD"].includes(req.method)) {
+      const origin = req.headers.origin;
+
+      if (!origin || origin !== site) {
+        return fail(res, 403, "Invalid request origin.");
+      }
+    }
+
+    const staff = await requireStaff(req, res);
+    if (!staff) return;
+
     if (action === "session" && req.method === "GET") {
-      const session = await getSession(req);
-
-      if (!session) {
-        return send(res, 401, {
-          authenticated: false
-        });
-      }
-
-      const staff = await getStaff(session.discordId);
-
-      if (!staff) {
-        res.setHeader("Set-Cookie", [
-          `${COOKIE_NAME}=; ${cookieOptions(0)}`
-        ]);
-
-        return send(res, 403, {
-          authenticated: false
-        });
-      }
-
-      return send(res, 200, {
-        authenticated: true,
-        user: {
-          id: session.discordId,
-          username: session.username,
-          avatar: session.avatar
-        },
+      return json(res, 200, {
+        authorised: true,
         staff
       });
     }
 
-    // ALL OTHER ACTIONS REQUIRE STAFF
-    const { session, staff } = await requireStaff(req);
-
-    // LOAD MODERATION DASHBOARD
     if (action === "data" && req.method === "GET") {
-      const [assets, reports, staffList] = await Promise.all([
-        readTable("assets"),
-        readTable("reports"),
-        readTable("staff")
-      ]);
+      const [assets, reports, members, users, logs] =
+        await Promise.all([
+          db.from("assets").select("*").order("created_at", { ascending: false }),
+          db.from("reports").select("*").order("created_at", { ascending: false }),
+          db.from("staff").select("*").order("created_at", { ascending: false }),
+          db.from("users").select("*").order("created_at", { ascending: false }),
+          db.from("mod_logs").select("*").order("created_at", { ascending: false }).limit(100)
+        ]);
 
-      return send(res, 200, {
-        user: {
-          id: session.discordId,
-          username: session.username
-        },
-        staff,
-        assets,
-        reports,
-        staffList:
-          staff.role === "owner" ? staffList : []
+      for (const result of [assets, reports, members, users, logs]) {
+        if (result.error) throw result.error;
+      }
+
+      return json(res, 200, {
+        assets: (assets.data || []).map(a => ({
+          ...a,
+          creatorName: a.creator_name
+        })),
+        reports: (reports.data || []).map(r => ({
+          ...r,
+          targetName: r.target_name,
+          reporterName: r.reporter_name
+        })),
+        staff: (members.data || []).map(m => ({
+          discordId: m.discord_id,
+          displayName: m.display_name,
+          role: m.role
+        })),
+        users: (users.data || []).map(u => ({
+          ...u,
+          discordId: u.discord_id
+        })),
+        logs: (logs.data || []).map(l => ({
+          staffName: l.staff_name,
+          action: l.action,
+          target: l.target,
+          date: l.created_at
+        }))
       });
     }
 
-    // ADD STAFF - OWNER ONLY
-    if (action === "staff_add" && req.method === "POST") {
-      requireOwner(staff);
-
-      const { discord_id, role } = req.body || {};
-
-      const allowedRoles = [
-        "admin",
-        "moderator"
-      ];
-
-      if (
-        typeof discord_id !== "string" ||
-        !/^\d{17,20}$/.test(discord_id) ||
-        !allowedRoles.includes(role)
-      ) {
-        return send(res, 400, {
-          error: "Invalid Discord ID or staff role."
-        });
+    if (action === "staff" && req.method === "POST") {
+      if (staff.role !== "Owner") {
+        return fail(res, 403, "Only the Owner can authorise staff.");
       }
 
-      const { error } = await supabase
-        .from("staff")
-        .upsert({
-          discord_id,
-          role
-        }, {
-          onConflict: "discord_id"
-        });
+      const { discordId, role } = body(req);
+
+      if (!/^\d{17,20}$/.test(discordId || "")) {
+        return fail(res, 400, "Invalid Discord ID.");
+      }
+
+      if (!["Administrator", "Moderator", "Support"].includes(role)) {
+        return fail(res, 400, "Invalid staff role.");
+      }
+
+      if (discordId === process.env.OWNER_DISCORD_ID) {
+        return fail(res, 400, "The Owner cannot be replaced.");
+      }
+
+      const { error } = await db.from("staff").upsert({
+        discord_id: discordId,
+        role,
+        display_name: ""
+      });
 
       if (error) throw error;
 
-      return send(res, 200, {
-        success: true
-      });
+      await record(staff, "Authorised staff", discordId, role);
+
+      return json(res, 200, { success: true });
     }
 
-    // REMOVE STAFF - OWNER ONLY
-    if (action === "staff_remove" && req.method === "POST") {
-      requireOwner(staff);
-
-      const { discord_id } = req.body || {};
-
-      if (
-        typeof discord_id !== "string" ||
-        !/^\d{17,20}$/.test(discord_id) ||
-        discord_id === OWNER_DISCORD_ID
-      ) {
-        return send(res, 400, {
-          error: "Invalid Discord ID."
-        });
+    if (action === "staff-delete" && req.method === "DELETE") {
+      if (staff.role !== "Owner") {
+        return fail(res, 403, "Only the Owner can remove staff.");
       }
 
-      const { error } = await supabase
+      const id = req.query.id;
+
+      if (!id || id === process.env.OWNER_DISCORD_ID) {
+        return fail(res, 400, "Invalid staff ID.");
+      }
+
+      const { error } = await db
         .from("staff")
         .delete()
-        .eq("discord_id", discord_id);
+        .eq("discord_id", id);
 
       if (error) throw error;
 
-      return send(res, 200, {
-        success: true
-      });
+      await record(staff, "Removed staff", id);
+
+      return json(res, 200, { success: true });
     }
 
-    // APPROVE OR REJECT ASSET / UPDATE REPORT
-    if (action === "moderate" && req.method === "POST") {
-      const { type, id, status } = req.body || {};
+    if (action === "actions" && req.method === "POST") {
+      const { action: type, id, reason } = body(req);
 
-      const allowed = {
-        asset: ["approved", "rejected"],
-        report: ["reviewed", "dismissed"]
+      if (!id || !reason?.trim()) {
+        return fail(res, 400, "An ID and reason are required.");
+      }
+
+      const operations = {
+        approve: ["assets", "approved", "assets"],
+        reject: ["assets", "rejected", "assets"],
+        resolve: ["reports", "resolved", "reports"],
+        dismiss: ["reports", "dismissed", "reports"],
+        "suspend-user": ["users", "suspended", "users"]
       };
 
-      if (
-        !allowed[type] ||
-        !allowed[type].includes(status) ||
-        (typeof id !== "string" && typeof id !== "number")
-      ) {
-        return send(res, 400, {
-          error: "Invalid moderation action."
-        });
+      const operation = operations[type];
+
+      if (!operation) {
+        return fail(res, 400, "Unknown moderation action.");
       }
 
-      const table = type === "asset" ? "assets" : "reports";
+      const requiredPermission =
+        type === "resolve" || type === "dismiss"
+          ? "reports"
+          : type === "suspend-user"
+            ? "users"
+            : "assets";
 
-      const { data, error } = await supabase
+      if (!allowed(staff, requiredPermission)) {
+        return fail(res, 403, "Insufficient permissions.");
+      }
+
+      const [table, status] = operation;
+      const { error } = await db
         .from(table)
         .update({ status })
-        .eq("id", id)
-        .select()
-        .maybeSingle();
+        .eq("id", id);
 
       if (error) throw error;
 
-      if (!data) {
-        return send(res, 404, {
-          error: "Record not found."
-        });
-      }
+      await record(staff, type, id, reason.trim());
 
-      // Record moderation activity
-      await supabase.from("mod_logs").insert({
-        moderator_id: session.discordId,
-        action: `${type}_${status}`,
-        target_id: String(id)
-      });
-
-      return send(res, 200, {
-        success: true,
-        record: data
-      });
+      return json(res, 200, { success: true });
     }
 
-    return send(res, 404, {
-      error: "Unknown API action."
-    });
+    if (action === "settings" && req.method === "PATCH") {
+      if (!allowed(staff, "settings")) {
+        return fail(res, 403, "Insufficient permissions.");
+      }
+
+      const settings = body(req);
+
+      const { error } = await db
+        .from("site_settings")
+        .update({
+          notifications: settings.notifications,
+          submissions: settings.submissions
+        })
+        .eq("id", 1);
+
+      if (error) throw error;
+
+      await record(staff, "Updated settings", "Site settings");
+
+      return json(res, 200, { success: true });
+    }
+
+    return fail(res, 404, "Endpoint not found.");
 
   } catch (error) {
-    console.error("Moderation API error:", error);
-
-    return send(
-      res,
-      error.status || 500,
-      {
-        error:
-          error.status
-            ? error.message
-            : "An internal server error occurred."
-      }
-    );
+    console.error("Fuse moderation error:", error);
+    return fail(res, 500, "An internal server error occurred.");
   }
 }
