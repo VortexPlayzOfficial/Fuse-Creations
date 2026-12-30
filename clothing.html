@@ -1,0 +1,882 @@
+
+<!doctype html>
+<html lang="en-GB" data-theme="navy">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a32">
+  <title>Clothing Editor | Fuse Creations</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="main.css">
+  <script src="settings.js"></script>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+
+  <style>
+    .editor {
+      display:grid;
+      grid-template-columns:340px minmax(0,1fr);
+      gap:20px;
+      margin-top:24px;
+    }
+
+    .editor-box {
+      background:var(--surface);
+      border:1px solid var(--line);
+      border-radius:20px;
+      padding:20px;
+      min-width:0;
+    }
+
+    .editor-box h3 {
+      margin:0 0 8px;
+    }
+
+    .editor-box p {
+      font-size:13px;
+      opacity:.75;
+      line-height:1.6;
+    }
+
+    .upload-box {
+      border:2px dashed var(--line);
+      border-radius:14px;
+      padding:18px;
+      margin:15px 0;
+      text-align:center;
+    }
+
+    .upload-box label {
+      display:block;
+      font-weight:700;
+      margin-bottom:10px;
+    }
+
+    .upload-box input {
+      width:100%;
+      font-size:12px;
+    }
+
+    .upload-status {
+      font-size:11px;
+      margin-top:10px;
+      opacity:.75;
+    }
+
+    .editor-actions {
+      display:flex;
+      flex-wrap:wrap;
+      gap:9px;
+      margin-top:15px;
+    }
+
+    .editor-btn {
+      padding:11px 15px;
+      border-radius:10px;
+      border:1px solid var(--line);
+      background:var(--bg);
+      color:var(--text);
+      cursor:pointer;
+      font:inherit;
+      font-size:12px;
+      font-weight:700;
+    }
+
+    .editor-btn.primary {
+      background:#3158d5;
+      border-color:#3158d5;
+      color:white;
+    }
+
+    .editor-btn:hover {
+      opacity:.8;
+    }
+
+    .preview-heading {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    #avatarPreview {
+      width:100%;
+      height:520px;
+      background:#101a32;
+      border-radius:15px;
+      overflow:hidden;
+      margin-top:15px;
+      position:relative;
+    }
+
+    #avatarPreview canvas {
+      display:block;
+      width:100%;
+      height:100%;
+    }
+
+    .preview-caption {
+      display:flex;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      gap:8px;
+      margin-top:12px;
+      font-size:11px;
+      opacity:.65;
+    }
+
+    .editor-divider {
+      border:0;
+      border-top:1px solid var(--line);
+      margin:20px 0;
+    }
+
+    .editor-select {
+      width:100%;
+      padding:11px;
+      border-radius:10px;
+      border:1px solid var(--line);
+      background:var(--bg);
+      color:var(--text);
+      margin-top:8px;
+    }
+
+    .template-info {
+      font-size:11px;
+      opacity:.65;
+      margin-top:8px;
+    }
+
+    .editor-notice {
+      padding:12px;
+      border-radius:10px;
+      background:var(--bg);
+      border:1px solid var(--line);
+      font-size:11px;
+      line-height:1.6;
+      margin-top:15px;
+    }
+
+    @media(max-width:850px) {
+      .editor {
+        grid-template-columns:1fr;
+      }
+
+      #avatarPreview {
+        height:400px;
+      }
+    }
+
+    @media(max-width:480px) {
+      .editor-box {
+        padding:14px;
+      }
+
+      #avatarPreview {
+        height:340px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="pt-nav">
+  <div class="dropdown">
+    <button type="button" class="menu-toggle" id="menuButton"
+      aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <div class="nav-dropdown" id="menu" hidden>
+      <a href="index.html">Home</a>
+      <a href="tools.html">Tools</a>
+      <a href="design.html">Designs</a>
+      <a href="settings.html">Settings</a>
+      <a href="docs.html">Docs</a>
+      <a href="support.html">Support</a>
+    </div>
+  </div>
+
+  <a class="brand" href="index.html"><b>FUSE<em>.</em></b></a>
+
+  <button type="button" class="notification-button" id="bell"
+    aria-label="Notifications">
+    <svg width="20" height="20" viewBox="0 0 24 24"
+      fill="currentColor" aria-hidden="true">
+      <path d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22zm7-6V11a7 7 0 0 0-5.5-6.84V3.5a1.5 1.5 0 0 0-3 0v.66A7 7 0 0 0 5 11v5l-2 2v1h18v-1z"/>
+    </svg>
+  </button>
+
+  <a class="login-toggle" href="login.html">Login</a>
+
+  <div class="notification-panel" id="notes" hidden>
+    <h3>Notifications</h3>
+    <p>No new notifications.</p>
+  </div>
+</header>
+
+<main>
+<section>
+
+  <h2>Roblox Clothing Editor</h2>
+  <p>
+    Upload your Roblox shirt or pants template and see exactly how
+    your clothing design looks on a 3D avatar.
+  </p>
+
+  <div class="editor">
+
+    <!-- LEFT EDITOR PANEL -->
+
+    <div class="editor-box">
+
+      <h3>Clothing templates</h3>
+      <p>
+        Upload your classic Roblox clothing templates to get started.
+      </p>
+
+      <div class="upload-box">
+        <label for="shirtUpload">Shirt template</label>
+        <input
+          type="file"
+          id="shirtUpload"
+          accept="image/png,image/jpeg"
+        >
+        <div class="upload-status" id="shirtStatus">
+          No shirt template uploaded
+        </div>
+      </div>
+
+      <div class="upload-box">
+        <label for="pantsUpload">Pants template</label>
+        <input
+          type="file"
+          id="pantsUpload"
+          accept="image/png,image/jpeg"
+        >
+        <div class="upload-status" id="pantsStatus">
+          No pants template uploaded
+        </div>
+      </div>
+
+      <hr class="editor-divider">
+
+      <h3>Avatar settings</h3>
+
+      <label for="avatarType">Avatar type</label>
+      <select class="editor-select" id="avatarType">
+        <option value="blocky">Classic blocky avatar</option>
+      </select>
+
+      <label for="backgroundColour" style="display:block;margin-top:15px">
+        Preview background
+      </label>
+      <input
+        type="color"
+        id="backgroundColour"
+        value="#101a32"
+        style="width:100%;height:40px;margin-top:8px"
+      >
+
+      <div class="editor-actions">
+        <button class="editor-btn" id="rotateButton">
+          Start rotation
+        </button>
+
+        <button class="editor-btn" id="resetButton">
+          Reset camera
+        </button>
+      </div>
+
+      <hr class="editor-divider">
+
+      <h3>Export clothing</h3>
+      <p>Download your uploaded templates as PNG files.</p>
+
+      <div class="editor-actions">
+        <button class="editor-btn primary" id="exportShirt">
+          Export shirt PNG
+        </button>
+
+        <button class="editor-btn primary" id="exportPants">
+          Export pants PNG
+        </button>
+      </div>
+
+      <div class="editor-notice">
+        <strong>Template information</strong>
+        <p>
+          Use the classic Roblox shirt and pants template format.
+          Your uploads are processed locally in your browser and
+          are not sent to Fuse Creations.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- RIGHT PREVIEW PANEL -->
+
+    <div class="editor-box">
+
+      <div class="preview-heading">
+        <div>
+          <h3>Avatar preview</h3>
+          <p>Preview your clothing in 3D.</p>
+        </div>
+
+        <span id="previewStatus" style="font-size:11px">
+          Ready
+        </span>
+      </div>
+
+      <div id="avatarPreview"></div>
+
+      <div class="preview-caption">
+        <span>Drag to rotate</span>
+        <span>Scroll to zoom</span>
+        <span>3D preview</span>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+</main>
+
+<footer>
+  <div class="in">
+
+    <div class="footer-brand">
+      <b>FUSE<em>.</em></b>
+      <p>Resources, tools and experiences for ER:LC creators.</p>
+    </div>
+
+    <div class="cols">
+
+      <div>
+        <h3>Fuse</h3>
+        <a href="index.html">Home</a>
+        <a href="#">Community server</a>
+        <a href="#">About us</a>
+        <a href="#">Updates</a>
+      </div>
+
+      <div>
+        <h3>Tools &amp; resources</h3>
+        <a href="docs.html">Documentation</a>
+        <a href="#">Resources</a>
+        <a href="#">Guides</a>
+        <a href="design.html">Liveries</a>
+      </div>
+
+      <div>
+        <h3>Help</h3>
+        <a href="support.html">Contact support</a>
+        <a href="#">Takedown request</a>
+        <a href="#">FAQ</a>
+      </div>
+
+      <div>
+        <h3>Policies</h3>
+        <a href="#">Terms of service</a>
+        <a href="#">Privacy policy</a>
+        <a href="#">Site guidelines</a>
+        <a href="#">Asset usage</a>
+      </div>
+
+    </div>
+
+    <hr>
+
+    <p>© 2026 Fuse Creations. All Rights Reserved.</p>
+
+    <small>
+      Fuse Creations is not affiliated with or endorsed by Roblox,
+      Police Roleplay Community or any real or depicted agency.
+    </small>
+
+  </div>
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+
+const menu = $("menu");
+const mb = $("menuButton");
+const notes = $("notes");
+
+mb.onclick = () => {
+  menu.hidden = !menu.hidden;
+  mb.setAttribute("aria-expanded", !menu.hidden);
+};
+
+$("bell").onclick = () => notes.hidden = !notes.hidden;
+
+document.addEventListener("click", e => {
+  if (!e.target.closest(".dropdown")) menu.hidden = true;
+  if (!e.target.closest("#bell,#notes")) notes.hidden = true;
+});
+</script>
+
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from
+"three/addons/controls/OrbitControls.js";
+
+const $ = id => document.getElementById(id);
+
+const container = $("avatarPreview");
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color("#101a32");
+
+const camera = new THREE.PerspectiveCamera(
+  35,
+  container.clientWidth / container.clientHeight,
+  0.1,
+  100
+);
+
+camera.position.set(4,3,7);
+
+const renderer = new THREE.WebGLRenderer({
+  antialias:true,
+  preserveDrawingBuffer:true
+});
+
+renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+renderer.setSize(container.clientWidth,container.clientHeight);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+container.appendChild(renderer.domElement);
+
+const controls = new OrbitControls(
+  camera,
+  renderer.domElement
+);
+
+controls.enableDamping = true;
+controls.target.set(0,1.6,0);
+controls.minDistance = 3;
+controls.maxDistance = 12;
+
+scene.add(new THREE.HemisphereLight(
+  0xffffff,0x536080,2
+));
+
+const directional = new THREE.DirectionalLight(
+  0xffffff,2
+);
+
+directional.position.set(4,8,5);
+scene.add(directional);
+
+const avatar = new THREE.Group();
+scene.add(avatar);
+
+// Materials
+
+const skinMaterial = new THREE.MeshStandardMaterial({
+  color:"#e0b08a"
+});
+
+const shirtMaterial = new THREE.MeshStandardMaterial({
+  color:"#ffffff"
+});
+
+const pantsMaterial = new THREE.MeshStandardMaterial({
+  color:"#ffffff"
+});
+
+// Box geometry with separate UV regions.
+// Each face is mapped to its corresponding Roblox
+// template panel.
+
+function makeUVBox(width,height,depth,material,panels) {
+  const geometry = new THREE.BoxGeometry(
+    width,height,depth
+  );
+
+  // BoxGeometry face order:
+  // right, left, top, bottom, front, back
+
+  const faceNames = [
+    "right","left","top","bottom","front","back"
+  ];
+
+  const uv = geometry.attributes.uv;
+
+  const imageHeight = 559;
+
+  faceNames.forEach((face,index) => {
+    const panel = panels[face];
+    if(!panel) return;
+
+    const offset = index * 4;
+
+    const x = panel.x;
+    const y = panel.y;
+    const w = panel.w;
+    const h = panel.h;
+
+    const coords = [
+      [x/imageHeight,y/imageHeight],
+      [(x+w)/585,y/imageHeight],
+      [x/585,(y+h)/imageHeight],
+      [(x+w)/585,(y+h)/imageHeight]
+    ];
+
+    // Three.js texture coordinates start at bottom.
+    // Image coordinates start at top.
+    const normalized = [
+      [x/585,1-y/559],
+      [(x+w)/585,1-y/559],
+      [x/585,1-(y+h)/559],
+      [(x+w)/585,1-(y+h)/559]
+    ];
+
+    normalized.forEach((point,i) => {
+      uv.setXY(offset+i,point[0],point[1]);
+    });
+  });
+
+  geometry.computeVertexNormals();
+
+  return new THREE.Mesh(geometry,material);
+}
+
+// Roblox classic template layout.
+// Coordinates are measured against the 585 × 559
+// classic clothing canvas.
+
+function shirtPanels(x,y,w,h) {
+  return {
+    right: {x:x+w,y:y+h,w:h,h:w},
+    left:  {x:x+w+h,y:y+h,w:h,h:w},
+    top:   {x:x+w,y:y,w:h,h:h},
+    bottom:{x:x+w+h,y:y,w:h,h:h},
+    front: {x:x,y:y+h,w:w,h:h},
+    back:  {x:x+2*w+h,y:y+h,w:w,h:h}
+  };
+}
+
+function pantsPanels(x,y,w,h) {
+  return {
+    right: {x:x+w,y:y+h,w:h,h:w},
+    left:  {x:x+w+h,y:y+h,w:h,h:w},
+    top:   {x:x+w,y:y,w:h,h:h},
+    bottom:{x:x+w+h,y:y,w:h,h:h},
+    front: {x:x,y:y+h,w:w,h:h},
+    back:  {x:x+2*w+h,y:y+h,w:w,h:h}
+  };
+}
+
+// Body parts
+
+function addPart(w,h,d,x,y,z,material,panels=null) {
+  const geometry = new THREE.BoxGeometry(w,h,d);
+
+  if(panels) {
+    const uv = geometry.attributes.uv;
+    const faces = [
+      "right","left","top","bottom","front","back"
+    ];
+
+    faces.forEach((face,index) => {
+      const p = panels[face];
+      if(!p) return;
+
+      const coords = [
+        [p.x/585,1-p.y/559],
+        [(p.x+p.w)/585,1-p.y/559],
+        [p.x/585,1-(p.y+p.h)/559],
+        [(p.x+p.w)/585,1-(p.y+p.h)/559]
+      ];
+
+      coords.forEach((v,i) => {
+        uv.setXY(index*4+i,v[0],v[1]);
+      });
+    });
+  }
+
+  const mesh = new THREE.Mesh(geometry,material);
+  mesh.position.set(x,y,z);
+  avatar.add(mesh);
+
+  return mesh;
+}
+
+// Head
+
+const head = new THREE.Mesh(
+  new THREE.BoxGeometry(.65,.65,.65),
+  skinMaterial
+);
+
+head.position.set(0,3.25,0);
+avatar.add(head);
+
+// Neck
+
+addPart(.25,.2,.25,0,2.82,0,skinMaterial);
+
+// Torso
+// Template layout: torso front/back and sides.
+
+const torsoPanels = {
+  front:{x:231,y:165,w:128,h:128},
+  back:{x:359,y:165,w:128,h:128},
+  right:{x:359,y:293,w:64,h:128},
+  left:{x:423,y:293,w:64,h:128},
+  top:{x:231,y:101,w:128,h:64},
+  bottom:{x:359,y:101,w:128,h:64}
+};
+
+addPart(
+  1.15,1.3,.55,
+  0,2.0,0,
+  shirtMaterial,
+  torsoPanels
+);
+
+// Arms
+
+const armPanels = {
+  front:{x:0,y:165,w:64,h:128},
+  back:{x:128,y:165,w:64,h:128},
+  right:{x:64,y:165,w:64,h:128},
+  left:{x:192,y:165,w:64,h:128},
+  top:{x:64,y:101,w:64,h:64},
+  bottom:{x:128,y:101,w:64,h:64}
+};
+
+const leftArm = addPart(
+  .42,1.3,.42,
+  -.82,2.0,0,
+  shirtMaterial,
+  armPanels
+);
+
+const rightArm = addPart(
+  .42,1.3,.42,
+  .82,2.0,0,
+  shirtMaterial,
+  armPanels
+);
+
+// Legs
+
+const legPanels = {
+  front:{x:0,y:0,w:64,h:128},
+  back:{x:128,y:0,w:64,h:128},
+  right:{x:64,y:0,w:64,h:128},
+  left:{x:192,y:0,w:64,h:128},
+  top:{x:64,y:128,w:64,h:64},
+  bottom:{x:128,y:128,w:64,h:64}
+};
+
+const leftLeg = addPart(
+  .5,1.35,.5,
+  -.28,.65,0,
+  pantsMaterial,
+  legPanels
+);
+
+const rightLeg = addPart(
+  .5,1.35,.5,
+  .28,.65,0,
+  pantsMaterial,
+  legPanels
+);
+
+// Floor
+
+const grid = new THREE.GridHelper(
+  10,20,0x536080,0x293651
+);
+
+grid.position.y = -.04;
+scene.add(grid);
+
+// Clothing upload
+
+let shirtTexture = null;
+let pantsTexture = null;
+
+function loadClothing(inputId,statusId,material,type) {
+  $(inputId).addEventListener("change",event => {
+
+    const file = event.target.files[0];
+    if(!file) return;
+
+    if(file.size > 10*1024*1024) {
+      alert("Maximum upload size is 10MB.");
+      event.target.value = "";
+      return;
+    }
+
+    const url = URL.createObjectURL(file);
+
+    const loader = new THREE.TextureLoader();
+
+    loader.load(url,texture => {
+
+      if(texture.image.width !== 585 ||
+         texture.image.height !== 559) {
+
+        alert(
+          "Please upload a classic Roblox template sized 585 × 559 pixels."
+        );
+
+        URL.revokeObjectURL(url);
+        event.target.value = "";
+        return;
+      }
+
+      texture.colorSpace = THREE.SRGBColorSpace;
+      texture.magFilter = THREE.NearestFilter;
+      texture.minFilter = THREE.LinearMipmapLinearFilter;
+      texture.needsUpdate = true;
+
+      material.map = texture;
+      material.color.set("#ffffff");
+      material.needsUpdate = true;
+
+      if(type === "shirt") shirtTexture = texture;
+      if(type === "pants") pantsTexture = texture;
+
+      $(statusId).textContent = "✓ " + file.name;
+      $("previewStatus").textContent = "Preview updated";
+
+      URL.revokeObjectURL(url);
+
+    },undefined,error => {
+      console.error(error);
+      alert("Unable to load the template.");
+      URL.revokeObjectURL(url);
+    });
+
+  });
+}
+
+loadClothing(
+  "shirtUpload",
+  "shirtStatus",
+  shirtMaterial,
+  "shirt"
+);
+
+loadClothing(
+  "pantsUpload",
+  "pantsStatus",
+  pantsMaterial,
+  "pants"
+);
+
+// Background
+
+$("backgroundColour").addEventListener("input",e => {
+  scene.background.set(e.target.value);
+});
+
+// Rotation
+
+let rotating = false;
+
+$("rotateButton").onclick = () => {
+  rotating = !rotating;
+
+  $("rotateButton").textContent =
+    rotating ? "Stop rotation" : "Start rotation";
+};
+
+// Reset camera
+
+$("resetButton").onclick = () => {
+  camera.position.set(4,3,7);
+  controls.target.set(0,1.6,0);
+  controls.update();
+};
+
+// PNG export
+
+function exportTexture(texture,name) {
+
+  if(!texture) {
+    alert("Upload a clothing template first.");
+    return;
+  }
+
+  const canvas = document.createElement("canvas");
+
+  canvas.width = 585;
+  canvas.height = 559;
+
+  const ctx = canvas.getContext("2d");
+
+  ctx.drawImage(
+    texture.image,
+    0,0,585,559
+  );
+
+  canvas.toBlob(blob => {
+    if(!blob) return;
+
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+
+    a.href = url;
+    a.download = name;
+    a.click();
+
+    setTimeout(() => URL.revokeObjectURL(url),1000);
+
+  },"image/png");
+}
+
+$("exportShirt").onclick = () =>
+  exportTexture(shirtTexture,"fuse-shirt.png");
+
+$("exportPants").onclick = () =>
+  exportTexture(pantsTexture,"fuse-pants.png");
+
+// Responsive preview
+
+function resize() {
+  const width = container.clientWidth;
+  const height = container.clientHeight;
+
+  camera.aspect = width/height;
+  camera.updateProjectionMatrix();
+
+  renderer.setSize(width,height);
+}
+
+new ResizeObserver(resize).observe(container);
+
+// Animation
+
+function animate() {
+  requestAnimationFrame(animate);
+
+  if(rotating) avatar.rotation.y += .008;
+
+  controls.update();
+  renderer.render(scene,camera);
+}
+
+animate();
+</script>
+
+</body>
+</html>
