@@ -2,7 +2,8 @@
 /* Fuse Creations: main.css */
 
 /* THEMES: --accent to --spark is the fuse gradient */
-:root,[data-theme="navy"]{--bg:#080c16;--surface:#111828;--text:#eef2fb;--muted:#9eabc6;--line:#ffffff17;--accent:#6d9dff;--deep:#3b63e0;--spark:#5fe1ff;--on:#fff;--page:radial-gradient(900px 500px at 50% 0,#16224a,#080c16 70%) fixed;color-scheme:dark}
+:root,[data-theme="fuse"]{--bg:#100b09;--surface:#1c1411;--text:#fff4ea;--muted:#c4ab9c;--line:#ffd2ae1f;--accent:#ff8a3d;--deep:#c2410c;--spark:#ffd54a;--on:#1c0c02;--page:radial-gradient(900px 500px at 50% 0,#3b1a0b,#100b09 70%) fixed;color-scheme:dark}
+[data-theme="navy"]{--bg:#080c16;--surface:#111828;--text:#eef2fb;--muted:#9eabc6;--line:#ffffff17;--accent:#6d9dff;--deep:#3b63e0;--spark:#5fe1ff;--on:#fff;--page:radial-gradient(900px 500px at 50% 0,#16224a,#080c16 70%) fixed;color-scheme:dark}
 [data-theme="dark"]{--bg:#0c0c0f;--surface:#17171c;--muted:#a5a5af;--accent:#a9b4ff;--deep:#5358d6;--spark:#ffb86b;--page:var(--bg)}
 [data-theme="light"]{--bg:#f7f8fb;--surface:#fff;--text:#131a2a;--muted:#59647a;--line:#131a2a1a;--accent:#2f5fe0;--deep:#2346b4;--spark:#00a7c7;--page:var(--bg);color-scheme:light}
 [data-theme="bluewhite"]{--bg:#e6efff;--surface:#fff;--text:#0c1d44;--muted:#4a5c85;--line:#0c1d441c;--accent:#1f5ad6;--deep:#143f9e;--spark:#4aa8ff;--page:linear-gradient(170deg,#c3d8ff,#f8faff 60%) fixed;color-scheme:light}
@@ -214,3 +215,10 @@ footer{margin:40px 10px 10px;border:1px solid var(--line);border-radius:24px;bac
 .hero .i5{animation-delay:29s}
 @keyframes fade6{0%{opacity:0}2.5%,16.6%{opacity:1}19%,100%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.hero:has(.i3) .slide{animation:none}}
+
+/* FUSE THEME: the burning fuse */
+:root:not([data-theme]) .wire,[data-theme="fuse"] .wire{display:block;margin:6px auto 20px;background:linear-gradient(90deg,transparent,var(--deep),var(--accent),var(--spark))}
+:root:not([data-theme]) .blue,[data-theme="fuse"] .blue{background:linear-gradient(120deg,var(--spark),var(--accent))}
+:root:not([data-theme]) .wire::after,[data-theme="fuse"] .wire::after{animation:flicker 1.2s ease-in-out infinite alternate}
+@keyframes flicker{from{box-shadow:0 0 6px 2px var(--spark)}to{box-shadow:0 0 14px 6px var(--accent)}}
+@media(prefers-reduced-motion:reduce){.wire::after{animation:none!important}}
